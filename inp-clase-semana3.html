@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>INP — Semana 3 · Instituto Tecnológico de Negocios</title>
+<script>
+(function(){
+  const saved = localStorage.getItem('itb-theme') || 'dark';
+  if(saved === 'light') document.documentElement.classList.add('light');
+})();
+function toggleTheme(){
+  const isLight = document.documentElement.classList.toggle('light');
+  localStorage.setItem('itb-theme', isLight ? 'light' : 'dark');
+  const icon = document.getElementById('theme-icon');
+  if(icon) icon.textContent = isLight ? '☀️' : '🌙';
+}
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+/* ── DARK MODE (default) ── */
+:root{
+  --bg:#0D1117;--surface:#161B22;--surface2:#1C2129;
+  --border:#21262D;--border2:#30363D;
+  --ac:#F59E0B;--ac-dim:#2d2208;--ac2:#F59E0B;
+  --muted:#8B949E;--text:#E6EDF3;--radius:10px;
+  --green:#4ADE80;--green-dim:#1a4731;
+  --amber:#F59E0B;--amber-dim:#2d2208;
+  --rose:#FF7B72;--blue:#3B82F6;--blue-dim:#0c1d3f;
+  --grid-line:rgba(255,255,255,.012);
+  --nav-bg:rgba(13,17,23,.92);
+  --code-bg:#010409;
+  --shadow:0 4px 24px rgba(0,0,0,.4);
+}
+
+/* ── LIGHT MODE ── */
+html.light{
+  --bg:#F6F8FA;--surface:#FFFFFF;--surface2:#F0F2F5;
+  --border:#D0D7DE;--border2:#C5CDD5;
+  --muted:#656D76;--text:#1F2328;
+  --green:#1A7F37;--green-dim:#DAFBE1;
+  --amber:#9A6700;--amber-dim:#FFF8C5;
+  --rose:#CF222E;--blue:#0969DA;--blue-dim:#DDF4FF;
+  --ac-dim:#FFF8C5;
+  --grid-line:rgba(0,0,0,.04);
+  --nav-bg:rgba(246,248,250,.94);
+  --code-bg:#F6F8FA;
+  --shadow:0 4px 24px rgba(0,0,0,.08);
+}
+html.light .code-block,
+html.light .code-body,
+html.light .cb-eq,
+html.light .cb-in{color:#1F2328 !important}
+html.light body::before{
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) !important
+}
+
+/* ── THEME TOGGLE SWITCH ── */
+.theme-toggle{display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none;flex-shrink:0}
+.toggle-track{width:38px;height:20px;border-radius:20px;background:var(--border2);border:1px solid var(--border);
+  position:relative;transition:background .25s;cursor:pointer;flex-shrink:0}
+html.light .toggle-track{background:#D0D7DE}
+.toggle-knob{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+  background:var(--muted);transition:all .25s;display:flex;align-items:center;justify-content:center;font-size:8px}
+html.light .toggle-knob{transform:translateX(18px);background:var(--amber)}
+.toggle-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);white-space:nowrap}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden;transition:background .25s,color .25s}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  background-size:44px 44px;transition:opacity .25s}
+nav{position:sticky;top:0;z-index:100;background:var(--nav-bg);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;height:54px;gap:12px;transition:background .25s,border-color .25s}
+.nav-brand{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;color:var(--ac);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.nav-brand .sep{color:var(--border)}.nav-brand .dim{color:var(--muted);font-weight:400}
+.nav-badge{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--ac-dim);border:1px solid var(--border);color:var(--ac);padding:3px 10px;border-radius:20px;white-space:nowrap}
+.nav-back{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:3px 10px;border-radius:6px;text-decoration:none;transition:all .2s;white-space:nowrap}
+.nav-back:hover{color:var(--text);border-color:var(--ac)}
+.wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 1.5rem}
+.sec-tag{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+.sec-tag::after{content:'';flex:1;height:1px;background:var(--border)}
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:26px 2rem;text-align:center;color:var(--muted);font-size:13px;font-family:'JetBrains Mono',monospace;margin-top:20px}
+footer span{color:var(--ac)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}
+th{background:var(--surface2);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:9px 13px;border:1px solid var(--border);text-align:left}
+td{padding:9px 13px;border:1px solid var(--border);color:var(--muted);vertical-align:middle;transition:background .2s}
+tr:hover td{background:var(--surface2)}
+td:first-child{font-family:'JetBrains Mono',monospace;color:var(--ac);font-weight:600}
+
+.hero{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:60px 1.5rem 48px;text-align:center}
+.hero h1{font-family:'JetBrains Mono',monospace;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;margin-bottom:8px}
+.hero-chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:20px}
+.chip{font-family:'JetBrains Mono',monospace;font-size:12px;padding:4px 12px;border-radius:20px;border:1px solid #F59E0B44;color:var(--ac);background:#2d2208}
+.section-block{margin-bottom:10px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:border-color .25s}
+.section-block.active{border-color:var(--ac)}
+.section-header{display:flex;align-items:center;gap:14px;padding:18px 22px;cursor:pointer;user-select:none;transition:background .2s}
+.section-header:hover{background:var(--surface2)}
+.section-block.active .section-header{background:#2d2208}
+.sh-num{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--muted);background:var(--surface2);border:1px solid var(--border);min-width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .25s}
+.section-block.active .sh-num{color:var(--ac);background:#2d2208;border-color:#F59E0B44}
+.sh-info{flex:1}
+.sh-label{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:2px}
+.sh-title{font-size:16px;font-weight:700}
+.sh-toggle{font-size:18px;color:var(--muted);transition:transform .25s;flex-shrink:0}
+.section-block.active .sh-toggle{transform:rotate(180deg);color:var(--ac)}
+.section-body{display:none;padding:24px;border-top:1px solid var(--border)}
+.section-block.active .section-body{display:block}
+.concept-lead{font-size:15px;color:var(--text);line-height:1.75;margin-bottom:16px}
+.formula-box{background:#010409;border:1px solid var(--border);border-radius:9px;padding:18px 22px;margin:16px 0;text-align:center}
+.formula-box .f-main{font-family:'JetBrains Mono',monospace;font-size:clamp(14px,3vw,19px);font-weight:700;color:var(--ac);margin-bottom:6px;line-height:1.5}
+.formula-box .f-sub{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+.code-block{background:#010409;border:1px solid var(--border);border-radius:9px;overflow:hidden;margin:16px 0}
+.code-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:var(--surface2);border-bottom:1px solid var(--border)}
+.code-dots{display:flex;gap:5px}.code-dots span{width:10px;height:10px;border-radius:50%}
+.d1{background:#FF5F56}.d2{background:#FFBD2E}.d3{background:#27C93F}
+.code-file{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+.code-body{padding:16px 18px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.9}
+.cb-in{color:var(--muted)}.cb-pr{color:var(--ac);font-weight:700}.cb-re{color:#4ADE80;font-weight:700}
+.tip-box{background:#052e16;border:1px solid rgba(74,222,128,.3);border-radius:8px;padding:13px 17px;margin:14px 0;display:flex;gap:10px}
+.tip-box .tb-text{font-size:13px;color:var(--text);line-height:1.6}
+.warn-box{background:var(--amber-dim);border:1px solid rgba(245,158,11,.25);border-radius:8px;padding:13px 17px;margin:14px 0;display:flex;gap:10px}
+.warn-box .tb-text{font-size:13px;color:var(--muted);line-height:1.6}
+.info-box{background:var(--blue-dim);border:1px solid rgba(59,130,246,.25);border-radius:8px;padding:13px 17px;margin:14px 0;display:flex;gap:10px}
+.info-box .tb-text{font-size:13px;color:var(--muted);line-height:1.6}
+.nb-btn{font-family:'JetBrains Mono',monospace;font-size:12px;padding:9px 18px;border-radius:7px;text-decoration:none;border:1px solid var(--border);color:var(--muted);background:var(--surface);transition:all .2s}
+.nb-btn:hover{border-color:var(--ac);color:var(--ac)}
+.nb-btn.primary{background:#2d2208;color:var(--ac);border-color:#F59E0B44}
+.nb-btn.primary:hover{background:var(--ac);color:#0D1117}
+</style></head><body>
+<nav>
+  <div class="nav-brand">
+    <span>🐍</span>
+    INP <span class="sep">/</span> <span class="dim">semana-3</span>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <div class="nav-badge">Semana 3 de 6</div>
+    <div class="theme-toggle" onclick="toggleTheme()" title="Cambiar modo claro/oscuro">
+    <div class="toggle-track"><div class="toggle-knob" id="theme-icon">🌙</div></div>
+    <span class="toggle-label">tema</span>
+  </div>
+    <a class="nav-back" href="INP.html">↩ Índice</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:10px">
+    <span style="flex:1;max-width:70px;height:1px;background:var(--border);display:block"></span>
+    Semana 3 · Introducción a la Programación
+    <span style="flex:1;max-width:70px;height:1px;background:var(--border);display:block"></span>
+  </div>
+  <h1><span style="color:var(--muted);font-weight:300">Sentencias de Control Repetitivas</span></h1>
+  <p style="color:var(--muted);font-size:15px;max-width:560px;margin:12px auto 0">Aprenderemos a usar los bucles FOR y WHILE, la transferencia de control con break y continue, y resolveremos problemas reales aplicando cada estructura de repetición.</p>
+  <div class="hero-chips">
+    <span class="chip">Módulo: ¿Qué son las Sentencias de Repetición?</span><span class="chip">Módulo: Bucle FOR — Iteración Controlada</span><span class="chip">Módulo: Bucle WHILE — Repetición Condicional</span><span class="chip">Módulo: Break, Continue y Control de Flujo</span><span class="chip">Módulo: Caso Práctico — Identificador de Tipo de Llamada</span>
+  </div>
+</div>
+
+<div class="wrap">
+  
+    <div class="section-block" id="sb0">
+      <div class="section-header" onclick="toggle(0)">
+        <div class="sh-num">01</div>
+        <div class="sh-info">
+          <div class="sh-label">// Módulo 1</div>
+          <div class="sh-title">Módulo: ¿Qué son las Sentencias de Repetición?</div>
+        </div>
+        <div class="sh-toggle">▾</div>
+      </div>
+      <div class="section-body"><div class="concept-lead">Las <strong style="color:#F59E0B">sentencias de control cíclicas</strong> son estructuras fundamentales en programación que permiten repetir bloques de código bajo ciertas condiciones. Comúnmente llamadas <strong style="color:#F59E0B">bucles</strong>, son esenciales para automatizar tareas repetitivas y gestionar datos de forma eficiente.
+Sin bucles, si quisiéramos imprimir los números del 1 al 100 tendríamos que escribir 100 líneas de <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">print()</code>. Con un bucle, lo hacemos en <strong style="color:#F59E0B">2 líneas</strong>. Los bucles nos permiten escribir algoritmos que procesen listas de datos, ejecuten operaciones múltiples veces o realicen tareas iterativas sin repetir código manualmente.</div><table><tr><th>Tipo de Bucle</th><th>Cuándo usarlo</th><th>Número de repeticiones</th></tr>
+      <tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" ><code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">for</code></td><td >Iterar sobre secuencias: listas, rangos, strings</td><td ><strong style="color:#F59E0B">Conocido</strong> de antemano</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" ><code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">while</code></td><td >Repetir mientras se cumpla una condición</td><td ><strong style="color:#F59E0B">Desconocido</strong>, depende de la condición</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" ><code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">break</code></td><td >Salir inmediatamente del bucle</td><td >—</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" ><code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">continue</code></td><td >Saltar a la siguiente iteración</td><td >—</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" ><code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">pass</code></td><td >Marcador vacío, no hace nada</td><td >—</td></tr>
+    </table><div class="tip-box"><div style="font-size:16px;flex-shrink:0">💡</div><div class="tb-text"><strong style="color:#F59E0B">Analogía del mundo real:</strong> un bucle <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">for</code> es como decir <em style="font-style:italic;color:#8B949E">"haz esto para cada alumno de la lista"</em> — sabes exactamente cuántos hay. Un bucle <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">while</code> es como decir <em style="font-style:italic;color:#8B949E">"sigue estudiando mientras no entiendas el tema"</em> — no sabes cuántas veces necesitarás repetirlo.</div></div></div>
+    </div>
+    <div class="section-block" id="sb1">
+      <div class="section-header" onclick="toggle(1)">
+        <div class="sh-num">02</div>
+        <div class="sh-info">
+          <div class="sh-label">// Módulo 2</div>
+          <div class="sh-title">Módulo: Bucle FOR — Iteración Controlada</div>
+        </div>
+        <div class="sh-toggle">▾</div>
+      </div>
+      <div class="section-body"><div class="concept-lead">El bucle <strong style="color:#F59E0B"><code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">for</code></strong> se usa para iterar sobre secuencias de datos: listas, tuplas, strings o rangos numéricos. Ejecuta el bloque de código <strong style="color:#F59E0B">un número determinado de veces</strong>, una por cada elemento de la secuencia.
+La función <strong style="color:#F59E0B"><code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">range()</code></strong> es la más usada con <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">for</code>. Genera una secuencia de números sin necesidad de crear una lista manualmente.</div><div class="formula-box">
+      <div class="f-main">for variable in range(inicio, fin, paso): &nbsp;|&nbsp; Estructura básica del bucle FOR</div>
+      <div class="f-sub">inicio = valor inicial (por defecto 0) · fin = hasta dónde llega (exclusivo) · paso = incremento (por defecto 1)</div>
+    </div><div class="code-block">
+      <div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">range() — Variantes más usadas</div></div>
+      <div class="code-body">
+        <div><span style="color:var(--muted);min-width:70px;display:inline-block">entrada:</span><span class="cb-in">range(5) → genera: 0, 1, 2, 3, 4</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">entrada:</span><span class="cb-in">range(1, 6) → genera: 1, 2, 3, 4, 5</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">entrada:</span><span class="cb-in">range(0, 10, 2) → genera: 0, 2, 4, 6, 8</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">entrada:</span><span class="cb-in">range(10, 0, -1) → genera: 10, 9, 8, 7, 6, 5, 4, 3, 2, 1</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">resultado:</span><span class="cb-re">range(fin) es el uso más simple — empieza en 0, termina en fin-1</span></div>
+      </div>
+    </div><div class="code-block">
+      <div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">Suma de los primeros N números enteros</div></div>
+      <div class="code-body">
+        <div><span style="color:var(--muted);min-width:70px;display:inline-block">entrada:</span><span class="cb-in">N = int(input("Ingrese un número entero N: "))</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">suma = 0</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">for i in range(1, N + 1):</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">suma += i</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">resultado:</span><span class="cb-re">print(f"La suma de los primeros {N} números es: {suma}")</span></div>
+      </div>
+    </div><div class="tip-box"><div style="font-size:16px;flex-shrink:0">💡</div><div class="tb-text"><strong style="color:#F59E0B"><code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">suma += i</code></strong> es equivalente a escribir <strong style="color:#F59E0B"><code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">suma = suma + i</code></strong>. En cada iteración del ciclo, el valor de <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">i</code> se acumula en la variable <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">suma</code>. Al terminar el bucle, <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">suma</code> contiene el total de todos los números sumados.</div></div><div class="code-block">
+      <div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">Cálculo del Factorial de N</div></div>
+      <div class="code-body">
+        <div><span style="color:var(--muted);min-width:70px;display:inline-block">entrada:</span><span class="cb-in">N = int(input("Ingrese un número entero N: "))</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">factorial = 1</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">for i in range(1, N + 1):</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">factorial *= i</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">resultado:</span><span class="cb-re">print(f"El factorial de {N} es: {factorial}")</span></div>
+      </div>
+    </div><div class="info-box"><div style="font-size:16px;flex-shrink:0">📌</div><div class="tb-text"><strong style="color:#3B82F6">¿Por qué <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">factorial = 1</code> y no <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">factorial = 0</code>?</strong> Porque la multiplicación empieza desde 1 — si iniciamos en 0, todo lo que multipliquemos por 0 dará 0. La multiplicación tiene <strong style="color:#3B82F6">elemento neutro 1</strong> (así como la suma tiene elemento neutro 0).</div></div><div class="code-block">
+      <div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">Números pares en un rango [a, b]</div></div>
+      <div class="code-body">
+        <div><span style="color:var(--muted);min-width:70px;display:inline-block">entrada:</span><span class="cb-in">a = int(input("Ingrese el número a: "))</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">entrada:</span><span class="cb-in">b = int(input("Ingrese el número b: "))</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">for i in range(a, b + 1):</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">if i % 2 == 0:</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">print(i)</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">resultado:</span><span class="cb-re">Imprime todos los números pares entre a y b inclusive</span></div>
+      </div>
+    </div><div class="warn-box"><div style="font-size:16px;flex-shrink:0">⚠️</div><div class="tb-text"><strong style="color:#F59E0B"><code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">range(a, b + 1)</code></strong> — nota el <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">+ 1</code> al final. La función <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">range()</code> excluye el valor final, es decir, <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">range(1, 5)</code> genera <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">1, 2, 3, 4</code> — <strong style="color:#F59E0B">no incluye el 5</strong>. Si quieres incluir el valor <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">b</code>, debes escribir <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">range(a, b + 1)</code>.</div></div></div>
+    </div>
+    <div class="section-block" id="sb2">
+      <div class="section-header" onclick="toggle(2)">
+        <div class="sh-num">03</div>
+        <div class="sh-info">
+          <div class="sh-label">// Módulo 3</div>
+          <div class="sh-title">Módulo: Bucle WHILE — Repetición Condicional</div>
+        </div>
+        <div class="sh-toggle">▾</div>
+      </div>
+      <div class="section-body"><div class="concept-lead">El bucle <strong style="color:#F59E0B"><code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">while</code></strong> ejecuta un bloque de código <strong style="color:#F59E0B">mientras una condición sea verdadera</strong>. Es útil cuando el número de repeticiones no es conocido de antemano — depende de una condición que puede cambiar durante la ejecución.
+Es fundamental asegurarse de que la condición eventualmente se vuelva <strong style="color:#F59E0B">falsa</strong>, de lo contrario el programa entrará en un <strong style="color:#F59E0B">bucle infinito</strong> y dejará de responder.</div><div class="formula-box">
+      <div class="f-main">while condicion: &nbsp;|&nbsp; El bloque se repite MIENTRAS condicion sea True</div>
+      <div class="f-sub">bloque de código · Si condicion es False desde el inicio, no se ejecuta nunca · actualizar condicion · IMPORTANTE: algo dentro del bucle debe cambiar la condición</div>
+    </div><div class="code-block">
+      <div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">Contador con WHILE — del 1 al 5</div></div>
+      <div class="code-body">
+        <div><span style="color:var(--muted);min-width:70px;display:inline-block">entrada:</span><span class="cb-in">contador = 1</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">while contador <= 5:</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">print(f"Número: {contador}")</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">contador += 1</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">resultado:</span><span class="cb-re">Imprime Número: 1, Número: 2, Número: 3, Número: 4, Número: 5</span></div>
+      </div>
+    </div><div class="code-block">
+      <div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">Validación de entrada con WHILE</div></div>
+      <div class="code-body">
+        <div><span style="color:var(--muted);min-width:70px;display:inline-block">entrada:</span><span class="cb-in">numero = int(input("Ingrese un número positivo: "))</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">while numero <= 0:</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">print("Error: el número debe ser positivo.")</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">numero = int(input("Ingrese un número positivo: "))</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">resultado:</span><span class="cb-re">El programa no avanza hasta que el usuario ingrese un número válido</span></div>
+      </div>
+    </div><div class="tip-box"><div style="font-size:16px;flex-shrink:0">💡</div><div class="tb-text">El bucle <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">while</code> es perfecto para <strong style="color:#F59E0B">validar entradas del usuario</strong>. Seguimos pidiendo el dato hasta que sea correcto. Este patrón es uno de los más usados en programación real: <em style="font-style:italic;color:#8B949E">"repite la solicitud mientras la respuesta no sea válida"</em>.</div></div><div class="warn-box"><div style="font-size:16px;flex-shrink:0">⚠️</div><div class="tb-text"><strong style="color:#F59E0B">Bucle infinito:</strong> si olvidas actualizar la variable de la condición dentro del <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">while</code>, el programa nunca saldrá del bucle. Ejemplo peligroso: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">while x > 0: print(x)</code> sin <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">x -= 1</code> — imprimirá para siempre. Usa <strong style="color:#F59E0B">Ctrl + C</strong> en la terminal para detener un programa atascado.</div></div></div>
+    </div>
+    <div class="section-block" id="sb3">
+      <div class="section-header" onclick="toggle(3)">
+        <div class="sh-num">04</div>
+        <div class="sh-info">
+          <div class="sh-label">// Módulo 4</div>
+          <div class="sh-title">Módulo: Break, Continue y Control de Flujo</div>
+        </div>
+        <div class="sh-toggle">▾</div>
+      </div>
+      <div class="section-body"><div class="concept-lead">Python ofrece tres sentencias especiales para controlar el comportamiento dentro de un bucle: <strong style="color:#F59E0B"><code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">break</code></strong>, <strong style="color:#F59E0B"><code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">continue</code></strong> y <strong style="color:#F59E0B"><code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">pass</code></strong>. Estas permiten modificar el flujo normal de la iteración sin necesidad de cambiar la condición del bucle.</div><table><tr><th>Sentencia</th><th>Qué hace</th><th>Analogía</th></tr>
+      <tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" ><code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">break</code></td><td >Sale inmediatamente del bucle completo</td><td >Salida de emergencia — abandona el bucle</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" ><code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">continue</code></td><td >Salta el resto de la iteración actual y va a la siguiente</td><td >Omitir — pasa al siguiente turno</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" ><code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">pass</code></td><td >No hace nada — marcador de posición vacío</td><td >Reservar espacio para código futuro</td></tr>
+    </table><div class="code-block">
+      <div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">BREAK — Buscar el primer número divisible por 7</div></div>
+      <div class="code-body">
+        <div><span style="color:var(--muted);min-width:70px;display:inline-block">entrada:</span><span class="cb-in">for i in range(1, 100):</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">if i % 7 == 0:</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">print(f"Primer múltiplo de 7: {i}")</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">break</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">resultado:</span><span class="cb-re">Primer múltiplo de 7: 7 — el bucle se detiene ahí</span></div>
+      </div>
+    </div><div class="code-block">
+      <div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">CONTINUE — Imprimir solo números impares</div></div>
+      <div class="code-body">
+        <div><span style="color:var(--muted);min-width:70px;display:inline-block">entrada:</span><span class="cb-in">for i in range(1, 11):</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">if i % 2 == 0:</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">continue</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">print(i)</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">resultado:</span><span class="cb-re">Imprime 1, 3, 5, 7, 9 — salta los pares con continue</span></div>
+      </div>
+    </div><div class="tip-box"><div style="font-size:16px;flex-shrink:0">💡</div><div class="tb-text"><strong style="color:#F59E0B">¿<code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">break</code> o <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">while False</code>?</strong> Ambos detienen el bucle, pero <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">break</code> lo hace desde <strong style="color:#F59E0B">adentro</strong> según una condición específica que puede ocurrir en cualquier punto de la iteración. Es más flexible y legible en casos donde la condición de salida es compleja.</div></div><div class="info-box"><div style="font-size:16px;flex-shrink:0">📌</div><div class="tb-text"><strong style="color:#3B82F6"><code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">pass</code> en la práctica:</strong> se usa cuando Python requiere sintácticamente un bloque de código pero no queremos hacer nada todavía. Ejemplo: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">for i in range(10): pass</code> — válido en Python, útil mientras se planifica el código que irá dentro.</div></div></div>
+    </div>
+    <div class="section-block" id="sb4">
+      <div class="section-header" onclick="toggle(4)">
+        <div class="sh-num">05</div>
+        <div class="sh-info">
+          <div class="sh-label">// Módulo 5</div>
+          <div class="sh-title">Módulo: Caso Práctico — Identificador de Tipo de Llamada</div>
+        </div>
+        <div class="sh-toggle">▾</div>
+      </div>
+      <div class="section-body"><div class="concept-lead">Aplicaremos <strong style="color:#F59E0B">sentencias de control, métodos de string y bucles</strong> para resolver el problema del identificador de llamadas telefónicas del Ecuador. Este caso integra todo lo visto: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">while</code> para validación, <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">if/elif/else</code> para clasificación, y métodos de string para analizar el número.</div><div class="code-block">
+      <div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">Análisis del Problema — Caso 1</div></div>
+      <div class="code-body">
+        <div><span style="color:var(--muted);min-width:70px;display:inline-block">entrada:</span><span class="cb-in">Número telefónico ingresado por el usuario (solo enteros)</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">ANÁLISIS — Entrada, Procesamiento, Salida</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">Entrada → número telefónico como string para analizar sufijo y longitud</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">Procesamiento → verificar longitud (7-9 local, 9 nacional, 10 celular)</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">Procesamiento → verificar sufijo (04=local, 02/03/06/07=nacional, 09=celular)</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">resultado:</span><span class="cb-re">Mensaje → LLAMADA LOCAL / NACIONAL + ciudad / CELULAR / ERROR</span></div>
+      </div>
+    </div><div class="code-block">
+      <div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">Diseño — Pseudocódigo del Caso 1</div></div>
+      <div class="code-body">
+        <div><span style="color:var(--muted);min-width:70px;display:inline-block">entrada:</span><span class="cb-in">INICIO</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">LEER numero como string</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">SI len(numero) < 7 O len(numero) > 10 → ERROR</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">sufijo = numero[0:2]</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">SI sufijo == "04" Y len(numero) entre 7-9 → LLAMADA LOCAL</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">SI sufijo en ["02","03","06","07"] Y len(numero) == 9 → LLAMADA NACIONAL</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">SI sufijo == "09" Y len(numero) == 10 → LLAMADA CELULAR</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">SINO → INGRESE CORRECTAMENTE EL NÚMERO</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">resultado:</span><span class="cb-re">FIN</span></div>
+      </div>
+    </div><div class="code-block">
+      <div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">Código — Identificador de Tipo de Llamada</div></div>
+      <div class="code-body">
+        <div><span style="color:var(--muted);min-width:70px;display:inline-block">entrada:</span><span class="cb-in">numero = input("Ingrese el número telefónico: ")</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">while not numero.isdigit():</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">print("Error: ingrese solo números enteros.")</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">numero = input("Ingrese el número telefónico: ")</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">longitud = len(numero)</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">sufijo = numero[0:2]</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">if sufijo == "04" and 7 <= longitud <= 9:</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">print("LLAMADA LOCAL — Guayaquil y región Costa")</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">elif sufijo in ["02","03","06","07"] and longitud == 9:</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">print("LLAMADA NACIONAL")</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">elif sufijo == "09" and longitud == 10:</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">print("LLAMADA CELULAR")</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">else:</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">print("INGRESE CORRECTAMENTE EL NÚMERO")</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">resultado:</span><span class="cb-re">El programa clasifica el número según sufijo y longitud</span></div>
+      </div>
+    </div><table><tr><th>Sufijo</th><th>Tipo de llamada</th><th>Longitud</th><th>Ejemplo</th></tr>
+      <tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >04</td><td >Local — Guayaquil / Costa</td><td >7 a 9 dígitos</td><td >042345678</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >02</td><td >Nacional — Quito / Pichincha</td><td >9 dígitos</td><td >022345678</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >03</td><td >Nacional — Ambato / Tungurahua</td><td >9 dígitos</td><td >032345678</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >06</td><td >Nacional — Ibarra / Imbabura</td><td >9 dígitos</td><td >062345678</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >07</td><td >Nacional — Cuenca / Azuay</td><td >9 dígitos</td><td >072345678</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >09</td><td >Celular (todas las operadoras)</td><td >10 dígitos</td><td >0987654321</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >Otro</td><td >Error de ingreso</td><td >Cualquiera</td><td >—</td></tr>
+    </table><div class="info-box"><div style="font-size:16px;flex-shrink:0">📌</div><div class="tb-text"><strong style="color:#3B82F6">Métodos de string usados:</strong> <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">numero.isdigit()</code> verifica que todos los caracteres sean dígitos. <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">len(numero)</code> retorna la cantidad de caracteres. <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">numero[0:2]</code> extrae los dos primeros caracteres (sufijo). Estos métodos son esenciales para procesar texto en Python.</div></div><div class="warn-box"><div style="font-size:16px;flex-shrink:0">⚠️</div><div class="tb-text"><strong style="color:#F59E0B"><code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">input()</code> siempre retorna un string</strong>, aunque el usuario ingrese números. Por eso usamos <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">numero[0:2]</code> directamente sin convertir a <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">int</code>. Si convirtiéramos con <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">int()</code>, perderíamos los ceros iniciales: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">int("04")</code> = <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">4</code>, y <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">str(4)[0:2]</code> = <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">"4"</code> — incorrecto.</div></div></div>
+    </div>
+  
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-top:32px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)">// Lista de verificación</div>
+      <div id="cl-count" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ac);background:#2d2208;padding:3px 10px;border-radius:20px;border:1px solid #F59E0B44">0 / 8</div>
+    </div>
+    <div style="height:3px;background:var(--border);border-radius:2px;margin-bottom:14px;overflow:hidden"><div id="cl-fill" style="height:100%;background:linear-gradient(90deg,var(--ac),#818CF8);border-radius:2px;width:0%;transition:width .3s"></div></div>
+    
+    <div id="cli0" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+      <input type="checkbox" id="chk0" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(0,this)">
+      <label for="chk0" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Entiendo la diferencia entre <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">for</code> y <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">while</code> y sé cuándo usar cada uno</label>
+    </div>
+    <div id="cli1" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+      <input type="checkbox" id="chk1" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(1,this)">
+      <label for="chk1" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Sé usar <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">range(inicio, fin, paso)</code> con sus tres parámetros</label>
+    </div>
+    <div id="cli2" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+      <input type="checkbox" id="chk2" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(2,this)">
+      <label for="chk2" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Resolví el ejemplo de suma de N números con <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">for</code></label>
+    </div>
+    <div id="cli3" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+      <input type="checkbox" id="chk3" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(3,this)">
+      <label for="chk3" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Resolví el ejemplo del factorial con <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">for</code></label>
+    </div>
+    <div id="cli4" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+      <input type="checkbox" id="chk4" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(4,this)">
+      <label for="chk4" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Resolví el ejemplo de números pares con <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">for</code> y <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">if</code></label>
+    </div>
+    <div id="cli5" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+      <input type="checkbox" id="chk5" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(5,this)">
+      <label for="chk5" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Entiendo cómo funciona <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">break</code> y <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">continue</code> dentro de un bucle</label>
+    </div>
+    <div id="cli6" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+      <input type="checkbox" id="chk6" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(6,this)">
+      <label for="chk6" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Analicé el Caso 1 siguiendo la estructura: Análisis → Diseño → Código</label>
+    </div>
+    <div id="cli7" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+      <input type="checkbox" id="chk7" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(7,this)">
+      <label for="chk7" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Puedo explicar por qué <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">input()</code> retorna string y cómo usar <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">isdigit()</code> y <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">len()</code></label>
+    </div>
+  </div>
+  <div style="display:flex;gap:12px;margin-top:32px;padding-bottom:32px;justify-content:space-between;flex-wrap:wrap">
+    <a class="nb-btn" href="INP.html">↩ Índice INP</a>
+    <a class="nb-btn primary" href="inp-taller-semana3.html">Taller S3 →</a>
+  </div>
+</div>
+
+<footer>
+  Instituto Tecnológico de Negocios &nbsp;·&nbsp; <span>INP — Semana 3 · Sentencias de Control Repetitivas</span>
+</footer>
+
+<script>
+const TOTAL=8,KEY='INP_s3_v1';
+let prog=JSON.parse(localStorage.getItem(KEY)||'[]');
+if(prog.length!==TOTAL)prog=Array(TOTAL).fill(false);
+prog.forEach((v,i)=>{if(v){const c=document.getElementById('chk'+i);if(c){c.checked=true;document.getElementById('cli'+i).querySelector('label').style.textDecoration='line-through';}}});
+updateCL();
+function chk(i,el){prog[i]=el.checked;el.parentElement.querySelector('label').style.textDecoration=el.checked?'line-through':'none';localStorage.setItem(KEY,JSON.stringify(prog));updateCL()}
+function updateCL(){const d=prog.filter(Boolean).length;const cc=document.getElementById('cl-count');const cf=document.getElementById('cl-fill');if(cc)cc.textContent=d+' / '+TOTAL;if(cf)cf.style.width=(TOTAL?d/TOTAL*100:0)+'%'}
+function toggle(i){const b=document.getElementById('sb'+i);const was=b.classList.contains('active');document.querySelectorAll('.section-block').forEach(x=>x.classList.remove('active'));if(!was)b.classList.add('active');}
+</script>
+</body></html>

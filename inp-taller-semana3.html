@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Taller S3 — INP · Instituto Tecnológico de Negocios</title>
+<script>
+(function(){
+  const saved = localStorage.getItem('itb-theme') || 'dark';
+  if(saved === 'light') document.documentElement.classList.add('light');
+})();
+function toggleTheme(){
+  const isLight = document.documentElement.classList.toggle('light');
+  localStorage.setItem('itb-theme', isLight ? 'light' : 'dark');
+  const icon = document.getElementById('theme-icon');
+  if(icon) icon.textContent = isLight ? '☀️' : '🌙';
+}
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+/* ── DARK MODE (default) ── */
+:root{
+  --bg:#0D1117;--surface:#161B22;--surface2:#1C2129;
+  --border:#21262D;--border2:#30363D;
+  --ac:#F59E0B;--ac-dim:#2d2208;--ac2:#F59E0B;
+  --muted:#8B949E;--text:#E6EDF3;--radius:10px;
+  --green:#4ADE80;--green-dim:#1a4731;
+  --amber:#F59E0B;--amber-dim:#2d2208;
+  --rose:#FF7B72;--blue:#3B82F6;--blue-dim:#0c1d3f;
+  --grid-line:rgba(255,255,255,.012);
+  --nav-bg:rgba(13,17,23,.92);
+  --code-bg:#010409;
+  --shadow:0 4px 24px rgba(0,0,0,.4);
+}
+
+/* ── LIGHT MODE ── */
+html.light{
+  --bg:#F6F8FA;--surface:#FFFFFF;--surface2:#F0F2F5;
+  --border:#D0D7DE;--border2:#C5CDD5;
+  --muted:#656D76;--text:#1F2328;
+  --green:#1A7F37;--green-dim:#DAFBE1;
+  --amber:#9A6700;--amber-dim:#FFF8C5;
+  --rose:#CF222E;--blue:#0969DA;--blue-dim:#DDF4FF;
+  --ac-dim:#FFF8C5;
+  --grid-line:rgba(0,0,0,.04);
+  --nav-bg:rgba(246,248,250,.94);
+  --code-bg:#F6F8FA;
+  --shadow:0 4px 24px rgba(0,0,0,.08);
+}
+html.light .code-block,
+html.light .code-body,
+html.light .cb-eq,
+html.light .cb-in{color:#1F2328 !important}
+html.light body::before{
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) !important
+}
+
+/* ── THEME TOGGLE SWITCH ── */
+.theme-toggle{display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none;flex-shrink:0}
+.toggle-track{width:38px;height:20px;border-radius:20px;background:var(--border2);border:1px solid var(--border);
+  position:relative;transition:background .25s;cursor:pointer;flex-shrink:0}
+html.light .toggle-track{background:#D0D7DE}
+.toggle-knob{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+  background:var(--muted);transition:all .25s;display:flex;align-items:center;justify-content:center;font-size:8px}
+html.light .toggle-knob{transform:translateX(18px);background:var(--amber)}
+.toggle-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);white-space:nowrap}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden;transition:background .25s,color .25s}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  background-size:44px 44px;transition:opacity .25s}
+nav{position:sticky;top:0;z-index:100;background:var(--nav-bg);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;height:54px;gap:12px;transition:background .25s,border-color .25s}
+.nav-brand{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;color:var(--ac);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.nav-brand .sep{color:var(--border)}.nav-brand .dim{color:var(--muted);font-weight:400}
+.nav-badge{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--ac-dim);border:1px solid var(--border);color:var(--ac);padding:3px 10px;border-radius:20px;white-space:nowrap}
+.nav-back{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:3px 10px;border-radius:6px;text-decoration:none;transition:all .2s;white-space:nowrap}
+.nav-back:hover{color:var(--text);border-color:var(--ac)}
+.wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 1.5rem}
+.sec-tag{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+.sec-tag::after{content:'';flex:1;height:1px;background:var(--border)}
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:26px 2rem;text-align:center;color:var(--muted);font-size:13px;font-family:'JetBrains Mono',monospace;margin-top:20px}
+footer span{color:var(--ac)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}
+th{background:var(--surface2);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:9px 13px;border:1px solid var(--border);text-align:left}
+td{padding:9px 13px;border:1px solid var(--border);color:var(--muted);vertical-align:middle;transition:background .2s}
+tr:hover td{background:var(--surface2)}
+td:first-child{font-family:'JetBrains Mono',monospace;color:var(--ac);font-weight:600}
+
+.hero{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:52px 1.5rem 36px;text-align:center}
+.hero h1{font-family:'JetBrains Mono',monospace;font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:700;line-height:1.1;margin-bottom:10px}
+.groups-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:28px}
+.gcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 10px;text-align:center;cursor:pointer;transition:all .22s}
+.gcard:hover{transform:translateY(-3px)}
+.access-panel{display:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;margin-bottom:20px;text-align:center}
+.access-panel.vis{display:block}
+.key-input{background:#010409;border:1px solid var(--border);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:15px;padding:10px 16px;border-radius:7px;width:220px;outline:none;letter-spacing:.12em;text-align:center;transition:border-color .2s}
+.key-input:focus{border-color:var(--ac)}
+.key-err{font-family:'JetBrains Mono',monospace;font-size:12px;color:#FF7B72;margin-top:10px;display:none}
+.mission-panel{display:none}.mission-panel.vis{display:block}
+.nav-timer{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber);display:flex;align-items:center;gap:6px}
+#td{font-size:16px;font-weight:700;min-width:58px}
+.tbtn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;padding:3px 8px;border-radius:5px;cursor:pointer;transition:all .2s}
+.tbtn:hover{color:var(--text)}.tbtn.on{background:#2d2208;color:var(--ac);border-color:#F59E0B44}
+.global-solution{display:none;background:var(--surface);border:1px solid rgba(74,222,128,.3);border-radius:var(--radius);padding:26px;margin-top:32px}
+.global-solution.vis{display:block}
+@media(max-width:640px){.groups-grid{grid-template-columns:repeat(3,1fr)}}
+</style></head><body>
+<nav>
+  <div class="nav-brand">
+    <span>🐍</span>
+    INP <span class="sep">/</span><span class="dim">taller-semana-3</span>
+  </div>
+  <div class="nav-timer">⏱ <span id="td">40:00</span>
+    <button class="tbtn" id="tbtn" onclick="toggleTimer()">▶ iniciar</button>
+    <button class="tbtn" onclick="resetTimer()">↺</button>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <div class="theme-toggle" onclick="toggleTheme()" title="Cambiar modo claro/oscuro">
+    <div class="toggle-track"><div class="toggle-knob" id="theme-icon">🌙</div></div>
+    <span class="toggle-label">tema</span>
+  </div>
+    <a class="nav-back" href="INP.html">↩ Semana 3</a>
+  </div>
+</nav>
+
+<div style="position:relative;z-index:1;max-width:860px;margin:0 auto;padding:48px 1.5rem 36px;text-align:center">
+  <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:10px">
+    <span style="flex:1;max-width:60px;height:1px;background:var(--border);display:block"></span>
+    Semana 3 · Taller grupal · INP
+    <span style="flex:1;max-width:60px;height:1px;background:var(--border);display:block"></span>
+  </div>
+  <h1 style="font-family:'JetBrains Mono',monospace;font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:700;line-height:1.1;margin-bottom:10px">
+    <span style="color:var(--muted)">Taller — Sentencias de Repetición FOR y WHILE</span>
+  </h1>
+  <p style="color:var(--muted);font-size:14px;max-width:520px;margin:0 auto 24px;line-height:1.7">Cada grupo resuelve un problema diferente aplicando bucles FOR, WHILE y sentencias break/continue. Se trabaja con la estructura Análisis → Diseño → Código. Valor: 20 puntos.</p>
+  <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:11px;padding:4px 12px;border-radius:20px;background:#2d2208;border:1px solid #F59E0B44;color:var(--ac)">5 Grupos</span>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:11px;padding:4px 12px;border-radius:20px;background:#2d2208;border:1px solid #F59E0B44;color:var(--ac)">40 minutos</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:12px;display:flex;align-items:center;gap:8px">// Selecciona tu grupo<span style="flex:1;height:1px;background:var(--border);display:block"></span></div>
+  <div class="groups-grid">
+    <div class="gcard" onclick="sel(1)" style="border-color:#F59E0B44">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;margin-bottom:4px;color:#F59E0B">G1</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:5px">Grupo 1</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.4">Suma y Promedio con FOR</div>
+      </div><div class="gcard" onclick="sel(2)" style="border-color:#06B6D444">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;margin-bottom:4px;color:#06B6D4">G2</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:5px">Grupo 2</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.4">Bucle WHILE y Validación</div>
+      </div><div class="gcard" onclick="sel(3)" style="border-color:#10B98144">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;margin-bottom:4px;color:#10B981">G3</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:5px">Grupo 3</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.4">BREAK y CONTINUE — Control de Flujo</div>
+      </div><div class="gcard" onclick="sel(4)" style="border-color:#8B5CF644">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;margin-bottom:4px;color:#8B5CF6">G4</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:5px">Grupo 4</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.4">FOR Anidado y Patrones</div>
+      </div><div class="gcard" onclick="sel(5)" style="border-color:#F43F5E44">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;margin-bottom:4px;color:#F43F5E">G5</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:5px">Grupo 5</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.4">Caso 1 Completo — Identificador de Llamadas</div>
+      </div>
+  </div>
+
+  
+    <div id="access-1" class="access-panel">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#F59E0B;margin-bottom:6px">🔒 Grupo 1 — Suma y Promedio con FOR</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:18px">Ingresa la clave de tu grupo</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <input class="key-input" id="ki-1" type="password" placeholder="clave del grupo" onkeydown="if(event.key==='Enter')ck(1)">
+        <button style="background:#F59E0B;color:#0D1117;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;padding:10px 22px;border-radius:7px;border:none;cursor:pointer" onclick="ck(1)">Acceder</button>
+      </div>
+      <div class="key-err" id="ke-1">⚠ Clave incorrecta</div>
+    </div>
+    <div id="access-2" class="access-panel">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#06B6D4;margin-bottom:6px">🔒 Grupo 2 — Bucle WHILE y Validación</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:18px">Ingresa la clave de tu grupo</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <input class="key-input" id="ki-2" type="password" placeholder="clave del grupo" onkeydown="if(event.key==='Enter')ck(2)">
+        <button style="background:#06B6D4;color:#0D1117;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;padding:10px 22px;border-radius:7px;border:none;cursor:pointer" onclick="ck(2)">Acceder</button>
+      </div>
+      <div class="key-err" id="ke-2">⚠ Clave incorrecta</div>
+    </div>
+    <div id="access-3" class="access-panel">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#10B981;margin-bottom:6px">🔒 Grupo 3 — BREAK y CONTINUE — Control de Flujo</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:18px">Ingresa la clave de tu grupo</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <input class="key-input" id="ki-3" type="password" placeholder="clave del grupo" onkeydown="if(event.key==='Enter')ck(3)">
+        <button style="background:#10B981;color:#0D1117;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;padding:10px 22px;border-radius:7px;border:none;cursor:pointer" onclick="ck(3)">Acceder</button>
+      </div>
+      <div class="key-err" id="ke-3">⚠ Clave incorrecta</div>
+    </div>
+    <div id="access-4" class="access-panel">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#8B5CF6;margin-bottom:6px">🔒 Grupo 4 — FOR Anidado y Patrones</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:18px">Ingresa la clave de tu grupo</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <input class="key-input" id="ki-4" type="password" placeholder="clave del grupo" onkeydown="if(event.key==='Enter')ck(4)">
+        <button style="background:#8B5CF6;color:#0D1117;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;padding:10px 22px;border-radius:7px;border:none;cursor:pointer" onclick="ck(4)">Acceder</button>
+      </div>
+      <div class="key-err" id="ke-4">⚠ Clave incorrecta</div>
+    </div>
+    <div id="access-5" class="access-panel">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#F43F5E;margin-bottom:6px">🔒 Grupo 5 — Caso 1 Completo — Identificador de Llamadas</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:18px">Ingresa la clave de tu grupo</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <input class="key-input" id="ki-5" type="password" placeholder="clave del grupo" onkeydown="if(event.key==='Enter')ck(5)">
+        <button style="background:#F43F5E;color:#0D1117;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;padding:10px 22px;border-radius:7px;border:none;cursor:pointer" onclick="ck(5)">Acceder</button>
+      </div>
+      <div class="key-err" id="ke-5">⚠ Clave incorrecta</div>
+    </div>
+  
+    <div id="mission-1" class="mission-panel">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <div style="width:48px;height:48px;border-radius:10px;background:#2d2208;border:1px solid #F59E0B44;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#F59E0B;flex-shrink:0">G1</div>
+        <div>
+          <div style="font-size:17px;font-weight:700;margin-bottom:2px">Grupo 1 — Suma y Promedio con FOR</div>
+          <div style="font-size:13px;color:var(--muted);font-family:'JetBrains Mono',monospace">Taller grupal · Semana 3</div>
+        </div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-bottom:14px;font-size:14px;color:var(--muted);line-height:1.7">Su grupo aplicará el bucle <strong style="color:#F59E0B"><code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">for</code></strong> para resolver dos problemas de acumulación numérica. Recuerden seguir la estructura obligatoria: <strong style="color:#F59E0B">Análisis → Diseño → Código</strong>. El resultado final debe subirse en PDF a EVA con el nombre <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">#Tarea3_Nombre_Apellido.pdf</code>.</div>
+      <div style="background:#010409;border:1px solid var(--border);border-radius:9px;overflow:hidden;margin-bottom:14px">
+        <div style="display:flex;align-items:center;padding:8px 14px;background:var(--surface2);border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);gap:8px">
+          <div style="display:flex;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:#FF5F56"></span><span style="width:8px;height:8px;border-radius:50%;background:#FFBD2E"></span><span style="width:8px;height:8px;border-radius:50%;background:#27C93F"></span></div>Datos del caso
+        </div>
+        <div style="padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.9">
+          <div><span style="color:var(--muted)">Estructura requerida:</span> <span style="color:#F59E0B;font-weight:700">Análisis (Entrada / Procesamiento / Salida)</span></div><div><span style="color:var(--muted)">Diseño:</span> <span style="color:#F59E0B;font-weight:700">Diagrama de flujo o pseudocódigo</span></div><div><span style="color:var(--muted)">Código:</span> <span style="color:#F59E0B;font-weight:700">Python 3 ejecutado en VS Code</span></div><div><span style="color:var(--muted)">Valor total:</span> <span style="color:#F59E0B;font-weight:700">20 puntos (Análisis 6 pts + Diseño 7 pts + Código 7 pts)</span></div><div><span style="color:var(--muted)">Herramienta:</span> <span style="color:#F59E0B;font-weight:700">Visual Studio Code + Python 3</span></div>
+        </div>
+      </div>
+      <div style="background:var(--surface);border:1px solid #F59E0B44;border-radius:var(--radius);overflow:hidden;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:#2d2208;border-bottom:1px solid #F59E0B44">
+          <div style="font-size:20px">❓</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;color:#F59E0B">Preguntas de análisis</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">Respondan en grupo y prepárense para exponer</div>
+          </div>
+        </div>
+        <div style="padding:16px 18px"><div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+        
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#2d2208;color:#F59E0B;border:1px solid #F59E0B44;flex-shrink:0;margin-top:1px">Q1</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#F59E0B">Problema A — Suma acumulada:</strong> Escribe un programa que pida al usuario un número entero <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">N</code> y calcule la suma de todos los números del 1 hasta N usando un bucle <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">for</code>. Muestra el resultado con el mensaje: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">"La suma de los primeros N números es: X"</code>. Presenta el Análisis completo (E/P/S), el Diseño en pseudocódigo y el Código funcionando.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#2d2208;color:#F59E0B;border:1px solid #F59E0B44;flex-shrink:0;margin-top:1px">Q2</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#F59E0B">Problema B — Promedio de N calificaciones:</strong> Escribe un programa que pida al usuario cuántas calificaciones va a ingresar (<code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">N</code>), luego use un <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">for</code> para pedir cada calificación una por una, y al final calcule e imprima el promedio. Valida que las notas estén entre 0 y 10.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#2d2208;color:#F59E0B;border:1px solid #F59E0B44;flex-shrink:0;margin-top:1px">Q3</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#F59E0B">Problema C — Tabla de multiplicar:</strong> Escribe un programa que pida un número <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">n</code> al usuario y muestre su tabla de multiplicar del 1 al 12 con formato: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">"n x i = resultado"</code>.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#2d2208;color:#F59E0B;border:1px solid #F59E0B44;flex-shrink:0;margin-top:1px">Q4</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#F59E0B">Análisis comparativo:</strong> Para el Problema A, ¿cómo cambiarías el programa para que calcule la suma de números <strong style="color:#F59E0B">pares</strong> del 1 al N? ¿Y para que calcule la suma de números <strong style="color:#F59E0B">impares</strong>? Escribe ambas variantes con su respectivo código.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#2d2208;color:#F59E0B;border:1px solid #F59E0B44;flex-shrink:0;margin-top:1px">Q5</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#F59E0B">Reflexión de cierre:</strong> Explica con tus propias palabras la diferencia entre usar <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">range(N)</code> y <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">range(1, N+1)</code>. ¿Qué pasa si accidentalmente escribes <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">range(1, N)</code> en el Problema A — en qué número termina el conteo y cómo afecta el resultado?</div>
+            
+          </div>
+        </div>
+      </div></div>
+      </div>
+      
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-top:18px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px">// Entregable<span style="flex:1;height:1px;background:var(--border);display:block"></span></div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Análisis completo (Entrada / Procesamiento / Salida) de los <strong style="color:#F59E0B">3 problemas</strong></span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Diseño en pseudocódigo o diagrama de flujo de al menos <strong style="color:#F59E0B">2 problemas</strong></span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Código Python funcionando para los <strong style="color:#F59E0B">3 problemas</strong> con capturas de pantalla de la ejecución</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Respuestas argumentadas a las preguntas 4 y 5</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Subir <strong style="color:#F59E0B">PDF + archivo .py</strong> a EVA con el nombre <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">#Tarea3_Nombre_Apellido</code></span>
+          </div>
+        </div>
+      </div>
+      
+      <div style="background:#1a4731;border:1px solid rgba(74,222,128,.3);border-radius:9px;padding:14px 18px;margin-top:16px;font-size:13px;color:var(--muted)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#4ADE80;margin-bottom:10px">// Solución docente</div>
+        <div style="padding:5px 0;border-bottom:1px solid #1a4731">A: suma=0 → for i in range(1,N+1): suma+=i → print(suma). Con N=5: 1+2+3+4+5=15.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">B: total=0 → for i in range(N): nota=float(input()) → if 0<=nota<=10: total+=nota → promedio=total/N.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">C: for i in range(1,13): print(f"{n} x {i} = {n*i}").</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">Solo pares: range(2,N+1,2) o if i%2==0. Solo impares: range(1,N+1,2) o if i%2!=0.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">range(N) → 0..N-1. range(1,N+1) → 1..N. range(1,N) → 1..N-1, FALTA el último número, suma incorrecta.</div>
+      </div>
+    </div>
+    <div id="mission-2" class="mission-panel">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <div style="width:48px;height:48px;border-radius:10px;background:#062830;border:1px solid #06B6D444;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#06B6D4;flex-shrink:0">G2</div>
+        <div>
+          <div style="font-size:17px;font-weight:700;margin-bottom:2px">Grupo 2 — Bucle WHILE y Validación</div>
+          <div style="font-size:13px;color:var(--muted);font-family:'JetBrains Mono',monospace">Taller grupal · Semana 3</div>
+        </div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-bottom:14px;font-size:14px;color:var(--muted);line-height:1.7">Su grupo aplicará el bucle <strong style="color:#06B6D4"><code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">while</code></strong> para resolver problemas donde el número de repeticiones no se conoce de antemano — depende de una condición. Recuerden siempre actualizar la variable de control dentro del bucle para evitar bucles infinitos. Estructura obligatoria: <strong style="color:#06B6D4">Análisis → Diseño → Código</strong>.</div>
+      <div style="background:#010409;border:1px solid var(--border);border-radius:9px;overflow:hidden;margin-bottom:14px">
+        <div style="display:flex;align-items:center;padding:8px 14px;background:var(--surface2);border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);gap:8px">
+          <div style="display:flex;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:#FF5F56"></span><span style="width:8px;height:8px;border-radius:50%;background:#FFBD2E"></span><span style="width:8px;height:8px;border-radius:50%;background:#27C93F"></span></div>Datos del caso
+        </div>
+        <div style="padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.9">
+          <div><span style="color:var(--muted)">Estructura requerida:</span> <span style="color:#06B6D4;font-weight:700">Análisis (Entrada / Procesamiento / Salida)</span></div><div><span style="color:var(--muted)">Diseño:</span> <span style="color:#06B6D4;font-weight:700">Diagrama de flujo o pseudocódigo</span></div><div><span style="color:var(--muted)">Código:</span> <span style="color:#06B6D4;font-weight:700">Python 3 ejecutado en VS Code</span></div><div><span style="color:var(--muted)">Valor total:</span> <span style="color:#06B6D4;font-weight:700">20 puntos (Análisis 6 pts + Diseño 7 pts + Código 7 pts)</span></div><div><span style="color:var(--muted)">Herramienta:</span> <span style="color:#06B6D4;font-weight:700">Visual Studio Code + Python 3</span></div>
+        </div>
+      </div>
+      <div style="background:var(--surface);border:1px solid #06B6D444;border-radius:var(--radius);overflow:hidden;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:#062830;border-bottom:1px solid #06B6D444">
+          <div style="font-size:20px">❓</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;color:#06B6D4">Preguntas de análisis</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">Respondan en grupo y prepárense para exponer</div>
+          </div>
+        </div>
+        <div style="padding:16px 18px"><div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+        
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#062830;color:#06B6D4;border:1px solid #06B6D444;flex-shrink:0;margin-top:1px">Q1</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#06B6D4">Problema A — Contador descendente:</strong> Escribe un programa con <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">while</code> que pida un número entero positivo <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">N</code> al usuario y cuente regresivamente desde <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">N</code> hasta 1, imprimiendo cada número. Al terminar imprime <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">"¡Despegue!"</code>. Presenta Análisis, Diseño y Código.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#062830;color:#06B6D4;border:1px solid #06B6D444;flex-shrink:0;margin-top:1px">Q2</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#06B6D4">Problema B — Adivina el número:</strong> Escribe un programa que genere un número secreto entre 1 y 10 (puedes declararlo como <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">secreto = 7</code>) y use un <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">while</code> para pedir al usuario que lo adivine. Cada intento debe mostrar si el número es mayor o menor al secreto. El bucle termina cuando el usuario adivina correctamente.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#062830;color:#06B6D4;border:1px solid #06B6D444;flex-shrink:0;margin-top:1px">Q3</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#06B6D4">Problema C — Validación de contraseña:</strong> Escribe un programa que defina una contraseña correcta (ej: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">"python2025"</code>) y use un <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">while</code> para pedir la contraseña al usuario. Si es incorrecta muestra <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">"Contraseña incorrecta, intente de nuevo"</code>. Cuando sea correcta muestra <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">"Acceso concedido"</code>. Limita a 3 intentos máximo.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#062830;color:#06B6D4;border:1px solid #06B6D444;flex-shrink:0;margin-top:1px">Q4</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#06B6D4">Análisis de riesgo — Bucle infinito:</strong> Muestra un ejemplo de código INCORRECTO con <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">while</code> que produce un bucle infinito. Luego muestra la versión corregida. Explica qué línea faltaba y por qué es tan importante.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#062830;color:#06B6D4;border:1px solid #06B6D444;flex-shrink:0;margin-top:1px">Q5</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#06B6D4">Reflexión de cierre:</strong> ¿En qué situaciones usarías <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">for</code> y en cuáles usarías <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">while</code>? Da un ejemplo real de la vida cotidiana (no de programación) que se parezca a cada tipo de bucle.</div>
+            
+          </div>
+        </div>
+      </div></div>
+      </div>
+      
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-top:18px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px">// Entregable<span style="flex:1;height:1px;background:var(--border);display:block"></span></div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Análisis completo (Entrada / Procesamiento / Salida) de los <strong style="color:#06B6D4">3 problemas</strong></span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Diseño en pseudocódigo de al menos <strong style="color:#06B6D4">2 problemas</strong> con la condición del while claramente marcada</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Código Python funcionando para los <strong style="color:#06B6D4">3 problemas</strong> con capturas de consola</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Ejemplo de bucle infinito <strong style="color:#06B6D4">incorrecto</strong> y su corrección (pregunta 4)</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Subir <strong style="color:#06B6D4">PDF + archivo .py</strong> a EVA con el nombre <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">#Tarea3_Nombre_Apellido</code></span>
+          </div>
+        </div>
+      </div>
+      
+      <div style="background:#1a4731;border:1px solid rgba(74,222,128,.3);border-radius:9px;padding:14px 18px;margin-top:16px;font-size:13px;color:var(--muted)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#4ADE80;margin-bottom:10px">// Solución docente</div>
+        <div style="padding:5px 0;border-bottom:1px solid #1a4731">A: contador=N → while contador>=1: print(contador) → contador-=1 → print("¡Despegue!").</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">B: secreto=7 → intentos=0 → while intento!=secreto: pedir intento, comparar, intentos+=1.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">C: while intentos<3 and clave!=correcta: pedir clave, intentos+=1. After: if clave==correcta: "Acceso concedido" else: "Bloqueado".</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">Infinito: while x<=5: print(x) — falta x+=1. Correcto: while x<=5: print(x); x+=1.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">for → cantidad conocida (leer 30 alumnos). while → condición incierta (esperar respuesta del servidor).</div>
+      </div>
+    </div>
+    <div id="mission-3" class="mission-panel">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <div style="width:48px;height:48px;border-radius:10px;background:#052e16;border:1px solid #10B98144;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#10B981;flex-shrink:0">G3</div>
+        <div>
+          <div style="font-size:17px;font-weight:700;margin-bottom:2px">Grupo 3 — BREAK y CONTINUE — Control de Flujo</div>
+          <div style="font-size:13px;color:var(--muted);font-family:'JetBrains Mono',monospace">Taller grupal · Semana 3</div>
+        </div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-bottom:14px;font-size:14px;color:var(--muted);line-height:1.7">Su grupo investigará y aplicará las sentencias <strong style="color:#10B981"><code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">break</code></strong> y <strong style="color:#10B981"><code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">continue</code></strong> para controlar el flujo dentro de bucles. Estas sentencias permiten salir anticipadamente o saltar iteraciones sin modificar la condición del bucle. Estructura obligatoria: <strong style="color:#10B981">Análisis → Diseño → Código</strong>.</div>
+      <div style="background:#010409;border:1px solid var(--border);border-radius:9px;overflow:hidden;margin-bottom:14px">
+        <div style="display:flex;align-items:center;padding:8px 14px;background:var(--surface2);border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);gap:8px">
+          <div style="display:flex;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:#FF5F56"></span><span style="width:8px;height:8px;border-radius:50%;background:#FFBD2E"></span><span style="width:8px;height:8px;border-radius:50%;background:#27C93F"></span></div>Datos del caso
+        </div>
+        <div style="padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.9">
+          <div><span style="color:var(--muted)">Estructura requerida:</span> <span style="color:#10B981;font-weight:700">Análisis (Entrada / Procesamiento / Salida)</span></div><div><span style="color:var(--muted)">Diseño:</span> <span style="color:#10B981;font-weight:700">Diagrama de flujo o pseudocódigo</span></div><div><span style="color:var(--muted)">Código:</span> <span style="color:#10B981;font-weight:700">Python 3 ejecutado en VS Code</span></div><div><span style="color:var(--muted)">Valor total:</span> <span style="color:#10B981;font-weight:700">20 puntos (Análisis 6 pts + Diseño 7 pts + Código 7 pts)</span></div><div><span style="color:var(--muted)">Herramienta:</span> <span style="color:#10B981;font-weight:700">Visual Studio Code + Python 3</span></div>
+        </div>
+      </div>
+      <div style="background:var(--surface);border:1px solid #10B98144;border-radius:var(--radius);overflow:hidden;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:#052e16;border-bottom:1px solid #10B98144">
+          <div style="font-size:20px">❓</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;color:#10B981">Preguntas de análisis</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">Respondan en grupo y prepárense para exponer</div>
+          </div>
+        </div>
+        <div style="padding:16px 18px"><div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+        
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#052e16;color:#10B981;border:1px solid #10B98144;flex-shrink:0;margin-top:1px">Q1</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#10B981">Problema A — Búsqueda con BREAK:</strong> Escribe un programa que pida al usuario una lista de 10 números (usando <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">for</code> e <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">input()</code> en cada iteración). Si en algún momento el usuario ingresa el número <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">0</code>, el programa debe detenerse inmediatamente con <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">break</code> e imprimir cuántos números ingresó antes del 0. Presenta Análisis, Diseño y Código.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#052e16;color:#10B981;border:1px solid #10B98144;flex-shrink:0;margin-top:1px">Q2</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#10B981">Problema B — Filtro con CONTINUE:</strong> Escribe un programa que imprima todos los números del 1 al 20 <strong style="color:#10B981">excepto los múltiplos de 3</strong>. Usa <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">continue</code> para saltar esos números. Muestra también cuántos números se imprimieron en total.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#052e16;color:#10B981;border:1px solid #10B98144;flex-shrink:0;margin-top:1px">Q3</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#10B981">Problema C — Menú interactivo:</strong> Escribe un programa que muestre un menú con opciones: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">1. Saludar</code>, <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">2. Despedirse</code>, <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">3. Salir</code>. Use un <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">while True</code> con <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">break</code> para salir cuando el usuario elija la opción 3. Si elige una opción inválida, usa <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">continue</code> para volver al menú sin ejecutar nada.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#052e16;color:#10B981;border:1px solid #10B98144;flex-shrink:0;margin-top:1px">Q4</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#10B981">Comparativa <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">break</code> vs condición en <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">while</code>:</strong> El siguiente programa usa <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">break</code>: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">while True: x=int(input()) → if x==0: break</code>. Reescríbelo sin usar <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">break</code>, usando solo la condición del <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">while</code>. ¿Cuál versión es más legible? ¿Hay diferencia en el resultado?</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#052e16;color:#10B981;border:1px solid #10B98144;flex-shrink:0;margin-top:1px">Q5</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#10B981">Reflexión de cierre:</strong> Explica con tus palabras qué hace exactamente <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">continue</code> — ¿salta a dónde exactamente? ¿Qué pasa con el código que está DESPUÉS del <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">continue</code> dentro del mismo bucle? Ilustra con un ejemplo de 3 líneas.</div>
+            
+          </div>
+        </div>
+      </div></div>
+      </div>
+      
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-top:18px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px">// Entregable<span style="flex:1;height:1px;background:var(--border);display:block"></span></div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Análisis completo de los <strong style="color:#10B981">3 problemas</strong></span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Diseño con diagrama que muestre claramente dónde ocurre el <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">break</code> o <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">continue</code></span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Código Python de los <strong style="color:#10B981">3 problemas</strong> con capturas de ejecución</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Comparativa escrita <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">break</code> vs <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">while</code> con ambas versiones del código (pregunta 4)</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Subir <strong style="color:#10B981">PDF + archivo .py</strong> a EVA con el nombre <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">#Tarea3_Nombre_Apellido</code></span>
+          </div>
+        </div>
+      </div>
+      
+      <div style="background:#1a4731;border:1px solid rgba(74,222,128,.3);border-radius:9px;padding:14px 18px;margin-top:16px;font-size:13px;color:var(--muted)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#4ADE80;margin-bottom:10px">// Solución docente</div>
+        <div style="padding:5px 0;border-bottom:1px solid #1a4731">A: for i in range(10): num=int(input()) → if num==0: print(f"Ingresaste {i} números") → break → else: ingresados+=1.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">B: for i in range(1,21): if i%3==0: continue → print(i) → contador+=1. Total: 14 números (excluye 3,6,9,12,15,18).</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">C: while True: mostrar menú → opcion=int(input()) → if op==1: print("Hola") → elif op==2: print("Adiós") → elif op==3: break → else: continue.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">break vs while: ambos equivalentes. while requiere leer el dato antes del bucle (doble lectura). break es más directo para este patrón.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">continue salta al inicio del siguiente ciclo — el código posterior en esa iteración no se ejecuta.</div>
+      </div>
+    </div>
+    <div id="mission-4" class="mission-panel">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <div style="width:48px;height:48px;border-radius:10px;background:#1e1340;border:1px solid #8B5CF644;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#8B5CF6;flex-shrink:0">G4</div>
+        <div>
+          <div style="font-size:17px;font-weight:700;margin-bottom:2px">Grupo 4 — FOR Anidado y Patrones</div>
+          <div style="font-size:13px;color:var(--muted);font-family:'JetBrains Mono',monospace">Taller grupal · Semana 3</div>
+        </div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-bottom:14px;font-size:14px;color:var(--muted);line-height:1.7">Su grupo explorará los <strong style="color:#8B5CF6">bucles anidados</strong> — un <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">for</code> dentro de otro <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">for</code>. Son fundamentales para trabajar con matrices, tablas y patrones visuales. También aplicarán bucles para resolver el <strong style="color:#8B5CF6">Caso 1 del identificador de llamadas</strong> con validación completa. Estructura: <strong style="color:#8B5CF6">Análisis → Diseño → Código</strong>.</div>
+      <div style="background:#010409;border:1px solid var(--border);border-radius:9px;overflow:hidden;margin-bottom:14px">
+        <div style="display:flex;align-items:center;padding:8px 14px;background:var(--surface2);border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);gap:8px">
+          <div style="display:flex;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:#FF5F56"></span><span style="width:8px;height:8px;border-radius:50%;background:#FFBD2E"></span><span style="width:8px;height:8px;border-radius:50%;background:#27C93F"></span></div>Datos del caso
+        </div>
+        <div style="padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.9">
+          <div><span style="color:var(--muted)">Estructura requerida:</span> <span style="color:#8B5CF6;font-weight:700">Análisis (Entrada / Procesamiento / Salida)</span></div><div><span style="color:var(--muted)">Diseño:</span> <span style="color:#8B5CF6;font-weight:700">Diagrama de flujo o pseudocódigo</span></div><div><span style="color:var(--muted)">Código:</span> <span style="color:#8B5CF6;font-weight:700">Python 3 ejecutado en VS Code</span></div><div><span style="color:var(--muted)">Valor total:</span> <span style="color:#8B5CF6;font-weight:700">20 puntos (Análisis 6 pts + Diseño 7 pts + Código 7 pts)</span></div><div><span style="color:var(--muted)">Herramienta:</span> <span style="color:#8B5CF6;font-weight:700">Visual Studio Code + Python 3</span></div>
+        </div>
+      </div>
+      <div style="background:var(--surface);border:1px solid #8B5CF644;border-radius:var(--radius);overflow:hidden;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:#1e1340;border-bottom:1px solid #8B5CF644">
+          <div style="font-size:20px">❓</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;color:#8B5CF6">Preguntas de análisis</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">Respondan en grupo y prepárense para exponer</div>
+          </div>
+        </div>
+        <div style="padding:16px 18px"><div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+        
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1e1340;color:#8B5CF6;border:1px solid #8B5CF644;flex-shrink:0;margin-top:1px">Q1</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#8B5CF6">Problema A — Tabla de multiplicar completa:</strong> Escribe un programa que use dos bucles <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">for</code> anidados para imprimir la tabla de multiplicar del 1 al 5 (todas las tablas, no solo una). El formato debe ser: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">"1 x 1 = 1"</code>, <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">"1 x 2 = 2"</code>, ..., <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">"5 x 12 = 60"</code>. Presenta Análisis, Diseño y Código.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1e1340;color:#8B5CF6;border:1px solid #8B5CF644;flex-shrink:0;margin-top:1px">Q2</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#8B5CF6">Problema B — Patrón de asteriscos:</strong> Escribe un programa que pida un número <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">N</code> y dibuje un triángulo de asteriscos de N filas. La fila 1 tiene 1 asterisco, la fila 2 tiene 2, etc. Usa bucles anidados.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1e1340;color:#8B5CF6;border:1px solid #8B5CF644;flex-shrink:0;margin-top:1px">Q3</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#8B5CF6">Problema C — Caso 1 completo:</strong> Implementa el <strong style="color:#8B5CF6">Caso 1 completo</strong> del identificador de tipo de llamada del Ecuador. El programa debe: (a) validar que se ingresen solo dígitos con <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">while</code>, (b) analizar sufijo y longitud, (c) mostrar el tipo de llamada con la provincia/región si es nacional. Incluye todos los sufijos de la guía.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1e1340;color:#8B5CF6;border:1px solid #8B5CF644;flex-shrink:0;margin-top:1px">Q4</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#8B5CF6">Extensión del Caso 1:</strong> Modifica el Caso 1 para que el programa permita identificar <strong style="color:#8B5CF6">múltiples números</strong> usando un bucle <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">while</code>. Que siga pidiendo números hasta que el usuario ingrese <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">"0"</code> para salir. Muestra un resumen final: cuántas llamadas locales, nacionales y celulares identificó.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1e1340;color:#8B5CF6;border:1px solid #8B5CF644;flex-shrink:0;margin-top:1px">Q5</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#8B5CF6">Reflexión de cierre:</strong> En el bucle anidado del Problema A, si el bucle externo corre 5 veces y el interno 12 veces, ¿cuántas veces en total se ejecuta el <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">print</code> de la multiplicación? ¿Cómo cambiaría ese número si el externo fuera de 1 al 10 y el interno de 1 al 10?</div>
+            
+          </div>
+        </div>
+      </div></div>
+      </div>
+      
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-top:18px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px">// Entregable<span style="flex:1;height:1px;background:var(--border);display:block"></span></div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Análisis de los <strong style="color:#8B5CF6">3 problemas</strong> (A, B, C)</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Diseño con pseudocódigo que muestre la <strong style="color:#8B5CF6">estructura anidada</strong> del bucle</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Código Python de los <strong style="color:#8B5CF6">3 problemas</strong> con capturas de la consola</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Extensión del Caso 1 con contadores (pregunta 4)</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Subir <strong style="color:#8B5CF6">PDF + archivo .py</strong> a EVA con el nombre <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">#Tarea3_Nombre_Apellido</code></span>
+          </div>
+        </div>
+      </div>
+      
+      <div style="background:#1a4731;border:1px solid rgba(74,222,128,.3);border-radius:9px;padding:14px 18px;margin-top:16px;font-size:13px;color:var(--muted)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#4ADE80;margin-bottom:10px">// Solución docente</div>
+        <div style="padding:5px 0;border-bottom:1px solid #1a4731">A: for n in range(1,6): for i in range(1,13): print(f"{n} x {i} = {n*i}"). Total: 60 líneas.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">B: for fila in range(1,N+1): for _ in range(fila): print("<em style="font-style:italic;color:#8B949E">",end="") → print(). Con N=4: </em>, <strong style="color:#8B5CF6">, </strong><em style="font-style:italic;color:#8B949E">, </em><em style="font-style:italic;color:#8B949E">*</em>.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">C: while not num.isdigit(): pedir num. sufijo=num[0:2], long=len(num). if sufijo=="04" and 7<=long<=9: LOCAL. elif sufijo in ["02","03","06","07"] and long==9: NACIONAL. elif sufijo=="09" and long==10: CELULAR. else: ERROR.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">Extensión: while num!="0": clasificar → incrementar contador → pedir nuevo num. Al final: print(locales, nacionales, celulares).</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">60 prints con 5×12. 100 prints con 10×10. Complejidad cuadrática O(n²).</div>
+      </div>
+    </div>
+    <div id="mission-5" class="mission-panel">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <div style="width:48px;height:48px;border-radius:10px;background:#1f0814;border:1px solid #F43F5E44;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#F43F5E;flex-shrink:0">G5</div>
+        <div>
+          <div style="font-size:17px;font-weight:700;margin-bottom:2px">Grupo 5 — Caso 1 Completo — Identificador de Llamadas</div>
+          <div style="font-size:13px;color:var(--muted);font-family:'JetBrains Mono',monospace">Taller grupal · Semana 3</div>
+        </div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-bottom:14px;font-size:14px;color:var(--muted);line-height:1.7">Su grupo desarrollará el <strong style="color:#F43F5E">Caso 1 completo</strong> de la guía oficial: el identificador de tipo de llamada telefónica del Ecuador. Este es el ejercicio central de la práctica de aula — deben resolverlo siguiendo <strong style="color:#F43F5E">exactamente</strong> la estructura requerida: Análisis, Diseño y Código. Valor: 20 puntos.</div>
+      <div style="background:#010409;border:1px solid var(--border);border-radius:9px;overflow:hidden;margin-bottom:14px">
+        <div style="display:flex;align-items:center;padding:8px 14px;background:var(--surface2);border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);gap:8px">
+          <div style="display:flex;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:#FF5F56"></span><span style="width:8px;height:8px;border-radius:50%;background:#FFBD2E"></span><span style="width:8px;height:8px;border-radius:50%;background:#27C93F"></span></div>Datos del caso
+        </div>
+        <div style="padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.9">
+          <div><span style="color:var(--muted)">Caso oficial:</span> <span style="color:#F43F5E;font-weight:700">Identificador de tipo de llamada telefónica del Ecuador</span></div><div><span style="color:var(--muted)">Sufijo 04:</span> <span style="color:#F43F5E;font-weight:700">Llamada LOCAL (Guayaquil y Costa) → 7 a 9 dígitos</span></div><div><span style="color:var(--muted)">Sufijo 02:</span> <span style="color:#F43F5E;font-weight:700">NACIONAL → Quito / Pichincha → 9 dígitos</span></div><div><span style="color:var(--muted)">Sufijo 03:</span> <span style="color:#F43F5E;font-weight:700">NACIONAL → Ambato / Tungurahua → 9 dígitos</span></div><div><span style="color:var(--muted)">Sufijo 06:</span> <span style="color:#F43F5E;font-weight:700">NACIONAL → Ibarra / Imbabura → 9 dígitos</span></div><div><span style="color:var(--muted)">Sufijo 07:</span> <span style="color:#F43F5E;font-weight:700">NACIONAL → Cuenca / Azuay → 9 dígitos</span></div><div><span style="color:var(--muted)">Sufijo 09:</span> <span style="color:#F43F5E;font-weight:700">CELULAR → todas las operadoras → 10 dígitos</span></div><div><span style="color:var(--muted)">Otro sufijo:</span> <span style="color:#F43F5E;font-weight:700">INGRESE CORRECTAMENTE EL NÚMERO</span></div><div><span style="color:var(--muted)">Valor total:</span> <span style="color:#F43F5E;font-weight:700">20 puntos (Análisis 6 + Diseño 7 + Código 7)</span></div>
+        </div>
+      </div>
+      <div style="background:var(--surface);border:1px solid #F43F5E44;border-radius:var(--radius);overflow:hidden;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:#1f0814;border-bottom:1px solid #F43F5E44">
+          <div style="font-size:20px">❓</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;color:#F43F5E">Preguntas de análisis</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">Respondan en grupo y prepárense para exponer</div>
+          </div>
+        </div>
+        <div style="padding:16px 18px"><div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+        
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1f0814;color:#F43F5E;border:1px solid #F43F5E44;flex-shrink:0;margin-top:1px">Q1</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#F43F5E">Análisis completo:</strong> Identifica y documenta la Entrada, el Procesamiento y la Salida del Caso 1. ¿Qué datos ingresa el usuario? ¿Qué operaciones se realizan con esos datos? ¿Qué muestra el programa al final? Sé específico — no es suficiente decir "el número", especifica el tipo de dato, las restricciones y el formato.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1f0814;color:#F43F5E;border:1px solid #F43F5E44;flex-shrink:0;margin-top:1px">Q2</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#F43F5E">Diseño — Diagrama de flujo:</strong> Diseña el diagrama de flujo completo del Caso 1. Debe incluir: inicio, lectura del dato, validación de dígitos (bucle while), verificación del sufijo y longitud (decisiones if/elif), mensajes de salida y fin. Cada decisión debe tener rama verdadero y falso claramente marcadas.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1f0814;color:#F43F5E;border:1px solid #F43F5E44;flex-shrink:0;margin-top:1px">Q3</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#F43F5E">Código — Versión básica:</strong> Implementa el Caso 1 en Python. El programa debe pedir el número, validar que sean solo dígitos con <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">while</code>, extraer el sufijo con slicing, verificar la longitud y mostrar el tipo de llamada correcto. Incluye captura de la ejecución con al menos 4 números de prueba distintos.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1f0814;color:#F43F5E;border:1px solid #F43F5E44;flex-shrink:0;margin-top:1px">Q4</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#F43F5E">Código — Versión mejorada con bucle:</strong> Extiende la versión básica para que el programa use un bucle <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">while</code> que permita identificar múltiples números sin reiniciar el programa. El usuario ingresa <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">"salir"</code> para terminar. Al final muestra estadísticas: total de llamadas analizadas, cuántas de cada tipo.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1f0814;color:#F43F5E;border:1px solid #F43F5E44;flex-shrink:0;margin-top:1px">Q5</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#F43F5E">Pruebas y verificación:</strong> Crea una tabla de pruebas con al menos 8 números diferentes (2 locales, 2 nacionales diferentes, 1 celular, 1 con sufijo inválido, 1 demasiado corto, 1 demasiado largo). Para cada uno anota: número ingresado, resultado esperado, resultado obtenido, ¿coincide?</div>
+            
+          </div>
+        </div>
+      </div></div>
+      </div>
+      
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-top:18px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px">// Entregable<span style="flex:1;height:1px;background:var(--border);display:block"></span></div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span><strong style="color:#F43F5E">Análisis</strong> detallado: Entrada / Procesamiento / Salida con tipos de datos y restricciones</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span><strong style="color:#F43F5E">Diseño</strong>: Diagrama de flujo completo con todas las decisiones del Caso 1</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span><strong style="color:#F43F5E">Código versión básica</strong> con capturas de 4 números de prueba</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span><strong style="color:#F43F5E">Código versión mejorada</strong> con bucle y estadísticas finales</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span><strong style="color:#F43F5E">Tabla de pruebas</strong> con 8 casos verificados</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Subir <strong style="color:#F43F5E">PDF + archivo .py</strong> a EVA con el nombre <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">#Tarea3_Nombre_Apellido</code></span>
+          </div>
+        </div>
+      </div>
+      
+      <div style="background:#1a4731;border:1px solid rgba(74,222,128,.3);border-radius:9px;padding:14px 18px;margin-top:16px;font-size:13px;color:var(--muted)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#4ADE80;margin-bottom:10px">// Solución docente</div>
+        <div style="padding:5px 0;border-bottom:1px solid #1a4731">Análisis: Entrada=string dígitos 7-10 chars. Procesamiento=isdigit(), sufijo=num[0:2], longitud=len(num), if/elif/else. Salida=tipo de llamada o error.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">Código básico: num=input() → while not num.isdigit(): num=input() → sufijo=num[0:2] → long=len(num) → if sufijo=="04" and 7<=long<=9: "LOCAL" → elif sufijo in ["02","03","06","07"] and long==9: "NACIONAL "+ciudad → elif sufijo=="09" and long==10: "CELULAR" → else: "ERROR".</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">Versión mejorada: while True: num=input() → if num.lower()=="salir": break → [análisis] → contador+=1. Final: print stats.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">Pruebas: 042345678→LOCAL✓, 0423456→LOCAL✓(7 dígitos), 022345678→NAC Quito✓, 072345678→NAC Cuenca✓, 0987654321→CELULAR✓, 051234567→ERROR✓, 04→ERROR✓(muy corto), 04234567890→ERROR✓(muy largo).</div>
+      </div>
+    </div>
+
+  <div style="margin-top:40px;text-align:center">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:12px">// Acceso docente — guía de respuestas</div>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <input id="sol-in" type="password" placeholder="clave docente" style="background:#010409;border:1px solid var(--border);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:13px;padding:8px 14px;border-radius:7px;outline:none;letter-spacing:.1em;width:200px" onkeydown="if(event.key==='Enter')chkSol()">
+      <button onclick="chkSol()" style="background:#052e16;border:1px solid rgba(74,222,128,.3);color:#4ADE80;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;padding:8px 18px;border-radius:7px;cursor:pointer">Ver guía</button>
+    </div>
+  </div>
+
+  <div id="global-sol" class="global-solution">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#4ADE80;text-transform:uppercase;letter-spacing:.1em;margin-bottom:18px;display:flex;align-items:center;gap:10px">// Guía de respuestas — Vista docente<span style="flex:1;height:1px;background:rgba(74,222,128,.2);display:block"></span></div>
+    <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin-bottom:12px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#F59E0B;margin-bottom:10px">G1 — Suma y Promedio con FOR · Clave: <span style="background:#2d2208;padding:2px 8px;border-radius:4px">bucle-for-g1</span></div>
+        <div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">A: suma=0 → for i in range(1,N+1): suma+=i → print(suma). Con N=5: 1+2+3+4+5=15.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">B: total=0 → for i in range(N): nota=float(input()) → if 0<=nota<=10: total+=nota → promedio=total/N.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">C: for i in range(1,13): print(f"{n} x {i} = {n*i}").</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Solo pares: range(2,N+1,2) o if i%2==0. Solo impares: range(1,N+1,2) o if i%2!=0.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">range(N) → 0..N-1. range(1,N+1) → 1..N. range(1,N) → 1..N-1, FALTA el último número, suma incorrecta.</div>
+      </div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin-bottom:12px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#06B6D4;margin-bottom:10px">G2 — Bucle WHILE y Validación · Clave: <span style="background:#062830;padding:2px 8px;border-radius:4px">bucle-while-g2</span></div>
+        <div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">A: contador=N → while contador>=1: print(contador) → contador-=1 → print("¡Despegue!").</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">B: secreto=7 → intentos=0 → while intento!=secreto: pedir intento, comparar, intentos+=1.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">C: while intentos<3 and clave!=correcta: pedir clave, intentos+=1. After: if clave==correcta: "Acceso concedido" else: "Bloqueado".</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Infinito: while x<=5: print(x) — falta x+=1. Correcto: while x<=5: print(x); x+=1.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">for → cantidad conocida (leer 30 alumnos). while → condición incierta (esperar respuesta del servidor).</div>
+      </div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin-bottom:12px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#10B981;margin-bottom:10px">G3 — BREAK y CONTINUE — Control de Flujo · Clave: <span style="background:#052e16;padding:2px 8px;border-radius:4px">break-continue-g3</span></div>
+        <div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">A: for i in range(10): num=int(input()) → if num==0: print(f"Ingresaste {i} números") → break → else: ingresados+=1.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">B: for i in range(1,21): if i%3==0: continue → print(i) → contador+=1. Total: 14 números (excluye 3,6,9,12,15,18).</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">C: while True: mostrar menú → opcion=int(input()) → if op==1: print("Hola") → elif op==2: print("Adiós") → elif op==3: break → else: continue.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">break vs while: ambos equivalentes. while requiere leer el dato antes del bucle (doble lectura). break es más directo para este patrón.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">continue salta al inicio del siguiente ciclo — el código posterior en esa iteración no se ejecuta.</div>
+      </div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin-bottom:12px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#8B5CF6;margin-bottom:10px">G4 — FOR Anidado y Patrones · Clave: <span style="background:#1e1340;padding:2px 8px;border-radius:4px">for-anidado-g4</span></div>
+        <div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">A: for n in range(1,6): for i in range(1,13): print(f"{n} x {i} = {n*i}"). Total: 60 líneas.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">B: for fila in range(1,N+1): for _ in range(fila): print("<em style="font-style:italic;color:#8B949E">",end="") → print(). Con N=4: </em>, <strong style="color:#8B5CF6">, </strong><em style="font-style:italic;color:#8B949E">, </em><em style="font-style:italic;color:#8B949E">*</em>.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">C: while not num.isdigit(): pedir num. sufijo=num[0:2], long=len(num). if sufijo=="04" and 7<=long<=9: LOCAL. elif sufijo in ["02","03","06","07"] and long==9: NACIONAL. elif sufijo=="09" and long==10: CELULAR. else: ERROR.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Extensión: while num!="0": clasificar → incrementar contador → pedir nuevo num. Al final: print(locales, nacionales, celulares).</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">60 prints con 5×12. 100 prints con 10×10. Complejidad cuadrática O(n²).</div>
+      </div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin-bottom:12px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#F43F5E;margin-bottom:10px">G5 — Caso 1 Completo — Identificador de Llamadas · Clave: <span style="background:#1f0814;padding:2px 8px;border-radius:4px">caso1-llamadas-g5</span></div>
+        <div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Análisis: Entrada=string dígitos 7-10 chars. Procesamiento=isdigit(), sufijo=num[0:2], longitud=len(num), if/elif/else. Salida=tipo de llamada o error.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Código básico: num=input() → while not num.isdigit(): num=input() → sufijo=num[0:2] → long=len(num) → if sufijo=="04" and 7<=long<=9: "LOCAL" → elif sufijo in ["02","03","06","07"] and long==9: "NACIONAL "+ciudad → elif sufijo=="09" and long==10: "CELULAR" → else: "ERROR".</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Versión mejorada: while True: num=input() → if num.lower()=="salir": break → [análisis] → contador+=1. Final: print stats.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Pruebas: 042345678→LOCAL✓, 0423456→LOCAL✓(7 dígitos), 022345678→NAC Quito✓, 072345678→NAC Cuenca✓, 0987654321→CELULAR✓, 051234567→ERROR✓, 04→ERROR✓(muy corto), 04234567890→ERROR✓(muy largo).</div>
+      </div>
+  </div>
+
+</div>
+
+<footer>
+  Instituto Tecnológico de Negocios &nbsp;·&nbsp; <span>INP — Taller Semana 3</span>
+</footer>
+
+<script>
+const CLAVES={1:"bucle-for-g1",2:"bucle-while-g2",3:"break-continue-g3",4:"for-anidado-g4",5:"caso1-llamadas-g5"};
+const CLAVE_DOC="inpitb2025s3";
+let secs=2400,run=false,iv;
+function fmt(s){const m=Math.floor(s/60),sc=s%60;return(m<10?'0':'')+m+':'+(sc<10?'0':'')+sc}
+document.getElementById('td').textContent=fmt(secs);
+function toggleTimer(){run=!run;const b=document.getElementById('tbtn');
+  if(run){b.textContent='⏸ pausar';b.classList.add('on');
+    iv=setInterval(()=>{if(secs>0){secs--;document.getElementById('td').textContent=fmt(secs);}
+      else{clearInterval(iv);run=false;b.textContent='▶ iniciar';b.classList.remove('on');document.getElementById('td').style.color='#FF7B72';}
+    },1000);
+  }else{clearInterval(iv);b.textContent='▶ iniciar';b.classList.remove('on');}
+}
+function resetTimer(){clearInterval(iv);run=false;secs=2400;
+  document.getElementById('td').textContent=fmt(secs);document.getElementById('td').style.color='';
+  const b=document.getElementById('tbtn');b.textContent='▶ iniciar';b.classList.remove('on');}
+function sel(n){
+  [1,2,3,4,5].forEach(i=>{
+    document.getElementById('access-'+i).classList.remove('vis');
+    document.getElementById('mission-'+i).classList.remove('vis');
+  });
+  document.getElementById('access-'+n).classList.add('vis');
+  document.getElementById('access-'+n).scrollIntoView({behavior:'smooth',block:'center'});
+}
+function ck(n){
+  const v=document.getElementById('ki-'+n).value.trim();
+  if(v===CLAVES[n]){
+    document.getElementById('access-'+n).classList.remove('vis');
+    document.getElementById('mission-'+n).classList.add('vis');
+    document.getElementById('mission-'+n).scrollIntoView({behavior:'smooth',block:'start'});
+    document.getElementById('ke-'+n).style.display='none';
+  }else{
+    document.getElementById('ke-'+n).style.display='block';
+    document.getElementById('ki-'+n).style.borderColor='#FF7B72';
+    setTimeout(()=>document.getElementById('ki-'+n).style.borderColor='',1500);
+  }
+}
+function chkSol(){
+  if(document.getElementById('sol-in').value.trim()===CLAVE_DOC){
+    document.getElementById('global-sol').classList.add('vis');
+    document.getElementById('global-sol').scrollIntoView({behavior:'smooth'});
+  }else{
+    document.getElementById('sol-in').style.borderColor='#FF7B72';
+    setTimeout(()=>document.getElementById('sol-in').style.borderColor='',1500);
+  }
+}
+</script>
+</body></html>
