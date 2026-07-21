@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Taller S3 — INP101 · Instituto Tecnológico de Negocios</title>
+<script>
+(function(){
+  const saved = localStorage.getItem('itb-theme') || 'dark';
+  if(saved === 'light') document.documentElement.classList.add('light');
+})();
+function toggleTheme(){
+  const isLight = document.documentElement.classList.toggle('light');
+  localStorage.setItem('itb-theme', isLight ? 'light' : 'dark');
+  const icon = document.getElementById('theme-icon');
+  if(icon) icon.textContent = isLight ? '☀️' : '🌙';
+}
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+/* ── DARK MODE (default) ── */
+:root{
+  --bg:#0D1117;--surface:#161B22;--surface2:#1C2129;
+  --border:#21262D;--border2:#30363D;
+  --ac:#8B5CF6;--ac-dim:#1e1340;--ac2:#8B5CF6;
+  --muted:#8B949E;--text:#E6EDF3;--radius:10px;
+  --green:#4ADE80;--green-dim:#1a4731;
+  --amber:#F59E0B;--amber-dim:#2d2208;
+  --rose:#FF7B72;--blue:#3B82F6;--blue-dim:#0c1d3f;
+  --grid-line:rgba(255,255,255,.012);
+  --nav-bg:rgba(13,17,23,.92);
+  --code-bg:#010409;
+  --shadow:0 4px 24px rgba(0,0,0,.4);
+}
+
+/* ── LIGHT MODE ── */
+html.light{
+  --bg:#F6F8FA;--surface:#FFFFFF;--surface2:#F0F2F5;
+  --border:#D0D7DE;--border2:#C5CDD5;
+  --muted:#656D76;--text:#1F2328;
+  --green:#1A7F37;--green-dim:#DAFBE1;
+  --amber:#9A6700;--amber-dim:#FFF8C5;
+  --rose:#CF222E;--blue:#0969DA;--blue-dim:#DDF4FF;
+  --ac-dim:#F0EEFF;
+  --grid-line:rgba(0,0,0,.04);
+  --nav-bg:rgba(246,248,250,.94);
+  --code-bg:#F6F8FA;
+  --shadow:0 4px 24px rgba(0,0,0,.08);
+}
+html.light .code-block,
+html.light .code-body,
+html.light .cb-eq,
+html.light .cb-in{color:#1F2328 !important}
+html.light body::before{
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) !important
+}
+
+/* ── THEME TOGGLE SWITCH ── */
+.theme-toggle{display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none;flex-shrink:0}
+.toggle-track{width:38px;height:20px;border-radius:20px;background:var(--border2);border:1px solid var(--border);
+  position:relative;transition:background .25s;cursor:pointer;flex-shrink:0}
+html.light .toggle-track{background:#D0D7DE}
+.toggle-knob{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+  background:var(--muted);transition:all .25s;display:flex;align-items:center;justify-content:center;font-size:8px}
+html.light .toggle-knob{transform:translateX(18px);background:var(--amber)}
+.toggle-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);white-space:nowrap}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden;transition:background .25s,color .25s}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  background-size:44px 44px;transition:opacity .25s}
+nav{position:sticky;top:0;z-index:100;background:var(--nav-bg);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;height:54px;gap:12px;transition:background .25s,border-color .25s}
+.nav-brand{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;color:var(--ac);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.nav-brand .sep{color:var(--border)}.nav-brand .dim{color:var(--muted);font-weight:400}
+.nav-badge{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--ac-dim);border:1px solid var(--border);color:var(--ac);padding:3px 10px;border-radius:20px;white-space:nowrap}
+.nav-back{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:3px 10px;border-radius:6px;text-decoration:none;transition:all .2s;white-space:nowrap}
+.nav-back:hover{color:var(--text);border-color:var(--ac)}
+.wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 1.5rem}
+.sec-tag{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+.sec-tag::after{content:'';flex:1;height:1px;background:var(--border)}
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:26px 2rem;text-align:center;color:var(--muted);font-size:13px;font-family:'JetBrains Mono',monospace;margin-top:20px}
+footer span{color:var(--ac)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}
+th{background:var(--surface2);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:9px 13px;border:1px solid var(--border);text-align:left}
+td{padding:9px 13px;border:1px solid var(--border);color:var(--muted);vertical-align:middle;transition:background .2s}
+tr:hover td{background:var(--surface2)}
+td:first-child{font-family:'JetBrains Mono',monospace;color:var(--ac);font-weight:600}
+
+.hero{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:52px 1.5rem 36px;text-align:center}
+.hero h1{font-family:'JetBrains Mono',monospace;font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:700;line-height:1.1;margin-bottom:10px}
+.groups-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:28px}
+.gcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 10px;text-align:center;cursor:pointer;transition:all .22s}
+.gcard:hover{transform:translateY(-3px)}
+.access-panel{display:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;margin-bottom:20px;text-align:center}
+.access-panel.vis{display:block}
+.key-input{background:#010409;border:1px solid var(--border);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:15px;padding:10px 16px;border-radius:7px;width:220px;outline:none;letter-spacing:.12em;text-align:center;transition:border-color .2s}
+.key-input:focus{border-color:var(--ac)}
+.key-err{font-family:'JetBrains Mono',monospace;font-size:12px;color:#FF7B72;margin-top:10px;display:none}
+.mission-panel{display:none}.mission-panel.vis{display:block}
+.nav-timer{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber);display:flex;align-items:center;gap:6px}
+#td{font-size:16px;font-weight:700;min-width:58px}
+.tbtn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;padding:3px 8px;border-radius:5px;cursor:pointer;transition:all .2s}
+.tbtn:hover{color:var(--text)}.tbtn.on{background:#1e1340;color:var(--ac);border-color:#8B5CF644}
+.global-solution{display:none;background:var(--surface);border:1px solid rgba(74,222,128,.3);border-radius:var(--radius);padding:26px;margin-top:32px}
+.global-solution.vis{display:block}
+@media(max-width:640px){.groups-grid{grid-template-columns:repeat(3,1fr)}}
+</style></head><body>
+<nav>
+  <div class="nav-brand">
+    <span>💻</span>
+    INP101 <span class="sep">/</span><span class="dim">taller-semana-2</span>
+  </div>
+  <div class="nav-timer">⏱ <span id="td">40:00</span>
+    <button class="tbtn" id="tbtn" onclick="toggleTimer()">▶ iniciar</button>
+    <button class="tbtn" onclick="resetTimer()">↺</button>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <div class="theme-toggle" onclick="toggleTheme()" title="Cambiar modo claro/oscuro">
+    <div class="toggle-track"><div class="toggle-knob" id="theme-icon">🌙</div></div>
+    <span class="toggle-label">tema</span>
+  </div>
+    <a class="nav-back" href="index.html">↩ Semana 2</a>
+  </div>
+</nav>
+
+<div style="position:relative;z-index:1;max-width:860px;margin:0 auto;padding:48px 1.5rem 36px;text-align:center">
+  <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:10px">
+    <span style="flex:1;max-width:60px;height:1px;background:var(--border);display:block"></span>
+    Semana 2 · Taller grupal · INP101
+    <span style="flex:1;max-width:60px;height:1px;background:var(--border);display:block"></span>
+  </div>
+  <h1 style="font-family:'JetBrains Mono',monospace;font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:700;line-height:1.1;margin-bottom:10px">
+    <span style="color:var(--muted)">Fundamentos de Programación con Python</span>
+  </h1>
+  <p style="color:var(--muted);font-size:14px;max-width:520px;margin:0 auto 24px;line-height:1.7">Los estudiantes trabajarán en equipos para resolver dos ejercicios básicos de programación utilizando variables, entrada de datos y estructuras condicionales. Además, investigarán dos conceptos relacionados con Python y socializarán sus respuestas al finalizar el taller.</p>
+  <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:11px;padding:4px 12px;border-radius:20px;background:#1e1340;border:1px solid #8B5CF644;color:var(--ac)">10 Grupos</span>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:11px;padding:4px 12px;border-radius:20px;background:#1e1340;border:1px solid #8B5CF644;color:var(--ac)">40 minutos</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:12px;display:flex;align-items:center;gap:8px">// Selecciona tu grupo<span style="flex:1;height:1px;background:var(--border);display:block"></span></div>
+  <div class="groups-grid">
+    <div class="gcard" onclick="sel(1)" style="border-color:#3B82F644">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;margin-bottom:4px;color:#3B82F6">G1</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:5px">Grupo 1</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.4">Equipo 1</div>
+      </div><div class="gcard" onclick="sel(2)" style="border-color:#10B98144">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;margin-bottom:4px;color:#10B981">G2</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:5px">Grupo 2</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.4">Equipo 2</div>
+      </div><div class="gcard" onclick="sel(3)" style="border-color:#F59E0B44">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;margin-bottom:4px;color:#F59E0B">G3</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:5px">Grupo 3</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.4">Equipo 3</div>
+      </div><div class="gcard" onclick="sel(4)" style="border-color:#EF444444">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;margin-bottom:4px;color:#EF4444">G4</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:5px">Grupo 4</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.4">Equipo 4</div>
+      </div><div class="gcard" onclick="sel(5)" style="border-color:#8B5CF644">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;margin-bottom:4px;color:#8B5CF6">G5</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:5px">Grupo 5</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.4">Equipo 5</div>
+      </div><div class="gcard" onclick="sel(6)" style="border-color:#06B6D444">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;margin-bottom:4px;color:#06B6D4">G6</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:5px">Grupo 6</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.4">Equipo 6</div>
+      </div><div class="gcard" onclick="sel(7)" style="border-color:#84CC1644">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;margin-bottom:4px;color:#84CC16">G7</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:5px">Grupo 7</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.4">Equipo 7</div>
+      </div><div class="gcard" onclick="sel(8)" style="border-color:#F9731644">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;margin-bottom:4px;color:#F97316">G8</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:5px">Grupo 8</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.4">Equipo 8</div>
+      </div><div class="gcard" onclick="sel(9)" style="border-color:#EC489944">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;margin-bottom:4px;color:#EC4899">G9</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:5px">Grupo 9</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.4">Equipo 9</div>
+      </div><div class="gcard" onclick="sel(10)" style="border-color:#14B8A644">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;margin-bottom:4px;color:#14B8A6">G10</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:5px">Grupo 10</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.4">Equipo 10</div>
+      </div>
+  </div>
+
+  
+    <div id="access-1" class="access-panel">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#3B82F6;margin-bottom:6px">🔒 Grupo 1 — Equipo 1</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:18px">Ingresa la clave de tu grupo</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <input class="key-input" id="ki-1" type="password" placeholder="clave del grupo" onkeydown="if(event.key==='Enter')ck(1)">
+        <button style="background:#3B82F6;color:#0D1117;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;padding:10px 22px;border-radius:7px;border:none;cursor:pointer" onclick="ck(1)">Acceder</button>
+      </div>
+      <div class="key-err" id="ke-1">⚠ Clave incorrecta</div>
+    </div>
+    <div id="access-2" class="access-panel">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#10B981;margin-bottom:6px">🔒 Grupo 2 — Equipo 2</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:18px">Ingresa la clave de tu grupo</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <input class="key-input" id="ki-2" type="password" placeholder="clave del grupo" onkeydown="if(event.key==='Enter')ck(2)">
+        <button style="background:#10B981;color:#0D1117;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;padding:10px 22px;border-radius:7px;border:none;cursor:pointer" onclick="ck(2)">Acceder</button>
+      </div>
+      <div class="key-err" id="ke-2">⚠ Clave incorrecta</div>
+    </div>
+    <div id="access-3" class="access-panel">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#F59E0B;margin-bottom:6px">🔒 Grupo 3 — Equipo 3</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:18px">Ingresa la clave de tu grupo</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <input class="key-input" id="ki-3" type="password" placeholder="clave del grupo" onkeydown="if(event.key==='Enter')ck(3)">
+        <button style="background:#F59E0B;color:#0D1117;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;padding:10px 22px;border-radius:7px;border:none;cursor:pointer" onclick="ck(3)">Acceder</button>
+      </div>
+      <div class="key-err" id="ke-3">⚠ Clave incorrecta</div>
+    </div>
+    <div id="access-4" class="access-panel">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#EF4444;margin-bottom:6px">🔒 Grupo 4 — Equipo 4</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:18px">Ingresa la clave de tu grupo</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <input class="key-input" id="ki-4" type="password" placeholder="clave del grupo" onkeydown="if(event.key==='Enter')ck(4)">
+        <button style="background:#EF4444;color:#0D1117;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;padding:10px 22px;border-radius:7px;border:none;cursor:pointer" onclick="ck(4)">Acceder</button>
+      </div>
+      <div class="key-err" id="ke-4">⚠ Clave incorrecta</div>
+    </div>
+    <div id="access-5" class="access-panel">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#8B5CF6;margin-bottom:6px">🔒 Grupo 5 — Equipo 5</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:18px">Ingresa la clave de tu grupo</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <input class="key-input" id="ki-5" type="password" placeholder="clave del grupo" onkeydown="if(event.key==='Enter')ck(5)">
+        <button style="background:#8B5CF6;color:#0D1117;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;padding:10px 22px;border-radius:7px;border:none;cursor:pointer" onclick="ck(5)">Acceder</button>
+      </div>
+      <div class="key-err" id="ke-5">⚠ Clave incorrecta</div>
+    </div>
+    <div id="access-6" class="access-panel">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#06B6D4;margin-bottom:6px">🔒 Grupo 6 — Equipo 6</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:18px">Ingresa la clave de tu grupo</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <input class="key-input" id="ki-6" type="password" placeholder="clave del grupo" onkeydown="if(event.key==='Enter')ck(6)">
+        <button style="background:#06B6D4;color:#0D1117;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;padding:10px 22px;border-radius:7px;border:none;cursor:pointer" onclick="ck(6)">Acceder</button>
+      </div>
+      <div class="key-err" id="ke-6">⚠ Clave incorrecta</div>
+    </div>
+    <div id="access-7" class="access-panel">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#84CC16;margin-bottom:6px">🔒 Grupo 7 — Equipo 7</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:18px">Ingresa la clave de tu grupo</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <input class="key-input" id="ki-7" type="password" placeholder="clave del grupo" onkeydown="if(event.key==='Enter')ck(7)">
+        <button style="background:#84CC16;color:#0D1117;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;padding:10px 22px;border-radius:7px;border:none;cursor:pointer" onclick="ck(7)">Acceder</button>
+      </div>
+      <div class="key-err" id="ke-7">⚠ Clave incorrecta</div>
+    </div>
+    <div id="access-8" class="access-panel">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#F97316;margin-bottom:6px">🔒 Grupo 8 — Equipo 8</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:18px">Ingresa la clave de tu grupo</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <input class="key-input" id="ki-8" type="password" placeholder="clave del grupo" onkeydown="if(event.key==='Enter')ck(8)">
+        <button style="background:#F97316;color:#0D1117;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;padding:10px 22px;border-radius:7px;border:none;cursor:pointer" onclick="ck(8)">Acceder</button>
+      </div>
+      <div class="key-err" id="ke-8">⚠ Clave incorrecta</div>
+    </div>
+    <div id="access-9" class="access-panel">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#EC4899;margin-bottom:6px">🔒 Grupo 9 — Equipo 9</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:18px">Ingresa la clave de tu grupo</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <input class="key-input" id="ki-9" type="password" placeholder="clave del grupo" onkeydown="if(event.key==='Enter')ck(9)">
+        <button style="background:#EC4899;color:#0D1117;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;padding:10px 22px;border-radius:7px;border:none;cursor:pointer" onclick="ck(9)">Acceder</button>
+      </div>
+      <div class="key-err" id="ke-9">⚠ Clave incorrecta</div>
+    </div>
+    <div id="access-10" class="access-panel">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#14B8A6;margin-bottom:6px">🔒 Grupo 10 — Equipo 10</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:18px">Ingresa la clave de tu grupo</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <input class="key-input" id="ki-10" type="password" placeholder="clave del grupo" onkeydown="if(event.key==='Enter')ck(10)">
+        <button style="background:#14B8A6;color:#0D1117;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;padding:10px 22px;border-radius:7px;border:none;cursor:pointer" onclick="ck(10)">Acceder</button>
+      </div>
+      <div class="key-err" id="ke-10">⚠ Clave incorrecta</div>
+    </div>
+  
+    <div id="mission-1" class="mission-panel">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <div style="width:48px;height:48px;border-radius:10px;background:#0c1d3f;border:1px solid #3B82F644;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#3B82F6;flex-shrink:0">G1</div>
+        <div>
+          <div style="font-size:17px;font-weight:700;margin-bottom:2px">Grupo 1 — Equipo 1</div>
+          <div style="font-size:13px;color:var(--muted);font-family:'JetBrains Mono',monospace">Taller grupal · Semana 2</div>
+        </div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-bottom:14px;font-size:14px;color:var(--muted);line-height:1.7">Su equipo deberá desarrollar dos programas sencillos utilizando Python y responder dos preguntas de investigación.</div>
+      <div style="background:#010409;border:1px solid var(--border);border-radius:9px;overflow:hidden;margin-bottom:14px">
+        <div style="display:flex;align-items:center;padding:8px 14px;background:var(--surface2);border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);gap:8px">
+          <div style="display:flex;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:#FF5F56"></span><span style="width:8px;height:8px;border-radius:50%;background:#FFBD2E"></span><span style="width:8px;height:8px;border-radius:50%;background:#27C93F"></span></div>Datos del caso
+        </div>
+        <div style="padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.9">
+          <div><span style="color:var(--muted)">Lenguaje:</span> <span style="color:#3B82F6;font-weight:700">Python</span></div><div><span style="color:var(--muted)">Herramientas:</span> <span style="color:#3B82F6;font-weight:700">VS Code o IDLE</span></div><div><span style="color:var(--muted)">Temas:</span> <span style="color:#3B82F6;font-weight:700">Variables, `input()`, `print()`, `if`, `elif` y `else`</span></div>
+        </div>
+      </div>
+      <div style="background:var(--surface);border:1px solid #3B82F644;border-radius:var(--radius);overflow:hidden;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:#0c1d3f;border-bottom:1px solid #3B82F644">
+          <div style="font-size:20px">❓</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;color:#3B82F6">Preguntas de análisis</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">Respondan en grupo y prepárense para exponer</div>
+          </div>
+        </div>
+        <div style="padding:16px 18px"><div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+        
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#0c1d3f;color:#3B82F6;border:1px solid #3B82F644;flex-shrink:0;margin-top:1px">Q1</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#3B82F6">Ejercicio 1:</strong> Desarrolle un programa que solicite el nombre y la edad de una persona. Si la edad es mayor o igual a 18 años, deberá mostrar el mensaje <strong style="color:#3B82F6">"Mayor de edad"</strong>; caso contrario, <strong style="color:#3B82F6">"Menor de edad"</strong>.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#0c1d3f;color:#3B82F6;border:1px solid #3B82F644;flex-shrink:0;margin-top:1px">Q2</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#3B82F6">Ejercicio 2:</strong> Solicite una nota entre 0 y 10 y clasifíquela como:</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#0c1d3f;color:#3B82F6;border:1px solid #3B82F644;flex-shrink:0;margin-top:1px">Q3</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Investigue: ¿Qué significa que Python sea un lenguaje <strong style="color:#3B82F6">interpretado</strong>?</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#0c1d3f;color:#3B82F6;border:1px solid #3B82F644;flex-shrink:0;margin-top:1px">Q4</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Investigue: ¿Qué función cumple la función <strong style="color:#3B82F6">input()</strong> en Python?</div>
+            
+          </div>
+        </div>
+      </div></div>
+      </div>
+      
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-top:18px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px">// Entregable<span style="flex:1;height:1px;background:var(--border);display:block"></span></div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Código del Ejercicio 1.</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Código del Ejercicio 2.</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Respuesta de las dos preguntas investigadas.</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Exposición de 3 minutos.</span>
+          </div>
+        </div>
+      </div>
+      
+      <div style="background:#1a4731;border:1px solid rgba(74,222,128,.3);border-radius:9px;padding:14px 18px;margin-top:16px;font-size:13px;color:var(--muted)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#4ADE80;margin-bottom:10px">// Solución docente</div>
+        <div style="padding:5px 0;border-bottom:1px solid #1a4731">Q1: Utilizar una estructura <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">if-else</code>.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">Q2: Utilizar una estructura <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">if-elif-else</code>.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">Q3: Python ejecuta el código mediante un intérprete, sin necesidad de compilar previamente.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">Q4: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">input()</code> permite capturar información ingresada por el usuario.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">---</div>
+      </div>
+    </div>
+    <div id="mission-2" class="mission-panel">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <div style="width:48px;height:48px;border-radius:10px;background:#052e16;border:1px solid #10B98144;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#10B981;flex-shrink:0">G2</div>
+        <div>
+          <div style="font-size:17px;font-weight:700;margin-bottom:2px">Grupo 2 — Equipo 2</div>
+          <div style="font-size:13px;color:var(--muted);font-family:'JetBrains Mono',monospace">Taller grupal · Semana 2</div>
+        </div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-bottom:14px;font-size:14px;color:var(--muted);line-height:1.7">Realice las mismas actividades del taller aplicando buenas prácticas de programación.</div>
+      <div style="background:#010409;border:1px solid var(--border);border-radius:9px;overflow:hidden;margin-bottom:14px">
+        <div style="display:flex;align-items:center;padding:8px 14px;background:var(--surface2);border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);gap:8px">
+          <div style="display:flex;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:#FF5F56"></span><span style="width:8px;height:8px;border-radius:50%;background:#FFBD2E"></span><span style="width:8px;height:8px;border-radius:50%;background:#27C93F"></span></div>Datos del caso
+        </div>
+        <div style="padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.9">
+          <div><span style="color:var(--muted)">Lenguaje:</span> <span style="color:#10B981;font-weight:700">Python</span></div><div><span style="color:var(--muted)">Herramientas:</span> <span style="color:#10B981;font-weight:700">VS Code o IDLE</span></div><div><span style="color:var(--muted)">Temas:</span> <span style="color:#10B981;font-weight:700">Variables, operadores de comparación y estructuras condicionales.</span></div>
+        </div>
+      </div>
+      <div style="background:var(--surface);border:1px solid #10B98144;border-radius:var(--radius);overflow:hidden;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:#052e16;border-bottom:1px solid #10B98144">
+          <div style="font-size:20px">❓</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;color:#10B981">Preguntas de análisis</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">Respondan en grupo y prepárense para exponer</div>
+          </div>
+        </div>
+        <div style="padding:16px 18px"><div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+        
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#052e16;color:#10B981;border:1px solid #10B98144;flex-shrink:0;margin-top:1px">Q1</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#10B981">Ejercicio 1:</strong> Solicite dos números e indique cuál es el mayor. Si son iguales, informe al usuario.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#052e16;color:#10B981;border:1px solid #10B98144;flex-shrink:0;margin-top:1px">Q2</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6"><strong style="color:#10B981">Ejercicio 2:</strong> Solicite un número e indique si es positivo, negativo o cero.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#052e16;color:#10B981;border:1px solid #10B98144;flex-shrink:0;margin-top:1px">Q3</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Investigue: ¿Qué diferencia existe entre <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">=</code> y <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">==</code>?</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#052e16;color:#10B981;border:1px solid #10B98144;flex-shrink:0;margin-top:1px">Q4</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Investigue: ¿Qué es una variable en programación?</div>
+            
+          </div>
+        </div>
+      </div></div>
+      </div>
+      
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-top:18px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px">// Entregable<span style="flex:1;height:1px;background:var(--border);display:block"></span></div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Código de ambos ejercicios.</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Respuesta de las preguntas investigadas.</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Exposición de 3 minutos.</span>
+          </div>
+        </div>
+      </div>
+      
+      <div style="background:#1a4731;border:1px solid rgba(74,222,128,.3);border-radius:9px;padding:14px 18px;margin-top:16px;font-size:13px;color:var(--muted)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#4ADE80;margin-bottom:10px">// Solución docente</div>
+        <div style="padding:5px 0;border-bottom:1px solid #1a4731">Q1: Comparar utilizando <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">if</code>, <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">elif</code> y <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">else</code>.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">Q2: Comparar el número con cero.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">Q3: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">=</code> asigna valores; <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">==</code> compara valores.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">Q4: Una variable almacena información en memoria.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">---</div>
+      </div>
+    </div>
+    <div id="mission-3" class="mission-panel">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <div style="width:48px;height:48px;border-radius:10px;background:#2d2208;border:1px solid #F59E0B44;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#F59E0B;flex-shrink:0">G3</div>
+        <div>
+          <div style="font-size:17px;font-weight:700;margin-bottom:2px">Grupo 3 — Equipo 3</div>
+          <div style="font-size:13px;color:var(--muted);font-family:'JetBrains Mono',monospace">Taller grupal · Semana 2</div>
+        </div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-bottom:14px;font-size:14px;color:var(--muted);line-height:1.7">Resolver los ejercicios utilizando estructuras condicionales.</div>
+      <div style="background:#010409;border:1px solid var(--border);border-radius:9px;overflow:hidden;margin-bottom:14px">
+        <div style="display:flex;align-items:center;padding:8px 14px;background:var(--surface2);border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);gap:8px">
+          <div style="display:flex;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:#FF5F56"></span><span style="width:8px;height:8px;border-radius:50%;background:#FFBD2E"></span><span style="width:8px;height:8px;border-radius:50%;background:#27C93F"></span></div>Datos del caso
+        </div>
+        <div style="padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.9">
+          <div><span style="color:var(--muted)">Lenguaje:</span> <span style="color:#F59E0B;font-weight:700">Python</span></div>
+        </div>
+      </div>
+      <div style="background:var(--surface);border:1px solid #F59E0B44;border-radius:var(--radius);overflow:hidden;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:#2d2208;border-bottom:1px solid #F59E0B44">
+          <div style="font-size:20px">❓</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;color:#F59E0B">Preguntas de análisis</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">Respondan en grupo y prepárense para exponer</div>
+          </div>
+        </div>
+        <div style="padding:16px 18px"><div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+        
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#2d2208;color:#F59E0B;border:1px solid #F59E0B44;flex-shrink:0;margin-top:1px">Q1</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Solicite el precio de un producto y determine si aplica descuento cuando el valor supera los $100.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#2d2208;color:#F59E0B;border:1px solid #F59E0B44;flex-shrink:0;margin-top:1px">Q2</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Solicite una temperatura e indique si hace frío, clima agradable o calor.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#2d2208;color:#F59E0B;border:1px solid #F59E0B44;flex-shrink:0;margin-top:1px">Q3</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Investigue qué es un algoritmo.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#2d2208;color:#F59E0B;border:1px solid #F59E0B44;flex-shrink:0;margin-top:1px">Q4</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Investigue qué significa IDE.</div>
+            
+          </div>
+        </div>
+      </div></div>
+      </div>
+      
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-top:18px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px">// Entregable<span style="flex:1;height:1px;background:var(--border);display:block"></span></div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Código.</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Respuestas.</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Exposición.</span>
+          </div>
+        </div>
+      </div>
+      
+      <div style="background:#1a4731;border:1px solid rgba(74,222,128,.3);border-radius:9px;padding:14px 18px;margin-top:16px;font-size:13px;color:var(--muted)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#4ADE80;margin-bottom:10px">// Solución docente</div>
+        <div style="padding:5px 0;border-bottom:1px solid #1a4731">Q1: Utilizar <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">if-else</code>.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">Q2: Utilizar <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">if-elif-else</code>.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">---</div>
+      </div>
+    </div>
+    <div id="mission-4" class="mission-panel">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <div style="width:48px;height:48px;border-radius:10px;background:#1a1a1a;border:1px solid #EF444444;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#EF4444;flex-shrink:0">G4</div>
+        <div>
+          <div style="font-size:17px;font-weight:700;margin-bottom:2px">Grupo 4 — Equipo 4</div>
+          <div style="font-size:13px;color:var(--muted);font-family:'JetBrains Mono',monospace">Taller grupal · Semana 2</div>
+        </div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-bottom:14px;font-size:14px;color:var(--muted);line-height:1.7">Resolver problemas básicos de decisión.</div>
+      <div style="background:#010409;border:1px solid var(--border);border-radius:9px;overflow:hidden;margin-bottom:14px">
+        <div style="display:flex;align-items:center;padding:8px 14px;background:var(--surface2);border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);gap:8px">
+          <div style="display:flex;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:#FF5F56"></span><span style="width:8px;height:8px;border-radius:50%;background:#FFBD2E"></span><span style="width:8px;height:8px;border-radius:50%;background:#27C93F"></span></div>Datos del caso
+        </div>
+        <div style="padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.9">
+          <div><span style="color:var(--muted)">Lenguaje:</span> <span style="color:#EF4444;font-weight:700">Python</span></div>
+        </div>
+      </div>
+      <div style="background:var(--surface);border:1px solid #EF444444;border-radius:var(--radius);overflow:hidden;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:#1a1a1a;border-bottom:1px solid #EF444444">
+          <div style="font-size:20px">❓</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;color:#EF4444">Preguntas de análisis</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">Respondan en grupo y prepárense para exponer</div>
+          </div>
+        </div>
+        <div style="padding:16px 18px"><div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+        
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1a1a1a;color:#EF4444;border:1px solid #EF444444;flex-shrink:0;margin-top:1px">Q1</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Solicite un número y determine si es par o impar.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1a1a1a;color:#EF4444;border:1px solid #EF444444;flex-shrink:0;margin-top:1px">Q2</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Solicite tres números e indique cuál es el mayor.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1a1a1a;color:#EF4444;border:1px solid #EF444444;flex-shrink:0;margin-top:1px">Q3</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Investigue qué hace la función <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">print()</code>.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1a1a1a;color:#EF4444;border:1px solid #EF444444;flex-shrink:0;margin-top:1px">Q4</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Investigue qué es una sentencia condicional.</div>
+            
+          </div>
+        </div>
+      </div></div>
+      </div>
+      
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-top:18px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px">// Entregable<span style="flex:1;height:1px;background:var(--border);display:block"></span></div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Código.</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Respuestas.</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Exposición.</span>
+          </div>
+        </div>
+      </div>
+      
+      <div style="background:#1a4731;border:1px solid rgba(74,222,128,.3);border-radius:9px;padding:14px 18px;margin-top:16px;font-size:13px;color:var(--muted)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#4ADE80;margin-bottom:10px">// Solución docente</div>
+        <div style="padding:5px 0;border-bottom:1px solid #1a4731">Q1: Utilizar <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">%</code>.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">Q2: Comparar mediante <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">if</code>.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">---</div>
+      </div>
+    </div>
+    <div id="mission-5" class="mission-panel">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <div style="width:48px;height:48px;border-radius:10px;background:#1e1340;border:1px solid #8B5CF644;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#8B5CF6;flex-shrink:0">G5</div>
+        <div>
+          <div style="font-size:17px;font-weight:700;margin-bottom:2px">Grupo 5 — Equipo 5</div>
+          <div style="font-size:13px;color:var(--muted);font-family:'JetBrains Mono',monospace">Taller grupal · Semana 2</div>
+        </div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-bottom:14px;font-size:14px;color:var(--muted);line-height:1.7">Resolver ejercicios de programación básica.</div>
+      <div style="background:#010409;border:1px solid var(--border);border-radius:9px;overflow:hidden;margin-bottom:14px">
+        <div style="display:flex;align-items:center;padding:8px 14px;background:var(--surface2);border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);gap:8px">
+          <div style="display:flex;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:#FF5F56"></span><span style="width:8px;height:8px;border-radius:50%;background:#FFBD2E"></span><span style="width:8px;height:8px;border-radius:50%;background:#27C93F"></span></div>Datos del caso
+        </div>
+        <div style="padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.9">
+          <div><span style="color:var(--muted)">Lenguaje:</span> <span style="color:#8B5CF6;font-weight:700">Python</span></div>
+        </div>
+      </div>
+      <div style="background:var(--surface);border:1px solid #8B5CF644;border-radius:var(--radius);overflow:hidden;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:#1e1340;border-bottom:1px solid #8B5CF644">
+          <div style="font-size:20px">❓</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;color:#8B5CF6">Preguntas de análisis</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">Respondan en grupo y prepárense para exponer</div>
+          </div>
+        </div>
+        <div style="padding:16px 18px"><div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+        
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1e1340;color:#8B5CF6;border:1px solid #8B5CF644;flex-shrink:0;margin-top:1px">Q1</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Solicite una contraseña y verifique si coincide con "python123".</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1e1340;color:#8B5CF6;border:1px solid #8B5CF644;flex-shrink:0;margin-top:1px">Q2</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Solicite una edad e indique si puede votar.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1e1340;color:#8B5CF6;border:1px solid #8B5CF644;flex-shrink:0;margin-top:1px">Q3</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Investigue qué es un compilador.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1e1340;color:#8B5CF6;border:1px solid #8B5CF644;flex-shrink:0;margin-top:1px">Q4</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Investigue la diferencia entre Python y C.</div>
+            
+          </div>
+        </div>
+      </div></div>
+      </div>
+      
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-top:18px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px">// Entregable<span style="flex:1;height:1px;background:var(--border);display:block"></span></div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Código.</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Respuestas.</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Exposición.</span>
+          </div>
+        </div>
+      </div>
+      
+      <div style="background:#1a4731;border:1px solid rgba(74,222,128,.3);border-radius:9px;padding:14px 18px;margin-top:16px;font-size:13px;color:var(--muted)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#4ADE80;margin-bottom:10px">// Solución docente</div>
+        <div style="padding:5px 0;border-bottom:1px solid #1a4731">Q1: Comparar cadenas.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">Q2: Comparar edad.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">---</div>
+      </div>
+    </div>
+    <div id="mission-6" class="mission-panel">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <div style="width:48px;height:48px;border-radius:10px;background:#062830;border:1px solid #06B6D444;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#06B6D4;flex-shrink:0">G6</div>
+        <div>
+          <div style="font-size:17px;font-weight:700;margin-bottom:2px">Grupo 6 — Equipo 6</div>
+          <div style="font-size:13px;color:var(--muted);font-family:'JetBrains Mono',monospace">Taller grupal · Semana 2</div>
+        </div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-bottom:14px;font-size:14px;color:var(--muted);line-height:1.7">Resolver ejercicios utilizando operadores relacionales.</div>
+      <div style="background:#010409;border:1px solid var(--border);border-radius:9px;overflow:hidden;margin-bottom:14px">
+        <div style="display:flex;align-items:center;padding:8px 14px;background:var(--surface2);border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);gap:8px">
+          <div style="display:flex;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:#FF5F56"></span><span style="width:8px;height:8px;border-radius:50%;background:#FFBD2E"></span><span style="width:8px;height:8px;border-radius:50%;background:#27C93F"></span></div>Datos del caso
+        </div>
+        <div style="padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.9">
+          <div><span style="color:var(--muted)">Lenguaje:</span> <span style="color:#06B6D4;font-weight:700">Python</span></div>
+        </div>
+      </div>
+      <div style="background:var(--surface);border:1px solid #06B6D444;border-radius:var(--radius);overflow:hidden;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:#062830;border-bottom:1px solid #06B6D444">
+          <div style="font-size:20px">❓</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;color:#06B6D4">Preguntas de análisis</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">Respondan en grupo y prepárense para exponer</div>
+          </div>
+        </div>
+        <div style="padding:16px 18px"><div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+        
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#062830;color:#06B6D4;border:1px solid #06B6D444;flex-shrink:0;margin-top:1px">Q1</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Solicite dos números y determine si son iguales.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#062830;color:#06B6D4;border:1px solid #06B6D444;flex-shrink:0;margin-top:1px">Q2</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Solicite una nota y determine si aprueba con 7 puntos.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#062830;color:#06B6D4;border:1px solid #06B6D444;flex-shrink:0;margin-top:1px">Q3</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Investigue qué es un lenguaje de programación.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#062830;color:#06B6D4;border:1px solid #06B6D444;flex-shrink:0;margin-top:1px">Q4</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Investigue para qué sirve Python.</div>
+            
+          </div>
+        </div>
+      </div></div>
+      </div>
+      
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-top:18px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px">// Entregable<span style="flex:1;height:1px;background:var(--border);display:block"></span></div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Código.</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Respuestas.</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Exposición.</span>
+          </div>
+        </div>
+      </div>
+      
+      <div style="background:#1a4731;border:1px solid rgba(74,222,128,.3);border-radius:9px;padding:14px 18px;margin-top:16px;font-size:13px;color:var(--muted)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#4ADE80;margin-bottom:10px">// Solución docente</div>
+        <div style="padding:5px 0;border-bottom:1px solid #1a4731">Q1: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">==</code></div><div style="padding:5px 0;border-bottom:1px solid #1a4731">Q2: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">if-else</code></div><div style="padding:5px 0;border-bottom:1px solid #1a4731">---</div>
+      </div>
+    </div>
+    <div id="mission-7" class="mission-panel">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <div style="width:48px;height:48px;border-radius:10px;background:#1a1a1a;border:1px solid #84CC1644;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#84CC16;flex-shrink:0">G7</div>
+        <div>
+          <div style="font-size:17px;font-weight:700;margin-bottom:2px">Grupo 7 — Equipo 7</div>
+          <div style="font-size:13px;color:var(--muted);font-family:'JetBrains Mono',monospace">Taller grupal · Semana 2</div>
+        </div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-bottom:14px;font-size:14px;color:var(--muted);line-height:1.7">Aplicar estructuras condicionales.</div>
+      
+      <div style="background:var(--surface);border:1px solid #84CC1644;border-radius:var(--radius);overflow:hidden;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:#1a1a1a;border-bottom:1px solid #84CC1644">
+          <div style="font-size:20px">❓</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;color:#84CC16">Preguntas de análisis</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">Respondan en grupo y prepárense para exponer</div>
+          </div>
+        </div>
+        <div style="padding:16px 18px"><div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+        
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1a1a1a;color:#84CC16;border:1px solid #84CC1644;flex-shrink:0;margin-top:1px">Q1</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Solicite un año y determine si es bisiesto (investigue la fórmula).</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1a1a1a;color:#84CC16;border:1px solid #84CC1644;flex-shrink:0;margin-top:1px">Q2</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Solicite una hora (0-23) y muestre "Buenos días", "Buenas tardes" o "Buenas noches".</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1a1a1a;color:#84CC16;border:1px solid #84CC1644;flex-shrink:0;margin-top:1px">Q3</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Investigue qué significa código fuente.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1a1a1a;color:#84CC16;border:1px solid #84CC1644;flex-shrink:0;margin-top:1px">Q4</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Investigue qué es la sintaxis.</div>
+            
+          </div>
+        </div>
+      </div></div>
+      </div>
+      
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-top:18px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px">// Entregable<span style="flex:1;height:1px;background:var(--border);display:block"></span></div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Código.</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Investigación.</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Exposición.</span>
+          </div>
+        </div>
+      </div>
+      
+      <div style="background:#1a4731;border:1px solid rgba(74,222,128,.3);border-radius:9px;padding:14px 18px;margin-top:16px;font-size:13px;color:var(--muted)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#4ADE80;margin-bottom:10px">// Solución docente</div>
+        <div style="padding:5px 0;border-bottom:1px solid #1a4731">Q1: Aplicar la regla de años bisiestos.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">Q2: Comparar rangos de horas.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">---</div>
+      </div>
+    </div>
+    <div id="mission-8" class="mission-panel">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <div style="width:48px;height:48px;border-radius:10px;background:#2d1a08;border:1px solid #F9731644;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#F97316;flex-shrink:0">G8</div>
+        <div>
+          <div style="font-size:17px;font-weight:700;margin-bottom:2px">Grupo 8 — Equipo 8</div>
+          <div style="font-size:13px;color:var(--muted);font-family:'JetBrains Mono',monospace">Taller grupal · Semana 2</div>
+        </div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-bottom:14px;font-size:14px;color:var(--muted);line-height:1.7">Resolver problemas cotidianos.</div>
+      
+      <div style="background:var(--surface);border:1px solid #F9731644;border-radius:var(--radius);overflow:hidden;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:#2d1a08;border-bottom:1px solid #F9731644">
+          <div style="font-size:20px">❓</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;color:#F97316">Preguntas de análisis</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">Respondan en grupo y prepárense para exponer</div>
+          </div>
+        </div>
+        <div style="padding:16px 18px"><div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+        
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#2d1a08;color:#F97316;border:1px solid #F9731644;flex-shrink:0;margin-top:1px">Q1</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Solicite el salario de un empleado y determine si supera los $1000.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#2d1a08;color:#F97316;border:1px solid #F9731644;flex-shrink:0;margin-top:1px">Q2</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Solicite el número de un mes y muestre su nombre.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#2d1a08;color:#F97316;border:1px solid #F9731644;flex-shrink:0;margin-top:1px">Q3</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Investigue qué es un pseudocódigo.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#2d1a08;color:#F97316;border:1px solid #F9731644;flex-shrink:0;margin-top:1px">Q4</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Investigue qué significa depurar un programa.</div>
+            
+          </div>
+        </div>
+      </div></div>
+      </div>
+      
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-top:18px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px">// Entregable<span style="flex:1;height:1px;background:var(--border);display:block"></span></div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Código.</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Investigación.</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Exposición.</span>
+          </div>
+        </div>
+      </div>
+      
+      <div style="background:#1a4731;border:1px solid rgba(74,222,128,.3);border-radius:9px;padding:14px 18px;margin-top:16px;font-size:13px;color:var(--muted)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#4ADE80;margin-bottom:10px">// Solución docente</div>
+        <div style="padding:5px 0;border-bottom:1px solid #1a4731">Q1: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">if-else</code></div><div style="padding:5px 0;border-bottom:1px solid #1a4731">Q2: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">match-case</code> o <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">if-elif</code>.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">---</div>
+      </div>
+    </div>
+    <div id="mission-9" class="mission-panel">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <div style="width:48px;height:48px;border-radius:10px;background:#1a1a1a;border:1px solid #EC489944;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#EC4899;flex-shrink:0">G9</div>
+        <div>
+          <div style="font-size:17px;font-weight:700;margin-bottom:2px">Grupo 9 — Equipo 9</div>
+          <div style="font-size:13px;color:var(--muted);font-family:'JetBrains Mono',monospace">Taller grupal · Semana 2</div>
+        </div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-bottom:14px;font-size:14px;color:var(--muted);line-height:1.7">Resolver ejercicios básicos.</div>
+      
+      <div style="background:var(--surface);border:1px solid #EC489944;border-radius:var(--radius);overflow:hidden;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:#1a1a1a;border-bottom:1px solid #EC489944">
+          <div style="font-size:20px">❓</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;color:#EC4899">Preguntas de análisis</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">Respondan en grupo y prepárense para exponer</div>
+          </div>
+        </div>
+        <div style="padding:16px 18px"><div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+        
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1a1a1a;color:#EC4899;border:1px solid #EC489944;flex-shrink:0;margin-top:1px">Q1</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Solicite el lado de un cuadrado y calcule su área.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1a1a1a;color:#EC4899;border:1px solid #EC489944;flex-shrink:0;margin-top:1px">Q2</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Solicite dos números e indique si el primero es múltiplo del segundo.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1a1a1a;color:#EC4899;border:1px solid #EC489944;flex-shrink:0;margin-top:1px">Q3</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Investigue qué es un operador lógico.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1a1a1a;color:#EC4899;border:1px solid #EC489944;flex-shrink:0;margin-top:1px">Q4</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Investigue para qué sirve <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">elif</code>.</div>
+            
+          </div>
+        </div>
+      </div></div>
+      </div>
+      
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-top:18px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px">// Entregable<span style="flex:1;height:1px;background:var(--border);display:block"></span></div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Código.</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Investigación.</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Exposición.</span>
+          </div>
+        </div>
+      </div>
+      
+      <div style="background:#1a4731;border:1px solid rgba(74,222,128,.3);border-radius:9px;padding:14px 18px;margin-top:16px;font-size:13px;color:var(--muted)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#4ADE80;margin-bottom:10px">// Solución docente</div>
+        <div style="padding:5px 0;border-bottom:1px solid #1a4731">Q1: Área = lado × lado.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">Q2: Utilizar <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">%</code>.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">---</div>
+      </div>
+    </div>
+    <div id="mission-10" class="mission-panel">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <div style="width:48px;height:48px;border-radius:10px;background:#1a1a1a;border:1px solid #14B8A644;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#14B8A6;flex-shrink:0">G10</div>
+        <div>
+          <div style="font-size:17px;font-weight:700;margin-bottom:2px">Grupo 10 — Equipo 10</div>
+          <div style="font-size:13px;color:var(--muted);font-family:'JetBrains Mono',monospace">Taller grupal · Semana 2</div>
+        </div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-bottom:14px;font-size:14px;color:var(--muted);line-height:1.7">Aplicar todo lo aprendido durante la clase.</div>
+      
+      <div style="background:var(--surface);border:1px solid #14B8A644;border-radius:var(--radius);overflow:hidden;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:#1a1a1a;border-bottom:1px solid #14B8A644">
+          <div style="font-size:20px">❓</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;color:#14B8A6">Preguntas de análisis</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">Respondan en grupo y prepárense para exponer</div>
+          </div>
+        </div>
+        <div style="padding:16px 18px"><div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+        
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1a1a1a;color:#14B8A6;border:1px solid #14B8A644;flex-shrink:0;margin-top:1px">Q1</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Solicite una calificación y determine si es Excelente, Bueno, Regular o Reprobado.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1a1a1a;color:#14B8A6;border:1px solid #14B8A644;flex-shrink:0;margin-top:1px">Q2</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Solicite una opción de menú (1-3) y muestre la acción correspondiente.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1a1a1a;color:#14B8A6;border:1px solid #14B8A644;flex-shrink:0;margin-top:1px">Q3</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Investigue qué ventajas ofrece Python frente a otros lenguajes.</div>
+            
+          </div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:#1a1a1a;color:#14B8A6;border:1px solid #14B8A644;flex-shrink:0;margin-top:1px">Q4</div>
+          <div>
+            <div style="font-size:14px;color:var(--text);line-height:1.6">Investigue en qué áreas se utiliza Python actualmente.</div>
+            
+          </div>
+        </div>
+      </div></div>
+      </div>
+      
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-top:18px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px">// Entregable<span style="flex:1;height:1px;background:var(--border);display:block"></span></div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Código.</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Investigación.</span>
+          </div>
+          <div style="display:flex;gap:9px;font-size:13px;color:var(--muted)">
+            <span style="color:#4ADE80;font-weight:700;flex-shrink:0">✓</span>
+            <span>Exposición de 3 minutos.</span>
+          </div>
+        </div>
+      </div>
+      
+      <div style="background:#1a4731;border:1px solid rgba(74,222,128,.3);border-radius:9px;padding:14px 18px;margin-top:16px;font-size:13px;color:var(--muted)">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#4ADE80;margin-bottom:10px">// Solución docente</div>
+        <div style="padding:5px 0;border-bottom:1px solid #1a4731">Q1: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">if-elif-else</code>.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">Q2: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">match-case</code> o <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">if-elif-else</code>.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">Q3: Sintaxis sencilla, gran comunidad y múltiples bibliotecas.</div><div style="padding:5px 0;border-bottom:1px solid #1a4731">Q4: Desarrollo web, ciencia de datos, inteligencia artificial, automatización y ciberseguridad.</div>
+      </div>
+    </div>
+
+  <div style="margin-top:40px;text-align:center">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:12px">// Acceso docente — guía de respuestas</div>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <input id="sol-in" type="password" placeholder="clave docente" style="background:#010409;border:1px solid var(--border);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:13px;padding:8px 14px;border-radius:7px;outline:none;letter-spacing:.1em;width:200px" onkeydown="if(event.key==='Enter')chkSol()">
+      <button onclick="chkSol()" style="background:#052e16;border:1px solid rgba(74,222,128,.3);color:#4ADE80;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;padding:8px 18px;border-radius:7px;cursor:pointer">Ver guía</button>
+    </div>
+  </div>
+
+  <div id="global-sol" class="global-solution">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#4ADE80;text-transform:uppercase;letter-spacing:.1em;margin-bottom:18px;display:flex;align-items:center;gap:10px">// Guía de respuestas — Vista docente<span style="flex:1;height:1px;background:rgba(74,222,128,.2);display:block"></span></div>
+    <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin-bottom:12px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#3B82F6;margin-bottom:10px">G1 — Equipo 1 · Clave: <span style="background:#0c1d3f;padding:2px 8px;border-radius:4px">grupo1</span></div>
+        <div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q1: Utilizar una estructura <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">if-else</code>.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q2: Utilizar una estructura <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">if-elif-else</code>.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q3: Python ejecuta el código mediante un intérprete, sin necesidad de compilar previamente.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q4: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">input()</code> permite capturar información ingresada por el usuario.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">---</div>
+      </div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin-bottom:12px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#10B981;margin-bottom:10px">G2 — Equipo 2 · Clave: <span style="background:#052e16;padding:2px 8px;border-radius:4px">grupo2</span></div>
+        <div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q1: Comparar utilizando <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">if</code>, <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">elif</code> y <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">else</code>.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q2: Comparar el número con cero.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q3: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">=</code> asigna valores; <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">==</code> compara valores.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q4: Una variable almacena información en memoria.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">---</div>
+      </div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin-bottom:12px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#F59E0B;margin-bottom:10px">G3 — Equipo 3 · Clave: <span style="background:#2d2208;padding:2px 8px;border-radius:4px">grupo3</span></div>
+        <div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q1: Utilizar <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">if-else</code>.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q2: Utilizar <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">if-elif-else</code>.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">---</div>
+      </div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin-bottom:12px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#EF4444;margin-bottom:10px">G4 — Equipo 4 · Clave: <span style="background:#1a1a1a;padding:2px 8px;border-radius:4px">grupo4</span></div>
+        <div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q1: Utilizar <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">%</code>.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q2: Comparar mediante <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">if</code>.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">---</div>
+      </div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin-bottom:12px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#8B5CF6;margin-bottom:10px">G5 — Equipo 5 · Clave: <span style="background:#1e1340;padding:2px 8px;border-radius:4px">grupo5</span></div>
+        <div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q1: Comparar cadenas.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q2: Comparar edad.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">---</div>
+      </div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin-bottom:12px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#06B6D4;margin-bottom:10px">G6 — Equipo 6 · Clave: <span style="background:#062830;padding:2px 8px;border-radius:4px">grupo6</span></div>
+        <div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q1: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">==</code></div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q2: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">if-else</code></div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">---</div>
+      </div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin-bottom:12px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#84CC16;margin-bottom:10px">G7 — Equipo 7 · Clave: <span style="background:#1a1a1a;padding:2px 8px;border-radius:4px">grupo7</span></div>
+        <div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q1: Aplicar la regla de años bisiestos.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q2: Comparar rangos de horas.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">---</div>
+      </div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin-bottom:12px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#F97316;margin-bottom:10px">G8 — Equipo 8 · Clave: <span style="background:#2d1a08;padding:2px 8px;border-radius:4px">grupo8</span></div>
+        <div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q1: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">if-else</code></div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q2: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">match-case</code> o <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">if-elif</code>.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">---</div>
+      </div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin-bottom:12px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#EC4899;margin-bottom:10px">G9 — Equipo 9 · Clave: <span style="background:#1a1a1a;padding:2px 8px;border-radius:4px">grupo9</span></div>
+        <div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q1: Área = lado × lado.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q2: Utilizar <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">%</code>.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">---</div>
+      </div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin-bottom:12px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#14B8A6;margin-bottom:10px">G10 — Equipo 10 · Clave: <span style="background:#1a1a1a;padding:2px 8px;border-radius:4px">grupo10</span></div>
+        <div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q1: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">if-elif-else</code>.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q2: <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">match-case</code> o <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">if-elif-else</code>.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q3: Sintaxis sencilla, gran comunidad y múltiples bibliotecas.</div><div style="font-size:13px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.6">Q4: Desarrollo web, ciencia de datos, inteligencia artificial, automatización y ciberseguridad.</div>
+      </div>
+  </div>
+
+</div>
+
+<footer>
+  Instituto Tecnológico de Negocios &nbsp;·&nbsp; <span>INP101 — Taller Semana 2</span>
+</footer>
+
+<script>
+const CLAVES={1:"grupo1",2:"grupo2",3:"grupo3",4:"grupo4",5:"grupo5",6:"grupo6",7:"grupo7",8:"grupo8",9:"grupo9",10:"grupo10"};
+const CLAVE_DOC="docentepass2025";
+let secs=2400,run=false,iv;
+function fmt(s){const m=Math.floor(s/60),sc=s%60;return(m<10?'0':'')+m+':'+(sc<10?'0':'')+sc}
+document.getElementById('td').textContent=fmt(secs);
+function toggleTimer(){run=!run;const b=document.getElementById('tbtn');
+  if(run){b.textContent='⏸ pausar';b.classList.add('on');
+    iv=setInterval(()=>{if(secs>0){secs--;document.getElementById('td').textContent=fmt(secs);}
+      else{clearInterval(iv);run=false;b.textContent='▶ iniciar';b.classList.remove('on');document.getElementById('td').style.color='#FF7B72';}
+    },1000);
+  }else{clearInterval(iv);b.textContent='▶ iniciar';b.classList.remove('on');}
+}
+function resetTimer(){clearInterval(iv);run=false;secs=2400;
+  document.getElementById('td').textContent=fmt(secs);document.getElementById('td').style.color='';
+  const b=document.getElementById('tbtn');b.textContent='▶ iniciar';b.classList.remove('on');}
+function sel(n){
+  [1,2,3,4,5,6,7,8,9,10].forEach(i=>{
+    document.getElementById('access-'+i).classList.remove('vis');
+    document.getElementById('mission-'+i).classList.remove('vis');
+  });
+  document.getElementById('access-'+n).classList.add('vis');
+  document.getElementById('access-'+n).scrollIntoView({behavior:'smooth',block:'center'});
+}
+function ck(n){
+  const v=document.getElementById('ki-'+n).value.trim();
+  if(v===CLAVES[n]){
+    document.getElementById('access-'+n).classList.remove('vis');
+    document.getElementById('mission-'+n).classList.add('vis');
+    document.getElementById('mission-'+n).scrollIntoView({behavior:'smooth',block:'start'});
+    document.getElementById('ke-'+n).style.display='none';
+  }else{
+    document.getElementById('ke-'+n).style.display='block';
+    document.getElementById('ki-'+n).style.borderColor='#FF7B72';
+    setTimeout(()=>document.getElementById('ki-'+n).style.borderColor='',1500);
+  }
+}
+function chkSol(){
+  if(document.getElementById('sol-in').value.trim()===CLAVE_DOC){
+    document.getElementById('global-sol').classList.add('vis');
+    document.getElementById('global-sol').scrollIntoView({behavior:'smooth'});
+  }else{
+    document.getElementById('sol-in').style.borderColor='#FF7B72';
+    setTimeout(()=>document.getElementById('sol-in').style.borderColor='',1500);
+  }
+}
+</script>
+</body></html>
