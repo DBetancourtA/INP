@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>INP · Semana 5 · Instituto Tecnológico Bolivariano</title>
+<script>
+(function(){
+  const saved = localStorage.getItem('itb-theme') || 'dark';
+  if(saved === 'light') document.documentElement.classList.add('light');
+})();
+function toggleTheme(){
+  const isLight = document.documentElement.classList.toggle('light');
+  localStorage.setItem('itb-theme', isLight ? 'light' : 'dark');
+  const icon = document.getElementById('theme-icon');
+  if(icon) icon.textContent = isLight ? '' : '';
+}
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+/* ── DARK MODE (default) ── */
+:root{
+  --bg:#0D1117;--surface:#161B22;--surface2:#1C2129;
+  --border:#21262D;--border2:#30363D;
+  --ac:#10B981;--ac-dim:#052E1A;--ac2:#10B981;
+  --muted:#8B949E;--text:#E6EDF3;--radius:10px;
+  --green:#4ADE80;--green-dim:#1a4731;
+  --amber:#10B981;--amber-dim:#052E1A;
+  --rose:#FF7B72;--blue:#3B82F6;--blue-dim:#0c1d3f;
+  --grid-line:rgba(255,255,255,.012);
+  --nav-bg:rgba(13,17,23,.92);
+  --code-bg:#010409;
+  --shadow:0 4px 24px rgba(0,0,0,.4);
+}
+
+/* ── LIGHT MODE ── */
+html.light{
+  --bg:#F6F8FA;--surface:#FFFFFF;--surface2:#F0F2F5;
+  --border:#D0D7DE;--border2:#C5CDD5;
+  --muted:#656D76;--text:#1F2328;
+  --green:#1A7F37;--green-dim:#DAFBE1;
+  --amber:#9A6700;--amber-dim:#FFF8C5;
+  --rose:#CF222E;--blue:#0969DA;--blue-dim:#DDF4FF;
+  --ac-dim:#FFF8C5;
+  --grid-line:rgba(0,0,0,.04);
+  --nav-bg:rgba(246,248,250,.94);
+  --code-bg:#F6F8FA;
+  --shadow:0 4px 24px rgba(0,0,0,.08);
+}
+html.light .code-block,
+html.light .code-body,
+html.light .cb-eq,
+html.light .cb-in{color:#1F2328 !important}
+html.light body::before{
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) !important
+}
+
+/* ── THEME TOGGLE SWITCH ── */
+.theme-toggle{display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none;flex-shrink:0}
+.toggle-track{width:38px;height:20px;border-radius:20px;background:var(--border2);border:1px solid var(--border);
+  position:relative;transition:background .25s;cursor:pointer;flex-shrink:0}
+html.light .toggle-track{background:#D0D7DE}
+.toggle-knob{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+  background:var(--muted);transition:all .25s;display:flex;align-items:center;justify-content:center;font-size:8px}
+html.light .toggle-knob{transform:translateX(18px);background:var(--amber)}
+.toggle-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);white-space:nowrap}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden;transition:background .25s,color .25s}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  background-size:44px 44px;transition:opacity .25s}
+nav{position:sticky;top:0;z-index:100;background:var(--nav-bg);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;height:54px;gap:12px;transition:background .25s,border-color .25s}
+.nav-brand{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;color:var(--ac);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.nav-brand .sep{color:var(--border)}.nav-brand .dim{color:var(--muted);font-weight:400}
+.nav-badge{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--ac-dim);border:1px solid var(--border);color:var(--ac);padding:3px 10px;border-radius:20px;white-space:nowrap}
+.nav-back{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:3px 10px;border-radius:6px;text-decoration:none;transition:all .2s;white-space:nowrap}
+.nav-back:hover{color:var(--text);border-color:var(--ac)}
+.wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 1.5rem}
+.sec-tag{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+.sec-tag::after{content:'';flex:1;height:1px;background:var(--border)}
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:26px 2rem;text-align:center;color:var(--muted);font-size:13px;font-family:'JetBrains Mono',monospace;margin-top:20px}
+footer span{color:var(--ac)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}
+th{background:var(--surface2);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:9px 13px;border:1px solid var(--border);text-align:left}
+td{padding:9px 13px;border:1px solid var(--border);color:var(--muted);vertical-align:middle;transition:background .2s}
+tr:hover td{background:var(--surface2)}
+td:first-child{font-family:'JetBrains Mono',monospace;color:var(--ac);font-weight:600}
+
+.hero{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:60px 1.5rem 48px;text-align:center}
+.hero h1{font-family:'JetBrains Mono',monospace;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;margin-bottom:8px}
+.hero-chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:20px}
+.chip{font-family:'JetBrains Mono',monospace;font-size:12px;padding:4px 12px;border-radius:20px;border:1px solid #10B98144;color:var(--ac);background:#052E1A}
+.section-block{margin-bottom:10px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:border-color .25s}
+.section-block.active{border-color:var(--ac)}
+.section-header{display:flex;align-items:center;gap:14px;padding:18px 22px;cursor:pointer;user-select:none;transition:background .2s}
+.section-header:hover{background:var(--surface2)}
+.section-block.active .section-header{background:#052E1A}
+.sh-num{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--muted);background:var(--surface2);border:1px solid var(--border);min-width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .25s}
+.section-block.active .sh-num{color:var(--ac);background:#052E1A;border-color:#10B98144}
+.sh-info{flex:1}
+.sh-label{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:2px}
+.sh-title{font-size:16px;font-weight:700}
+.sh-toggle{font-size:18px;color:var(--muted);transition:transform .25s;flex-shrink:0}
+.section-block.active .sh-toggle{transform:rotate(180deg);color:var(--ac)}
+.section-body{display:none;padding:24px;border-top:1px solid var(--border)}
+.section-block.active .section-body{display:block}
+.concept-lead{font-size:15px;color:var(--text);line-height:1.75;margin-bottom:16px}
+.formula-box{background:#010409;border:1px solid var(--border);border-radius:9px;padding:18px 22px;margin:16px 0;text-align:center}
+.formula-box .f-main{font-family:'JetBrains Mono',monospace;font-size:clamp(14px,3vw,19px);font-weight:700;color:var(--ac);margin-bottom:6px;line-height:1.5}
+.formula-box .f-sub{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+.code-block{background:#010409;border:1px solid var(--border);border-radius:9px;overflow:hidden;margin:16px 0}
+.code-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:var(--surface2);border-bottom:1px solid var(--border)}
+.code-dots{display:flex;gap:5px}.code-dots span{width:10px;height:10px;border-radius:50%}
+.d1{background:#FF5F56}.d2{background:#FFBD2E}.d3{background:#27C93F}
+.code-file{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+.code-body{padding:16px 18px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.9}
+.cb-in{color:var(--muted)}.cb-pr{color:var(--ac);font-weight:700}.cb-re{color:#4ADE80;font-weight:700}
+.tip-box{background:#052e16;border:1px solid rgba(74,222,128,.3);border-radius:8px;padding:13px 17px;margin:14px 0;display:flex;gap:10px}
+.tip-box .tb-text{font-size:13px;color:var(--text);line-height:1.6}
+.warn-box{background:var(--amber-dim);border:1px solid rgba(245,158,11,.25);border-radius:8px;padding:13px 17px;margin:14px 0;display:flex;gap:10px}
+.warn-box .tb-text{font-size:13px;color:var(--muted);line-height:1.6}
+.info-box{background:var(--blue-dim);border:1px solid rgba(59,130,246,.25);border-radius:8px;padding:13px 17px;margin:14px 0;display:flex;gap:10px}
+.info-box .tb-text{font-size:13px;color:var(--muted);line-height:1.6}
+.nb-btn{font-family:'JetBrains Mono',monospace;font-size:12px;padding:9px 18px;border-radius:7px;text-decoration:none;border:1px solid var(--border);color:var(--muted);background:var(--surface);transition:all .2s}
+.nb-btn:hover{border-color:var(--ac);color:var(--ac)}
+.nb-btn.primary{background:#052E1A;color:var(--ac);border-color:#10B98144}
+.nb-btn.primary:hover{background:var(--ac);color:#0D1117}
+</style></head><body><nav><div class="nav-brand"><span></span> INP <span class="sep">/</span> <span class="dim">semana-5</span></div><div style="display:flex;gap:8px;align-items:center"><div class="nav-badge">5 de 6</div><div class="theme-toggle" onclick="toggleTheme()" title="Cambiar modo claro/oscuro"><div class="toggle-track"><div class="toggle-knob" id="theme-icon"></div></div><span class="toggle-label">tema</span></div><a class="nav-back" href="index.html">↩ Índice</a></div></nav><div class="hero"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:10px"><span style="flex:1;max-width:70px;height:1px;background:var(--border);display:block"></span>Semana 5 · Introducción a la Programación<span style="flex:1;max-width:70px;height:1px;background:var(--border);display:block"></span></div><h1><span style="color:var(--muted);font-weight:300">Entorno de trabajo, funciones y el Simulador RPG</span></h1><p style="color:var(--muted);font-size:15px;max-width:560px;margin:12px auto 0">Prepararás Python y VS Code, ejecutarás el juego desde la terminal de VS Code y aprenderás a organizar tu código en funciones y en varios archivos.</p><div class="hero-chips"><span class="chip">Módulo: Instalación de Python y VS Code</span><span class="chip">Módulo: Ejecutar en la terminal de VS Code</span><span class="chip">Módulo: Funciones y modularidad</span></div></div><div class="wrap"><div class="section-block" id="sb0"><div class="section-header" onclick="toggle(0)"><div class="sh-num">01</div><div class="sh-info"><div class="sh-label">// Módulo 1</div><div class="sh-title">Módulo: Preparar el entorno: Python y VS Code</div></div><div class="sh-toggle">▾</div></div><div class="section-body"><div class="concept-lead">Para programar necesitas dos programas: <strong>Python</strong> (el intérprete que ejecuta tu código) y <strong>VS Code</strong> (el editor donde escribes tus archivos). Instala primero Python y luego VS Code.</div><table><tr><th>Paso</th><th>Windows</th><th>macOS</th></tr><tr><td>1. Instalar Python</td><td>Descarga Python 3 desde python.org. <strong>Marca la casilla “Add python.exe to PATH”</strong> antes de instalar.</td><td>Descarga el instalador de Python 3 desde python.org y sigue los pasos.</td></tr><tr><td>2. Instalar VS Code</td><td>Descarga Visual Studio Code desde code.visualstudio.com.</td><td>Descarga Visual Studio Code desde code.visualstudio.com y arrástralo a Aplicaciones.</td></tr><tr><td>3. Extensión de Python</td><td>En VS Code abre Extensiones (Ctrl + Shift + X) e instala “Python” de Microsoft.</td><td>En VS Code abre Extensiones (Cmd + Shift + X) e instala “Python” de Microsoft.</td></tr><tr><td>4. Verificar</td><td>Abre la terminal de VS Code y escribe <code>python --version</code>.</td><td>Abre la terminal de VS Code y escribe <code>python3 --version</code>.</td></tr></table><div class="tip-box"><div class="tb-text">Si el comando no se reconoce en Windows, cierra VS Code, vuelve a abrirlo y repite la verificación. Si sigue fallando, reinstala Python marcando la casilla de PATH.</div></div><div class="warn-box"><div class="tb-text"><strong>No ejecutes el juego en IDLE.</strong> En IDLE los colores de la consola salen como códigos raros. Usa la terminal de VS Code.</div></div></div></div><div class="section-block" id="sb1"><div class="section-header" onclick="toggle(1)"><div class="sh-num">02</div><div class="sh-info"><div class="sh-label">// Módulo 2</div><div class="sh-title">Módulo: Ejecutar un programa en la terminal de VS Code</div></div><div class="sh-toggle">▾</div></div><div class="section-body"><div class="concept-lead">Un proyecto es una carpeta con uno o varios archivos <code>.py</code>. Abre la carpeta en VS Code con <em>Archivo → Abrir carpeta</em>, luego abre la terminal con <strong>Ctrl + `</strong> (la tecla de acento grave, junto al número 1) y ejecuta el programa.</div><div class="code-block"><div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">Comandos en la terminal de VS Code</div></div><div class="code-body"><pre style="margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto;color:var(--text)"># Windows
+python main.py
+
+# macOS
+python3 main.py
+
+# Para detener un programa que se quedó atascado
+Ctrl + C</pre></div></div><div class="info-box"><div class="tb-text">La terminal debe estar en la misma carpeta que <code>main.py</code>. Si no lo está, escribe <code>cd nombre_de_la_carpeta</code> para entrar a ella.</div></div><div class="tip-box"><div class="tb-text">Un programa puede pedir datos con <code>input()</code>: escribe tu respuesta en la terminal y pulsa Enter.</div></div></div></div><div class="section-block" id="sb2"><div class="section-header" onclick="toggle(2)"><div class="sh-num">03</div><div class="sh-info"><div class="sh-label">// Módulo 3</div><div class="sh-title">Módulo: Funciones: definir y llamar</div></div><div class="sh-toggle">▾</div></div><div class="section-body"><div class="concept-lead">Una <strong>función</strong> es un bloque de código con nombre que realiza una tarea. Se define con <code>def</code>, recibe <strong>parámetros</strong> y puede devolver un resultado con <code>return</code>. Escribirla una vez y llamarla cuantas veces quieras evita repetir código.</div><div class="code-block"><div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">Ejemplo: función que calcula un área</div></div><div class="code-body"><pre style="margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto;color:var(--text)">def calcular_area(base, altura):
+    return base * altura
+
+area = calcular_area(12, 5)
+print(area)  # 60
+
+print(calcular_area(3, 4))  # 12</pre></div></div><div class="info-box"><div class="tb-text"><code>print()</code> muestra un valor en pantalla. <code>return</code> entrega el valor para que otro código lo use.</div></div><div class="warn-box"><div class="tb-text">Si una función no tiene <code>return</code>, devuelve <code>None</code>. Un error común es escribir <code>calcular_area(12, 5)</code> sin guardar ni usar el resultado.</div></div></div></div><div class="section-block" id="sb3"><div class="section-header" onclick="toggle(3)"><div class="sh-num">04</div><div class="sh-info"><div class="sh-label">// Módulo 4</div><div class="sh-title">Módulo: Funciones en el Simulador RPG</div></div><div class="sh-toggle">▾</div></div><div class="section-body"><div class="concept-lead">El juego tiene muchas funciones pequeñas que hacen un solo trabajo. Por ejemplo, <code>curar</code> suma vida sin pasar de 100. Dentro de una clase estas funciones se llaman <strong>métodos</strong> (los veremos en la Semana 6), pero la idea es la misma.</div><div class="code-block"><div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">Función curar (de gestor_aventura.py)</div></div><div class="code-body"><pre style="margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto;color:var(--text)">def curar(self, hp, puntos):
+    nuevo_hp = hp + puntos
+    if nuevo_hp &gt; 100:
+        return 100
+    return nuevo_hp</pre></div></div><div class="concept-lead">Esta función combina una decisión <code>if</code>: la función recibe datos, decide y devuelve un resultado.</div><div class="tip-box"><div class="tb-text"><strong>Actividad de clase:</strong> escribe una función <code>calcular_costo_entrenamiento(dias)</code> que devuelva <code>dias * 10</code>, y úsala para mostrar el costo de 3 días.</div></div></div></div><div class="section-block" id="sb4"><div class="section-header" onclick="toggle(4)"><div class="sh-num">05</div><div class="sh-info"><div class="sh-label">// Módulo 5</div><div class="sh-title">Módulo: Modularidad: varios archivos que trabajan juntos</div></div><div class="sh-toggle">▾</div></div><div class="section-body"><div class="concept-lead">Cuando un proyecto crece, conviene dividirlo en archivos. Cada archivo tiene una responsabilidad. El Simulador RPG tiene <code>main.py</code> como punto de entrada, <code>gestor_aventura.py</code> con la lógica del juego, <code>personaje.py</code> para dibujar al héroe, y <code>colores.py</code> y <code>animaciones.py</code> para la presentación.</div><div class="code-block"><div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">main.py: el archivo que se ejecuta</div></div><div class="code-body"><pre style="margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto;color:var(--text)">from gestor_aventura import GestorAventura
+
+if __name__ == "__main__":
+    juego = GestorAventura()
+    juego.jugar()</pre></div></div><div class="concept-lead">La palabra <code>import</code> trae el código de otro archivo. Por eso los 5 archivos deben estar en <strong>la misma carpeta</strong>.</div><div class="warn-box"><div class="tb-text">Si al ejecutar aparece <code>ModuleNotFoundError</code>, suele significar que un archivo no está en la carpeta correcta o que estás ejecutando desde otra carpeta.</div></div></div></div><div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-top:32px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)">// Lista de verificación</div><div id="cl-count" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ac);background:var(--ac-dim);padding:3px 10px;border-radius:20px;border:1px solid var(--border)">0 / 7</div></div><div style="height:3px;background:var(--border);border-radius:2px;margin-bottom:14px;overflow:hidden"><div id="cl-fill" style="height:100%;background:var(--ac);border-radius:2px;width:0%;transition:width .3s"></div></div><div id="cli0" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)"><input type="checkbox" id="chk0" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(0,this)"><label for="chk0" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Tengo Python instalado y verifico su versión en la terminal</label></div><div id="cli1" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)"><input type="checkbox" id="chk1" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(1,this)"><label for="chk1" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Tengo VS Code con la extensión de Python</label></div><div id="cli2" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)"><input type="checkbox" id="chk2" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(2,this)"><label for="chk2" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Ejecuto un programa desde la terminal de VS Code</label></div><div id="cli3" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)"><input type="checkbox" id="chk3" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(3,this)"><label for="chk3" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Ejecuto el Simulador RPG con <code>main.py</code> sin usar IDLE</label></div><div id="cli4" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)"><input type="checkbox" id="chk4" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(4,this)"><label for="chk4" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Defino una función con <code>def</code> y la llamo con parámetros</label></div><div id="cli5" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)"><input type="checkbox" id="chk5" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(5,this)"><label for="chk5" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Explico la diferencia entre <code>print()</code> y <code>return</code></label></div><div id="cli6" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)"><input type="checkbox" id="chk6" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(6,this)"><label for="chk6" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Identifico qué hace cada archivo del juego</label></div></div><script>
+const TOTAL=7,KEY='INP_s5_v1';
+let prog=JSON.parse(localStorage.getItem(KEY)||'[]');
+if(prog.length!==TOTAL)prog=Array(TOTAL).fill(false);
+prog.forEach((v,i)=>{if(v){const c=document.getElementById('chk'+i);if(c){c.checked=true;document.getElementById('cli'+i).querySelector('label').style.textDecoration='line-through';}}});
+updateCL();
+function chk(i,el){prog[i]=el.checked;el.parentElement.querySelector('label').style.textDecoration=el.checked?'line-through':'none';localStorage.setItem(KEY,JSON.stringify(prog));updateCL()}
+function updateCL(){const d=prog.filter(Boolean).length;const cc=document.getElementById('cl-count');const cf=document.getElementById('cl-fill');if(cc)cc.textContent=d+' / '+TOTAL;if(cf)cf.style.width=(TOTAL?d/TOTAL*100:0)+'%'}
+function toggle(i){const b=document.getElementById('sb'+i);const was=b.classList.contains('active');document.querySelectorAll('.section-block').forEach(x=>x.classList.remove('active'));if(!was)b.classList.add('active');}
+</script><div style="display:flex;gap:12px;margin-top:32px;padding-bottom:32px;justify-content:space-between;flex-wrap:wrap"><a class="nb-btn" href="index.html">↩ Índice INP</a><a class="nb-btn" href="inp-clase-semana4.html">← Semana 4</a><a class="nb-btn primary" href="inp-taller-semana5.html">Taller S5 →</a></div></div><footer>Instituto Tecnológico Bolivariano &nbsp;·&nbsp; <span>INP · Semana 5 · Entorno de trabajo, funciones y el Simulador RPG</span></footer></body></html>

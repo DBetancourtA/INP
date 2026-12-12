@@ -10,7 +10,7 @@ function toggleTheme(){
   const isLight = document.documentElement.classList.toggle('light');
   localStorage.setItem('itb-theme', isLight ? 'light' : 'dark');
   const icon = document.getElementById('theme-icon');
-  if(icon) icon.textContent = isLight ? '☀️' : '🌙';
+  if(icon) icon.textContent = isLight ? '' : '';
 }
 </script>
 <style>
@@ -108,7 +108,7 @@ td:first-child{font-family:'JetBrains Mono',monospace;color:var(--ac);font-weigh
 </style></head><body>
 <nav>
   <div class="nav-brand">
-    <span>🐍</span>
+    
     INP
     <span class="sep">/</span>
     <span class="dim">Introducción a la Programación</span>
@@ -116,7 +116,7 @@ td:first-child{font-family:'JetBrains Mono',monospace;color:var(--ac);font-weigh
   <div style="display:flex;align-items:center;gap:10px">
     <div class="nav-badge">2025·2026</div>
     <div class="theme-toggle" onclick="toggleTheme()" title="Cambiar modo claro/oscuro">
-    <div class="toggle-track"><div class="toggle-knob" id="theme-icon">🌙</div></div>
+    <div class="toggle-track"><div class="toggle-knob" id="theme-icon"></div></div>
     <span class="toggle-label">tema</span>
   </div>
   </div>
@@ -128,7 +128,7 @@ td:first-child{font-family:'JetBrains Mono',monospace;color:var(--ac);font-weigh
     Instituto Tecnológico Bolivariano · Materia
     <span style="flex:1;max-width:56px;height:1px;background:var(--border);display:block"></span>
   </div>
-  <div style="width:72px;height:72px;border-radius:14px;background:#2d2208;border:2px solid #F59E0B44;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 22px;box-shadow:0 0 28px #F59E0B22">🐍</div>
+  <div style="width:72px;height:72px;border-radius:14px;background:#2d2208;border:2px solid #F59E0B44;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 22px;box-shadow:0 0 28px #F59E0B22"></div>
   <h1><span style="color:var(--muted);font-weight:300;display:block;font-size:.55em">Algoritmia · Estructuras de Control · Paradigma de Objetos</span><span style="color:var(--ac)">Introducción a la Programación</span></h1>
   <div class="hero-sub">Algoritmia  ·  Estructuras de Control  ·  Paradigma de Objetos</div>
   <div style="display:flex;justify-content:center;gap:32px;flex-wrap:wrap;margin-bottom:36px">
@@ -152,13 +152,13 @@ A lo largo del curso, se transitará desde el diseño conceptual de soluciones m
   
   <div class="pres-tag" style="margin-top:28px">// Objetivos Específicos</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px"><div style="background:var(--surface);border:1px solid var(--border);border-left:3px solid #F59E0B;border-radius:9px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;transition:all .2s">
-      <div style="font-size:18px;flex-shrink:0">🧠</div>
+      
       <div style="font-size:13.5px;color:var(--muted);line-height:1.65">Diseñar algoritmos lógicos e interpretarlos a través de herramientas gráficas tradicionales como diagramas de flujo y diagramas Nassi-Schneiderman (N-S).</div>
     </div><div style="background:var(--surface);border:1px solid var(--border);border-left:3px solid #818CF8;border-radius:9px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;transition:all .2s">
-      <div style="font-size:18px;flex-shrink:0">🔄</div>
+      
       <div style="font-size:13.5px;color:var(--muted);line-height:1.65">Implementar estructuras secuenciales, selectivas y repetitivas utilizando la sintaxis limpia de Python para automatizar procesos y manipular datos esenciales.</div>
     </div><div style="background:var(--surface);border:1px solid var(--border);border-left:3px solid #10B981;border-radius:9px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;transition:all .2s">
-      <div style="font-size:18px;flex-shrink:0">🧩</div>
+      
       <div style="font-size:13.5px;color:var(--muted);line-height:1.65">Construir programas modulares mediante la reutilización de funciones y comprender la anatomía básica de clases y objetos para iniciar en el paradigma POO.</div>
     </div></div>
 </div></div>
@@ -197,33 +197,33 @@ A lo largo del curso, se transitará desde el diseño conceptual de soluciones m
         </div>
         
       <a href="inp-clase1-semana1.html" style="display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);text-decoration:none;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;transition:all .2s">
-        <span>📖</span>
+        
         <span style="flex:1">Semana 1 — Fundamentos de Algoritmia y Pseudocódigo</span>
         <span style="font-size:10px;color:#F59E0B;background:#2d2208;border:1px solid #F59E0B44;padding:2px 7px;border-radius:3px">clase 1</span>
       </a>
       <a href="inp-clase1-semana2.html" style="display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);text-decoration:none;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;transition:all .2s">
-        <span>📖</span>
+        
         <span style="flex:1">Semana 2 — Sintaxis Básica, Variables y Operadores</span>
         <span style="font-size:10px;color:#F59E0B;background:#2d2208;border:1px solid #F59E0B44;padding:2px 7px;border-radius:3px">clase 2</span>
       </a>
         
-      <a href="inp-taller-semana1.html" style="display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);text-decoration:none;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;transition:all .2s">
-        <span>🔐</span>
+      <a href="inp-taller4.html" style="display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);text-decoration:none;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;transition:all .2s">
+        
         <span style="flex:1">Taller Semana 1</span>
         <span style="font-size:10px;color:#F43F5E;background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.25);padding:2px 7px;border-radius:3px">taller 1</span>
       </a>
       <a href="inp-taller-semana2.html" style="display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);text-decoration:none;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;transition:all .2s">
-        <span>🔐</span>
+        
         <span style="flex:1">Taller Semana 2</span>
         <span style="font-size:10px;color:#F43F5E;background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.25);padding:2px 7px;border-radius:3px">taller 2</span>
       </a>
         
       </div>
-    </div><div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;opacity:0.55;transition:all .2s">
+    </div><div style="background:var(--surface);border:1px solid #818CF844;border-radius:var(--radius);overflow:hidden;opacity:1;transition:all .2s">
       <div style="height:3px;background:#818CF8"></div>
       <div style="padding:20px 20px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
         <div style="font-family:'JetBrains Mono',monospace;font-size:46px;font-weight:700;line-height:1;color:#818CF8;opacity:.15">U2</div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:4px 11px;border-radius:5px;background:var(--surface2);color:var(--muted);border:1px solid var(--border)">Próximamente</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:4px 11px;border-radius:5px;background:#1E1B4B;color:#818CF8;border:1px solid #818CF844">✓ Disponible</div>
       </div>
       <div style="padding:8px 20px 14px;flex:1">
         <div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:4px">Unidad 2</div>
@@ -233,13 +233,40 @@ A lo largo del curso, se transitará desde el diseño conceptual de soluciones m
           
         </div>
       </div>
-      <div style="padding:10px 20px 18px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px;opacity:.7">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Próximamente</div>
-    </div><div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;opacity:0.55;transition:all .2s">
+      
+      <div style="padding:0 20px 18px;display:flex;flex-direction:column;gap:7px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)">// archivos</span>
+          
+      <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);background:var(--surface2);border:1px solid var(--border);padding:3px 9px;border-radius:20px">
+        2 clases · 2 talleres
+      </span>
+        </div>
+        
+      <a href="inp-clase-semana3.html" style="display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);text-decoration:none;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;transition:all .2s">
+        <span style="flex:1">Semana 3 · Sentencias de control repetitivas</span>
+        <span style="font-size:10px;color:#818CF8;background:#1E1B4B;border:1px solid #818CF844;padding:2px 7px;border-radius:3px">clase 3</span>
+      </a>
+        <a href="inp-clase-semana4.html" style="display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);text-decoration:none;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;transition:all .2s">
+        <span style="flex:1">Semana 4 · Sentencias de control selectivas</span>
+        <span style="font-size:10px;color:#818CF8;background:#1E1B4B;border:1px solid #818CF844;padding:2px 7px;border-radius:3px">clase 4</span>
+      </a>
+        <a href="inp-taller-semana3.html" style="display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);text-decoration:none;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;transition:all .2s">
+        <span style="flex:1">Taller Semana 3</span>
+        <span style="font-size:10px;color:#F43F5E;background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.25);padding:2px 7px;border-radius:3px">taller 3</span>
+      </a>
+        <a href="inp-taller-semana4.html" style="display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);text-decoration:none;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;transition:all .2s">
+        <span style="flex:1">Taller Semana 4</span>
+        <span style="font-size:10px;color:#F43F5E;background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.25);padding:2px 7px;border-radius:3px">taller 4</span>
+      </a>
+        
+        
+      </div>
+    </div><div style="background:var(--surface);border:1px solid #10B98144;border-radius:var(--radius);overflow:hidden;opacity:1;transition:all .2s">
       <div style="height:3px;background:#10B981"></div>
       <div style="padding:20px 20px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
         <div style="font-family:'JetBrains Mono',monospace;font-size:46px;font-weight:700;line-height:1;color:#10B981;opacity:.15">U3</div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:4px 11px;border-radius:5px;background:var(--surface2);color:var(--muted);border:1px solid var(--border)">Próximamente</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:4px 11px;border-radius:5px;background:#052E1A;color:#10B981;border:1px solid #10B98144">✓ Disponible</div>
       </div>
       <div style="padding:8px 20px 14px;flex:1">
         <div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:4px">Unidad 3</div>
@@ -249,8 +276,35 @@ A lo largo del curso, se transitará desde el diseño conceptual de soluciones m
           
         </div>
       </div>
-      <div style="padding:10px 20px 18px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px;opacity:.7">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Próximamente</div>
+      
+      <div style="padding:0 20px 18px;display:flex;flex-direction:column;gap:7px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)">// archivos</span>
+          
+      <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);background:var(--surface2);border:1px solid var(--border);padding:3px 9px;border-radius:20px">
+        2 clases · 2 talleres
+      </span>
+        </div>
+        
+      <a href="inp-clase-semana5.html" style="display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);text-decoration:none;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;transition:all .2s">
+        <span style="flex:1">Semana 5 · Entorno de trabajo, funciones y el Simulador RPG</span>
+        <span style="font-size:10px;color:#10B981;background:#052E1A;border:1px solid #10B98144;padding:2px 7px;border-radius:3px">clase 5</span>
+      </a>
+        <a href="inp-clase-semana6.html" style="display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);text-decoration:none;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;transition:all .2s">
+        <span style="flex:1">Semana 6 · Clases, objetos y proyecto final</span>
+        <span style="font-size:10px;color:#10B981;background:#052E1A;border:1px solid #10B98144;padding:2px 7px;border-radius:3px">clase 6</span>
+      </a>
+        <a href="inp-taller-semana5.html" style="display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);text-decoration:none;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;transition:all .2s">
+        <span style="flex:1">Taller Semana 5</span>
+        <span style="font-size:10px;color:#F43F5E;background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.25);padding:2px 7px;border-radius:3px">taller 5</span>
+      </a>
+        <a href="inp-taller-semana6.html" style="display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);text-decoration:none;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;transition:all .2s">
+        <span style="flex:1">Taller Semana 6</span>
+        <span style="font-size:10px;color:#F43F5E;background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.25);padding:2px 7px;border-radius:3px">taller 6</span>
+      </a>
+        
+        
+      </div>
     </div></div>
 </section>
 

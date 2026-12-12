@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Taller · Instituto Tecnológico Bolivariano</title>
+<script>
+(function(){
+  const saved = localStorage.getItem('itb-theme') || 'dark';
+  if(saved === 'light') document.documentElement.classList.add('light');
+})();
+function toggleTheme(){
+  const isLight = document.documentElement.classList.toggle('light');
+  localStorage.setItem('itb-theme', isLight ? 'light' : 'dark');
+  const icon = document.getElementById('theme-icon');
+  if(icon) icon.textContent = isLight ? '' : '';
+}
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+/* ── DARK MODE (default) ── */
+:root{
+  --bg:#0D1117;--surface:#161B22;--surface2:#1C2129;
+  --border:#21262D;--border2:#30363D;
+  --ac:#10B981;--ac-dim:#052E1A;--ac2:#10B981;
+  --muted:#8B949E;--text:#E6EDF3;--radius:10px;
+  --green:#4ADE80;--green-dim:#1a4731;
+  --amber:#10B981;--amber-dim:#052E1A;
+  --rose:#FF7B72;--blue:#3B82F6;--blue-dim:#0c1d3f;
+  --grid-line:rgba(255,255,255,.012);
+  --nav-bg:rgba(13,17,23,.92);
+  --code-bg:#010409;
+  --shadow:0 4px 24px rgba(0,0,0,.4);
+}
+
+/* ── LIGHT MODE ── */
+html.light{
+  --bg:#F6F8FA;--surface:#FFFFFF;--surface2:#F0F2F5;
+  --border:#D0D7DE;--border2:#C5CDD5;
+  --muted:#656D76;--text:#1F2328;
+  --green:#1A7F37;--green-dim:#DAFBE1;
+  --amber:#9A6700;--amber-dim:#FFF8C5;
+  --rose:#CF222E;--blue:#0969DA;--blue-dim:#DDF4FF;
+  --ac-dim:#FFF8C5;
+  --grid-line:rgba(0,0,0,.04);
+  --nav-bg:rgba(246,248,250,.94);
+  --code-bg:#F6F8FA;
+  --shadow:0 4px 24px rgba(0,0,0,.08);
+}
+html.light .code-block,
+html.light .code-body,
+html.light .cb-eq,
+html.light .cb-in{color:#1F2328 !important}
+html.light body::before{
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) !important
+}
+
+/* ── THEME TOGGLE SWITCH ── */
+.theme-toggle{display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none;flex-shrink:0}
+.toggle-track{width:38px;height:20px;border-radius:20px;background:var(--border2);border:1px solid var(--border);
+  position:relative;transition:background .25s;cursor:pointer;flex-shrink:0}
+html.light .toggle-track{background:#D0D7DE}
+.toggle-knob{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+  background:var(--muted);transition:all .25s;display:flex;align-items:center;justify-content:center;font-size:8px}
+html.light .toggle-knob{transform:translateX(18px);background:var(--amber)}
+.toggle-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);white-space:nowrap}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden;transition:background .25s,color .25s}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  background-size:44px 44px;transition:opacity .25s}
+nav{position:sticky;top:0;z-index:100;background:var(--nav-bg);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;height:54px;gap:12px;transition:background .25s,border-color .25s}
+.nav-brand{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;color:var(--ac);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.nav-brand .sep{color:var(--border)}.nav-brand .dim{color:var(--muted);font-weight:400}
+.nav-badge{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--ac-dim);border:1px solid var(--border);color:var(--ac);padding:3px 10px;border-radius:20px;white-space:nowrap}
+.nav-back{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:3px 10px;border-radius:6px;text-decoration:none;transition:all .2s;white-space:nowrap}
+.nav-back:hover{color:var(--text);border-color:var(--ac)}
+.wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 1.5rem}
+.sec-tag{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+.sec-tag::after{content:'';flex:1;height:1px;background:var(--border)}
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:26px 2rem;text-align:center;color:var(--muted);font-size:13px;font-family:'JetBrains Mono',monospace;margin-top:20px}
+footer span{color:var(--ac)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}
+th{background:var(--surface2);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:9px 13px;border:1px solid var(--border);text-align:left}
+td{padding:9px 13px;border:1px solid var(--border);color:var(--muted);vertical-align:middle;transition:background .2s}
+tr:hover td{background:var(--surface2)}
+td:first-child{font-family:'JetBrains Mono',monospace;color:var(--ac);font-weight:600}
+
+.hero{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:52px 1.5rem 36px;text-align:center}
+.hero h1{font-family:'JetBrains Mono',monospace;font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:700;line-height:1.1;margin-bottom:10px}
+.groups-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:28px}
+.gcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 10px;text-align:center;cursor:pointer;transition:all .22s}
+.gcard:hover{transform:translateY(-3px)}
+.access-panel{display:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;margin-bottom:20px;text-align:center}
+.access-panel.vis{display:block}
+.key-input{background:#010409;border:1px solid var(--border);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:15px;padding:10px 16px;border-radius:7px;width:220px;outline:none;letter-spacing:.12em;text-align:center;transition:border-color .2s}
+.key-input:focus{border-color:var(--ac)}
+.key-err{font-family:'JetBrains Mono',monospace;font-size:12px;color:#FF7B72;margin-top:10px;display:none}
+.mission-panel{display:none}.mission-panel.vis{display:block}
+.nav-timer{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber);display:flex;align-items:center;gap:6px}
+#td{font-size:16px;font-weight:700;min-width:58px}
+.tbtn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;padding:3px 8px;border-radius:5px;cursor:pointer;transition:all .2s}
+.tbtn:hover{color:var(--text)}.tbtn.on{background:#052E1A;color:var(--ac);border-color:#10B98144}
+.global-solution{display:none;background:var(--surface);border:1px solid rgba(74,222,128,.3);border-radius:var(--radius);padding:26px;margin-top:32px}
+.global-solution.vis{display:block}
+@media(max-width:640px){.groups-grid{grid-template-columns:repeat(3,1fr)}}
+</style></head><body><nav><div class="nav-brand"><span></span> INP <span class="sep">/</span><span class="dim">taller-semana-5</span></div><div class="nav-timer">⏱ <span id="td">40:00</span><button class="tbtn" id="tbtn" onclick="toggleTimer()">▶ iniciar</button><button class="tbtn" onclick="resetTimer()">↺</button></div><div style="display:flex;gap:8px;align-items:center"><div class="theme-toggle" onclick="toggleTheme()" title="Cambiar modo claro/oscuro"><div class="toggle-track"><div class="toggle-knob" id="theme-icon"></div></div><span class="toggle-label">tema</span></div><a class="nav-back" href="inp-clase-semana5.html">↩ Semana 5</a></div></nav><div style="position:relative;z-index:1;max-width:860px;margin:0 auto;padding:48px 1.5rem 36px;text-align:center"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:10px"><span style="flex:1;max-width:60px;height:1px;background:var(--border);display:block"></span>Semana 5 · Taller grupal · INP<span style="flex:1;max-width:60px;height:1px;background:var(--border);display:block"></span></div><h1 style="font-family:'JetBrains Mono',monospace;font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:700;line-height:1.1;margin-bottom:10px"><span style="color:var(--muted)">Taller: Entorno, funciones y el Simulador RPG</span></h1><p style="color:var(--muted);font-size:14px;max-width:560px;margin:0 auto 24px;line-height:1.7">Cada grupo prepara su entorno, escribe funciones y ejecuta el juego desde la terminal de VS Code. Se trabaja con la estructura Análisis → Diseño → Código. Valor: 20 puntos.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:24px"><span class="chip">Valor: 20 puntos</span><span class="chip">5 grupos</span><span class="chip">40 minutos</span></div></div><div class="wrap"><div class="sec-tag">// Selecciona tu grupo</div><div class="groups-grid"><div class="gcard" onclick="sel(1)" style="border-top:3px solid #10B981"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#10B981;font-weight:700;margin-bottom:6px">G1</div><div style="font-size:13px;font-weight:700;margin-bottom:5px">Grupo 1</div><div style="font-size:11px;color:var(--muted);line-height:1.4">Entorno</div></div><div class="gcard" onclick="sel(2)" style="border-top:3px solid #10B981"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#10B981;font-weight:700;margin-bottom:6px">G2</div><div style="font-size:13px;font-weight:700;margin-bottom:5px">Grupo 2</div><div style="font-size:11px;color:var(--muted);line-height:1.4">Áreas</div></div><div class="gcard" onclick="sel(3)" style="border-top:3px solid #10B981"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#10B981;font-weight:700;margin-bottom:6px">G3</div><div style="font-size:13px;font-weight:700;margin-bottom:5px">Grupo 3</div><div style="font-size:11px;color:var(--muted);line-height:1.4">Costo</div></div><div class="gcard" onclick="sel(4)" style="border-top:3px solid #10B981"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#10B981;font-weight:700;margin-bottom:6px">G4</div><div style="font-size:13px;font-weight:700;margin-bottom:5px">Grupo 4</div><div style="font-size:11px;color:var(--muted);line-height:1.4">Módulos</div></div><div class="gcard" onclick="sel(5)" style="border-top:3px solid #10B981"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#10B981;font-weight:700;margin-bottom:6px">G5</div><div style="font-size:13px;font-weight:700;margin-bottom:5px">Grupo 5</div><div style="font-size:11px;color:var(--muted);line-height:1.4">Juego</div></div></div><div id="access-1" class="access-panel"><div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#10B981;margin-bottom:6px">Grupo 1 · Entorno de trabajo listo</div><div style="font-size:13px;color:var(--muted);margin-bottom:18px">Ingresa la clave de tu grupo</div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><input class="key-input" id="ki-1" type="password" placeholder="clave del grupo" onkeydown="if(event.key==='Enter')ck(1)"><button style="background:#10B981;color:#0D1117;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;padding:10px 22px;border-radius:7px;border:none;cursor:pointer" onclick="ck(1)">Acceder</button></div><div class="key-err" id="ke-1">Clave incorrecta</div></div><div id="mission-1" class="mission-panel"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:8px">Taller grupal · Semana 5</div><h2 style="font-size:22px;font-weight:700;margin-bottom:10px">Grupo 1: Entorno de trabajo listo</h2><p style="color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:18px">Instala Python 3 y VS Code con la extensión de Python. Escribe un programa que pida tu nombre y muestre "Hola, nombre". Ejecútalo desde la terminal de VS Code.</p><div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:18px 0 10px">// Preguntas</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q1</strong> Análisis: explica qué hace el intérprete de Python y qué hace el editor VS Code.</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q2</strong> Diseño: escribe el pseudocódigo del programa de saludo.</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q3</strong> Código: crea presentacion.py. Pide el nombre con input() y muestra el saludo.</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q4</strong> Ejecución: corre el programa desde la terminal de VS Code y adjunta una captura de la salida.</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q5</strong> Reflexión: ¿qué mensaje aparece si ejecutas python presentacion.py desde una carpeta que no contiene el archivo? Explica por qué.</div><div style="margin-top:18px;font-size:13px;color:var(--muted);line-height:1.8"><strong style="color:var(--text)">Entregable:</strong> análisis (entrada, proceso y salida), diseño (diagrama o pseudocódigo) y código Python que funcione, con captura de la ejecución. Sube el PDF y el archivo .py a EVA con el nombre #Taller5_Grupo1_Apellido.</div></div><div id="access-2" class="access-panel"><div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#10B981;margin-bottom:6px">Grupo 2 · Áreas con funciones</div><div style="font-size:13px;color:var(--muted);margin-bottom:18px">Ingresa la clave de tu grupo</div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><input class="key-input" id="ki-2" type="password" placeholder="clave del grupo" onkeydown="if(event.key==='Enter')ck(2)"><button style="background:#10B981;color:#0D1117;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;padding:10px 22px;border-radius:7px;border:none;cursor:pointer" onclick="ck(2)">Acceder</button></div><div class="key-err" id="ke-2">Clave incorrecta</div></div><div id="mission-2" class="mission-panel"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:8px">Taller grupal · Semana 5</div><h2 style="font-size:22px;font-weight:700;margin-bottom:10px">Grupo 2: Áreas con funciones</h2><p style="color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:18px">Escribe dos funciones: area_rectangulo(base, altura) y area_triangulo(base, altura). Ambas devuelven el resultado con return. El programa principal pide los datos y muestra las áreas.</p><div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:18px 0 10px">// Preguntas</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q1</strong> Análisis: identifica los parámetros, el proceso y lo que devuelve cada función.</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q2</strong> Diseño: escribe el pseudocódigo de las dos funciones y del programa principal.</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q3</strong> Código: implementa las funciones con def y return. Llama a cada una desde el programa principal.</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q4</strong> Prueba: cambia return por print dentro de area_triangulo. Guarda el resultado en una variable y explica qué valor obtienes.</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q5</strong> Extensión: agrega area_circulo(radio) usando math.pi. Explica qué línea debes escribir para importar math.</div><div style="margin-top:18px;font-size:13px;color:var(--muted);line-height:1.8"><strong style="color:var(--text)">Entregable:</strong> análisis (entrada, proceso y salida), diseño (diagrama o pseudocódigo) y código Python que funcione, con captura de la ejecución. Sube el PDF y el archivo .py a EVA con el nombre #Taller5_Grupo2_Apellido.</div></div><div id="access-3" class="access-panel"><div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#10B981;margin-bottom:6px">Grupo 3 · Costo de entrenamiento</div><div style="font-size:13px;color:var(--muted);margin-bottom:18px">Ingresa la clave de tu grupo</div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><input class="key-input" id="ki-3" type="password" placeholder="clave del grupo" onkeydown="if(event.key==='Enter')ck(3)"><button style="background:#10B981;color:#0D1117;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;padding:10px 22px;border-radius:7px;border:none;cursor:pointer" onclick="ck(3)">Acceder</button></div><div class="key-err" id="ke-3">Clave incorrecta</div></div><div id="mission-3" class="mission-panel"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:8px">Taller grupal · Semana 5</div><h2 style="font-size:22px;font-weight:700;margin-bottom:10px">Grupo 3: Costo de entrenamiento</h2><p style="color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:18px">Escribe la función calcular_costo(dias) que devuelve dias por 10. El programa principal pide los días entre 1 y 5, llama a la función y muestra el costo. Si el número está fuera del rango, muestra un error.</p><div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:18px 0 10px">// Preguntas</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q1</strong> Análisis: identifica la entrada, el cálculo y la salida. ¿Qué validación necesita la entrada?</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q2</strong> Diseño: escribe el pseudocódigo con la validación antes de llamar a la función.</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q3</strong> Código: implementa calcular_costo y el programa principal con un while para pedir el dato hasta que sea válido.</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q4</strong> Prueba: usa los valores 0, 1, 5 y 6. ¿Qué mensaje muestra cada uno?</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q5</strong> Reflexión: ¿la función debería validar el rango o solo calcular? Defiende tu respuesta.</div><div style="margin-top:18px;font-size:13px;color:var(--muted);line-height:1.8"><strong style="color:var(--text)">Entregable:</strong> análisis (entrada, proceso y salida), diseño (diagrama o pseudocódigo) y código Python que funcione, con captura de la ejecución. Sube el PDF y el archivo .py a EVA con el nombre #Taller5_Grupo3_Apellido.</div></div><div id="access-4" class="access-panel"><div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#10B981;margin-bottom:6px">Grupo 4 · Dos archivos y un import</div><div style="font-size:13px;color:var(--muted);margin-bottom:18px">Ingresa la clave de tu grupo</div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><input class="key-input" id="ki-4" type="password" placeholder="clave del grupo" onkeydown="if(event.key==='Enter')ck(4)"><button style="background:#10B981;color:#0D1117;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;padding:10px 22px;border-radius:7px;border:none;cursor:pointer" onclick="ck(4)">Acceder</button></div><div class="key-err" id="ke-4">Clave incorrecta</div></div><div id="mission-4" class="mission-panel"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:8px">Taller grupal · Semana 5</div><h2 style="font-size:22px;font-weight:700;margin-bottom:10px">Grupo 4: Dos archivos y un import</h2><p style="color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:18px">Crea utilidades.py con las funciones saludar(nombre) y sumar(a, b). Crea main.py que importe ambas funciones y las use. Ambos archivos deben estar en la misma carpeta.</p><div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:18px 0 10px">// Preguntas</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q1</strong> Análisis: explica la responsabilidad de cada archivo.</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q2</strong> Diseño: dibuja un diagrama con dos módulos y la flecha del import.</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q3</strong> Código: escribe utilidades.py y main.py. Ejecuta main.py desde la terminal de VS Code.</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q4</strong> Prueba: mueve utilidades.py a otra carpeta y ejecuta main.py. Describe el error y cómo lo corriges.</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q5</strong> Reflexión: explica qué hace if __name__ == "__main__" y por qué evita que main.py se ejecute al importarlo desde otro archivo.</div><div style="margin-top:18px;font-size:13px;color:var(--muted);line-height:1.8"><strong style="color:var(--text)">Entregable:</strong> análisis (entrada, proceso y salida), diseño (diagrama o pseudocódigo) y código Python que funcione, con captura de la ejecución. Sube el PDF y el archivo .py a EVA con el nombre #Taller5_Grupo4_Apellido.</div></div><div id="access-5" class="access-panel"><div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#10B981;margin-bottom:6px">Grupo 5 · Simulador RPG en la terminal</div><div style="font-size:13px;color:var(--muted);margin-bottom:18px">Ingresa la clave de tu grupo</div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><input class="key-input" id="ki-5" type="password" placeholder="clave del grupo" onkeydown="if(event.key==='Enter')ck(5)"><button style="background:#10B981;color:#0D1117;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;padding:10px 22px;border-radius:7px;border:none;cursor:pointer" onclick="ck(5)">Acceder</button></div><div class="key-err" id="ke-5">Clave incorrecta</div></div><div id="mission-5" class="mission-panel"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:8px">Taller grupal · Semana 5</div><h2 style="font-size:22px;font-weight:700;margin-bottom:10px">Grupo 5: Simulador RPG en la terminal</h2><p style="color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:18px">Ejecuta el Simulador RPG desde la terminal de VS Code. Recorre el menú, consulta la ficha del personaje y localiza las funciones pedidas en gestor_aventura.py. No uses IDLE.</p><div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:18px 0 10px">// Preguntas</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q1</strong> Análisis: ubica la función curar en gestor_aventura.py. Qué recibe, qué devuelve y por qué tiene un límite de 100.</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q2</strong> Diseño: dibuja el flujo del menú con las opciones 1 a 7 y la opción 0.</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q3</strong> Ejecución: abre la ficha del personaje (opción 6) y adjunta una captura.</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q4</strong> Modificación: cambia self.oro = 0 por self.oro = 100 en __init__, ejecuta el juego y verifica el oro en la tienda. Luego revierte el cambio.</div><div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6"><strong style="color:#10B981;font-family:'JetBrains Mono',monospace">Q5</strong> Análisis: explica qué hace la línea from personaje import dibujar_personaje dentro de gestor_aventura.py.</div><div style="margin-top:18px;font-size:13px;color:var(--muted);line-height:1.8"><strong style="color:var(--text)">Entregable:</strong> análisis (entrada, proceso y salida), diseño (diagrama o pseudocódigo) y código Python que funcione, con captura de la ejecución. Sube el PDF y el archivo .py a EVA con el nombre #Taller5_Grupo5_Apellido.</div></div><div style="margin-top:40px;padding-top:24px;border-top:1px solid var(--border)"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:12px">// Solución docente</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px"><input class="key-input" id="sol-in" type="password" placeholder="clave docente" onkeydown="if(event.key==='Enter')chkSol()"><button style="background:var(--surface2);color:var(--text);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;padding:10px 18px;border-radius:7px;border:1px solid var(--border);cursor:pointer" onclick="chkSol()">Ver solución</button></div><div id="global-sol" class="global-solution"><div style="margin-bottom:22px"><div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:#10B981;margin-bottom:8px">Grupo 1: Entorno de trabajo listo</div><div class="code-block"><div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">Solución docente</div></div><div class="code-body"><pre style="margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto;color:var(--text)">nombre = input("Nombre: ")
+print("Hola, " + nombre)
+
+Desde otra carpeta, Python muestra que no encuentra el archivo (can't open file). La terminal debe estar en la carpeta del programa.</pre></div></div></div><div style="margin-bottom:22px"><div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:#10B981;margin-bottom:8px">Grupo 2: Áreas con funciones</div><div class="code-block"><div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">Solución docente</div></div><div class="code-body"><pre style="margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto;color:var(--text)">def area_rectangulo(base, altura):
+    return base * altura
+
+def area_triangulo(base, altura):
+    return base * altura / 2
+
+print(area_triangulo(10, 4))  # 20.0
+
+Con print en lugar de return, la función muestra 20.0 pero devuelve None. Una variable que la guarda recibe None.</pre></div></div></div><div style="margin-bottom:22px"><div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:#10B981;margin-bottom:8px">Grupo 3: Costo de entrenamiento</div><div class="code-block"><div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">Solución docente</div></div><div class="code-body"><pre style="margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto;color:var(--text)">def calcular_costo(dias):
+    return dias * 10
+
+dias = int(input("Días (1 a 5): "))
+while dias &lt; 1 or dias &gt; 5:
+    dias = int(input("Días (1 a 5): "))
+print(f"Costo: {calcular_costo(dias)} de oro")</pre></div></div></div><div style="margin-bottom:22px"><div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:#10B981;margin-bottom:8px">Grupo 4: Dos archivos y un import</div><div class="code-block"><div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">Solución docente</div></div><div class="code-body"><pre style="margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto;color:var(--text)"># utilidades.py
+def saludar(nombre):
+    return f"Hola, {nombre}"
+
+def sumar(a, b):
+    return a + b
+
+# main.py
+from utilidades import saludar, sumar
+
+if __name__ == "__main__":
+    print(saludar("Ana"))
+    print(sumar(2, 3))</pre></div></div></div><div style="margin-bottom:22px"><div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:#10B981;margin-bottom:8px">Grupo 5: Simulador RPG en la terminal</div><div class="code-block"><div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">Solución docente</div></div><div class="code-body"><pre style="margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto;color:var(--text)">Pregunta 1: curar(hp, puntos) suma puntos a hp y devuelve 100 si la suma supera el máximo.
+Pregunta 4: con self.oro = 100, la tienda muestra "Tienes 100 de oro".
+Pregunta 5: importa la función que dibuja al héroe con su equipo en la pantalla.</pre></div></div></div></div></div><div style="display:flex;gap:12px;margin-top:32px;padding-bottom:32px;justify-content:space-between;flex-wrap:wrap"><a href="index.html" style="font-family:'JetBrains Mono',monospace;font-size:12px;padding:9px 18px;border-radius:7px;border:1px solid var(--border);color:var(--muted);text-decoration:none">↩ Índice INP</a><a href="inp-clase-semana5.html" style="font-family:'JetBrains Mono',monospace;font-size:12px;padding:9px 18px;border-radius:7px;border:1px solid var(--border);color:var(--muted);text-decoration:none">↩ Semana 5</a></div></div>
+<script>
+const CLAVES={"1": "funciones-g1", "2": "funciones-g2", "3": "funciones-g3", "4": "funciones-g4", "5": "funciones-g5"};
+const CLAVE_DOC="inpitb2026s5";
+let secs=2400,run=false,iv;
+function fmt(s){const m=Math.floor(s/60),sc=s%60;return(m<10?'0':'')+m+':'+(sc<10?'0':'')+sc}
+document.getElementById('td').textContent=fmt(secs);
+function toggleTimer(){run=!run;const b=document.getElementById('tbtn');
+  if(run){b.textContent='⏸ pausar';b.classList.add('on');
+    iv=setInterval(()=>{if(secs>0){secs--;document.getElementById('td').textContent=fmt(secs);}
+      else{clearInterval(iv);run=false;b.textContent='▶ iniciar';b.classList.remove('on');document.getElementById('td').style.color='#FF7B72';}
+    },1000);
+  }else{clearInterval(iv);b.textContent='▶ iniciar';b.classList.remove('on');}
+}
+function resetTimer(){clearInterval(iv);run=false;secs=2400;
+  document.getElementById('td').textContent=fmt(secs);document.getElementById('td').style.color='';
+  const b=document.getElementById('tbtn');b.textContent='▶ iniciar';b.classList.remove('on');}
+function sel(n){
+  [1,2,3,4,5].forEach(i=>{
+    const a=document.getElementById('access-'+i), m=document.getElementById('mission-'+i);
+    if(a)a.classList.remove('vis'); if(m)m.classList.remove('vis');
+  });
+  document.getElementById('access-'+n).classList.add('vis');
+  document.getElementById('access-'+n).scrollIntoView({behavior:'smooth',block:'center'});
+}
+function ck(n){
+  const v=document.getElementById('ki-'+n).value.trim();
+  if(v===CLAVES[n]){
+    document.getElementById('access-'+n).classList.remove('vis');
+    document.getElementById('mission-'+n).classList.add('vis');
+    document.getElementById('mission-'+n).scrollIntoView({behavior:'smooth',block:'start'});
+    document.getElementById('ke-'+n).style.display='none';
+  }else{
+    document.getElementById('ke-'+n).style.display='block';
+    document.getElementById('ki-'+n).style.borderColor='#FF7B72';
+    setTimeout(()=>document.getElementById('ki-'+n).style.borderColor='',1500);
+  }
+}
+function chkSol(){
+  if(document.getElementById('sol-in').value.trim()===CLAVE_DOC){
+    document.getElementById('global-sol').classList.add('vis');
+    document.getElementById('global-sol').scrollIntoView({behavior:'smooth'});
+  }else{
+    document.getElementById('sol-in').style.borderColor='#FF7B72';
+    setTimeout(()=>document.getElementById('sol-in').style.borderColor='',1500);
+  }
+}
+</script>
+</body></html>

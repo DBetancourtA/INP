@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>INP · Semana 4 · Instituto Tecnológico Bolivariano</title>
+<script>
+(function(){
+  const saved = localStorage.getItem('itb-theme') || 'dark';
+  if(saved === 'light') document.documentElement.classList.add('light');
+})();
+function toggleTheme(){
+  const isLight = document.documentElement.classList.toggle('light');
+  localStorage.setItem('itb-theme', isLight ? 'light' : 'dark');
+  const icon = document.getElementById('theme-icon');
+  if(icon) icon.textContent = isLight ? '' : '';
+}
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+/* ── DARK MODE (default) ── */
+:root{
+  --bg:#0D1117;--surface:#161B22;--surface2:#1C2129;
+  --border:#21262D;--border2:#30363D;
+  --ac:#818CF8;--ac-dim:#1E1B4B;--ac2:#818CF8;
+  --muted:#8B949E;--text:#E6EDF3;--radius:10px;
+  --green:#4ADE80;--green-dim:#1a4731;
+  --amber:#818CF8;--amber-dim:#1E1B4B;
+  --rose:#FF7B72;--blue:#3B82F6;--blue-dim:#0c1d3f;
+  --grid-line:rgba(255,255,255,.012);
+  --nav-bg:rgba(13,17,23,.92);
+  --code-bg:#010409;
+  --shadow:0 4px 24px rgba(0,0,0,.4);
+}
+
+/* ── LIGHT MODE ── */
+html.light{
+  --bg:#F6F8FA;--surface:#FFFFFF;--surface2:#F0F2F5;
+  --border:#D0D7DE;--border2:#C5CDD5;
+  --muted:#656D76;--text:#1F2328;
+  --green:#1A7F37;--green-dim:#DAFBE1;
+  --amber:#9A6700;--amber-dim:#FFF8C5;
+  --rose:#CF222E;--blue:#0969DA;--blue-dim:#DDF4FF;
+  --ac-dim:#FFF8C5;
+  --grid-line:rgba(0,0,0,.04);
+  --nav-bg:rgba(246,248,250,.94);
+  --code-bg:#F6F8FA;
+  --shadow:0 4px 24px rgba(0,0,0,.08);
+}
+html.light .code-block,
+html.light .code-body,
+html.light .cb-eq,
+html.light .cb-in{color:#1F2328 !important}
+html.light body::before{
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) !important
+}
+
+/* ── THEME TOGGLE SWITCH ── */
+.theme-toggle{display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none;flex-shrink:0}
+.toggle-track{width:38px;height:20px;border-radius:20px;background:var(--border2);border:1px solid var(--border);
+  position:relative;transition:background .25s;cursor:pointer;flex-shrink:0}
+html.light .toggle-track{background:#D0D7DE}
+.toggle-knob{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+  background:var(--muted);transition:all .25s;display:flex;align-items:center;justify-content:center;font-size:8px}
+html.light .toggle-knob{transform:translateX(18px);background:var(--amber)}
+.toggle-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);white-space:nowrap}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden;transition:background .25s,color .25s}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  background-size:44px 44px;transition:opacity .25s}
+nav{position:sticky;top:0;z-index:100;background:var(--nav-bg);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;height:54px;gap:12px;transition:background .25s,border-color .25s}
+.nav-brand{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;color:var(--ac);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.nav-brand .sep{color:var(--border)}.nav-brand .dim{color:var(--muted);font-weight:400}
+.nav-badge{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--ac-dim);border:1px solid var(--border);color:var(--ac);padding:3px 10px;border-radius:20px;white-space:nowrap}
+.nav-back{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:3px 10px;border-radius:6px;text-decoration:none;transition:all .2s;white-space:nowrap}
+.nav-back:hover{color:var(--text);border-color:var(--ac)}
+.wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 1.5rem}
+.sec-tag{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+.sec-tag::after{content:'';flex:1;height:1px;background:var(--border)}
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:26px 2rem;text-align:center;color:var(--muted);font-size:13px;font-family:'JetBrains Mono',monospace;margin-top:20px}
+footer span{color:var(--ac)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}
+th{background:var(--surface2);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:9px 13px;border:1px solid var(--border);text-align:left}
+td{padding:9px 13px;border:1px solid var(--border);color:var(--muted);vertical-align:middle;transition:background .2s}
+tr:hover td{background:var(--surface2)}
+td:first-child{font-family:'JetBrains Mono',monospace;color:var(--ac);font-weight:600}
+
+.hero{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:60px 1.5rem 48px;text-align:center}
+.hero h1{font-family:'JetBrains Mono',monospace;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;margin-bottom:8px}
+.hero-chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:20px}
+.chip{font-family:'JetBrains Mono',monospace;font-size:12px;padding:4px 12px;border-radius:20px;border:1px solid #818CF844;color:var(--ac);background:#1E1B4B}
+.section-block{margin-bottom:10px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:border-color .25s}
+.section-block.active{border-color:var(--ac)}
+.section-header{display:flex;align-items:center;gap:14px;padding:18px 22px;cursor:pointer;user-select:none;transition:background .2s}
+.section-header:hover{background:var(--surface2)}
+.section-block.active .section-header{background:#1E1B4B}
+.sh-num{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--muted);background:var(--surface2);border:1px solid var(--border);min-width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .25s}
+.section-block.active .sh-num{color:var(--ac);background:#1E1B4B;border-color:#818CF844}
+.sh-info{flex:1}
+.sh-label{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:2px}
+.sh-title{font-size:16px;font-weight:700}
+.sh-toggle{font-size:18px;color:var(--muted);transition:transform .25s;flex-shrink:0}
+.section-block.active .sh-toggle{transform:rotate(180deg);color:var(--ac)}
+.section-body{display:none;padding:24px;border-top:1px solid var(--border)}
+.section-block.active .section-body{display:block}
+.concept-lead{font-size:15px;color:var(--text);line-height:1.75;margin-bottom:16px}
+.formula-box{background:#010409;border:1px solid var(--border);border-radius:9px;padding:18px 22px;margin:16px 0;text-align:center}
+.formula-box .f-main{font-family:'JetBrains Mono',monospace;font-size:clamp(14px,3vw,19px);font-weight:700;color:var(--ac);margin-bottom:6px;line-height:1.5}
+.formula-box .f-sub{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+.code-block{background:#010409;border:1px solid var(--border);border-radius:9px;overflow:hidden;margin:16px 0}
+.code-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:var(--surface2);border-bottom:1px solid var(--border)}
+.code-dots{display:flex;gap:5px}.code-dots span{width:10px;height:10px;border-radius:50%}
+.d1{background:#FF5F56}.d2{background:#FFBD2E}.d3{background:#27C93F}
+.code-file{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+.code-body{padding:16px 18px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.9}
+.cb-in{color:var(--muted)}.cb-pr{color:var(--ac);font-weight:700}.cb-re{color:#4ADE80;font-weight:700}
+.tip-box{background:#052e16;border:1px solid rgba(74,222,128,.3);border-radius:8px;padding:13px 17px;margin:14px 0;display:flex;gap:10px}
+.tip-box .tb-text{font-size:13px;color:var(--text);line-height:1.6}
+.warn-box{background:var(--amber-dim);border:1px solid rgba(245,158,11,.25);border-radius:8px;padding:13px 17px;margin:14px 0;display:flex;gap:10px}
+.warn-box .tb-text{font-size:13px;color:var(--muted);line-height:1.6}
+.info-box{background:var(--blue-dim);border:1px solid rgba(59,130,246,.25);border-radius:8px;padding:13px 17px;margin:14px 0;display:flex;gap:10px}
+.info-box .tb-text{font-size:13px;color:var(--muted);line-height:1.6}
+.nb-btn{font-family:'JetBrains Mono',monospace;font-size:12px;padding:9px 18px;border-radius:7px;text-decoration:none;border:1px solid var(--border);color:var(--muted);background:var(--surface);transition:all .2s}
+.nb-btn:hover{border-color:var(--ac);color:var(--ac)}
+.nb-btn.primary{background:#1E1B4B;color:var(--ac);border-color:#818CF844}
+.nb-btn.primary:hover{background:var(--ac);color:#0D1117}
+</style></head><body><nav><div class="nav-brand"><span></span> INP <span class="sep">/</span> <span class="dim">semana-4</span></div><div style="display:flex;gap:8px;align-items:center"><div class="nav-badge">4 de 6</div><div class="theme-toggle" onclick="toggleTheme()" title="Cambiar modo claro/oscuro"><div class="toggle-track"><div class="toggle-knob" id="theme-icon"></div></div><span class="toggle-label">tema</span></div><a class="nav-back" href="index.html">↩ Índice</a></div></nav><div class="hero"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:10px"><span style="flex:1;max-width:70px;height:1px;background:var(--border);display:block"></span>Semana 4 · Introducción a la Programación<span style="flex:1;max-width:70px;height:1px;background:var(--border);display:block"></span></div><h1><span style="color:var(--muted);font-weight:300">Sentencias de Control Selectivas</span></h1><p style="color:var(--muted);font-size:15px;max-width:560px;margin:12px auto 0">Aprenderás a tomar decisiones en tu programa con if, elif y else, a combinar condiciones con and, or y not, y a aplicar todo esto en el menú del Simulador RPG.</p><div class="hero-chips"><span class="chip">Módulo: if, elif y else</span><span class="chip">Módulo: Operadores lógicos</span><span class="chip">Módulo: Caso práctico: menú del Simulador RPG</span></div></div><div class="wrap"><div class="section-block" id="sb0"><div class="section-header" onclick="toggle(0)"><div class="sh-num">01</div><div class="sh-info"><div class="sh-label">// Módulo 1</div><div class="sh-title">Módulo: La sentencia if</div></div><div class="sh-toggle">▾</div></div><div class="section-body"><div class="concept-lead">Una sentencia <strong>selectiva</strong> ejecuta un bloque de código solo si una condición es verdadera. En Python, la condición va seguida de dos puntos (:) y el bloque se escribe con <strong>sangría</strong> (4 espacios). Python usa la sangría para saber qué instrucciones pertenecen al if.</div><div class="code-block"><div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">Ejemplo: acceso con if</div></div><div class="code-body"><pre style="margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto;color:var(--text)">edad = int(input("Ingrese su edad: "))
+if edad &gt;= 18:
+    print("Acceso permitido")
+
+print("Fin del programa")</pre></div></div><div class="concept-lead">El <code>print("Fin del programa")</code> no tiene sangría, y se ejecuta tanto si la edad es mayor como si no.</div><div class="tip-box"><div class="tb-text">En el diagrama de flujo de la Semana 1, esta decisión era un <strong>rombo</strong>: si la respuesta es Sí, sigues por un camino; si es No, por otro.</div></div><div class="warn-box"><div class="tb-text"><code>=</code> asigna un valor y <code>==</code> compara. En una condición se usa <code>==</code>.</div></div></div></div><div class="section-block" id="sb1"><div class="section-header" onclick="toggle(1)"><div class="sh-num">02</div><div class="sh-info"><div class="sh-label">// Módulo 2</div><div class="sh-title">Módulo: if, elif y else</div></div><div class="sh-toggle">▾</div></div><div class="section-body"><div class="concept-lead">Cuando hay más de dos caminos posibles usamos <code>elif</code> (contracción de <em>else if</em>) y, para el caso que no cumple ninguna condición, <code>else</code>. Python evalúa las condiciones de arriba hacia abajo y ejecuta el <strong>primer</strong> bloque verdadero.</div><div class="code-block"><div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">Ejemplo: calificación con elif</div></div><div class="code-body"><pre style="margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto;color:var(--text)">nota = float(input("Ingrese su nota (0 a 10): "))
+if nota &gt;= 9:
+    print("Excelente")
+elif nota &gt;= 7:
+    print("Bueno")
+elif nota &gt;= 5:
+    print("Regular")
+else:
+    print("Reprobado")</pre></div></div><div class="tip-box"><div class="tb-text">El <strong>orden</strong> de las condiciones importa. Si pones <code>nota &gt;= 5</code> primero, una nota de 9 entraría ahí y nunca se mostraría “Excelente”.</div></div><div class="info-box"><div class="tb-text"><code>input()</code> devuelve texto. La función <code>float()</code> lo convierte en un número decimal para poder compararlo.</div></div></div></div><div class="section-block" id="sb2"><div class="section-header" onclick="toggle(2)"><div class="sh-num">03</div><div class="sh-info"><div class="sh-label">// Módulo 3</div><div class="sh-title">Módulo: Operadores lógicos: and, or y not</div></div><div class="sh-toggle">▾</div></div><div class="section-body"><div class="concept-lead">Los operadores lógicos permiten unir varias condiciones en una sola. <strong style="color:var(--ac)">and</strong> es verdadero solo si ambas condiciones son verdaderas; <strong style="color:var(--ac)">or</strong> es verdadero si al menos una lo es; <strong style="color:var(--ac)">not</strong> invierte el valor de una condición.</div><div class="code-block"><div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">Ejemplo: and y not</div></div><div class="code-body"><pre style="margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto;color:var(--text)">edad = 20
+tiene_entrada = True
+if edad &gt;= 18 and tiene_entrada:
+    print("Puede entrar")
+
+clave_correcta = False
+if not clave_correcta:
+    print("Contraseña incorrecta")</pre></div></div><table><tr><th>a</th><th>b</th><th>a and b</th><th>a or b</th></tr><tr><td>True</td><td>True</td><td>True</td><td>True</td></tr><tr><td>True</td><td>False</td><td>False</td><td>True</td></tr><tr><td>False</td><td>True</td><td>False</td><td>True</td></tr><tr><td>False</td><td>False</td><td>False</td><td>False</td></tr></table><div class="info-box"><div class="tb-text">Python permite escribir rangos directamente: <code>if 18 &lt;= edad &lt;= 65:</code> es equivalente a <code>edad &gt;= 18 and edad &lt;= 65</code>.</div></div><div class="warn-box"><div class="tb-text">No escribas <code>if edad == 18 or 19</code>: Python lo lee como <code>(edad == 18) or 19</code>, y como 19 siempre es verdadero, la condición siempre se cumple. Escribe <code>if edad == 18 or edad == 19:</code>.</div></div></div></div><div class="section-block" id="sb3"><div class="section-header" onclick="toggle(3)"><div class="sh-num">04</div><div class="sh-info"><div class="sh-label">// Módulo 4</div><div class="sh-title">Módulo: Caso práctico: el menú del Simulador RPG</div></div><div class="sh-toggle">▾</div></div><div class="section-body"><div class="concept-lead">El menú principal del juego es una cadena de <code>if / elif / else</code>. Cada opción que escribe el jugador se compara con un valor. Las opciones se comparan con <strong>texto</strong> (<code>"1"</code>), no con el número 1, porque <code>input()</code> devuelve siempre texto.</div><div class="code-block"><div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">Menú simplificado (inspirado en main del juego)</div></div><div class="code-body"><pre style="margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto;color:var(--text)">opcion = input("Elige una opción (1 al 7, o 0 para salir): ")
+if opcion == "1":
+    print("Abriste un cofre")
+elif opcion == "2":
+    print("Entrenas")
+elif opcion == "0":
+    print("¡Gracias por jugar!")
+else:
+    print("Opción inválida, intenta de nuevo.")</pre></div></div><div class="tip-box"><div class="tb-text"><strong>Actividad de clase:</strong> abre el Simulador RPG en VS Code, localiza la función <code>jugar()</code> dentro de <code>gestor_aventura.py</code> y encuentra la cadena de <code>if / elif</code> del menú. Di qué pasa si escribes <code>8</code>.</div></div></div></div><div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-top:32px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)">// Lista de verificación</div><div id="cl-count" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ac);background:var(--ac-dim);padding:3px 10px;border-radius:20px;border:1px solid var(--border)">0 / 6</div></div><div style="height:3px;background:var(--border);border-radius:2px;margin-bottom:14px;overflow:hidden"><div id="cl-fill" style="height:100%;background:var(--ac);border-radius:2px;width:0%;transition:width .3s"></div></div><div id="cli0" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)"><input type="checkbox" id="chk0" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(0,this)"><label for="chk0" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Escribo un <code>if</code> con su sangría correcta</label></div><div id="cli1" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)"><input type="checkbox" id="chk1" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(1,this)"><label for="chk1" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Uso <code>elif</code> y <code>else</code> en el orden adecuado</label></div><div id="cli2" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)"><input type="checkbox" id="chk2" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(2,this)"><label for="chk2" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Explico por qué el orden de las condiciones importa</label></div><div id="cli3" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)"><input type="checkbox" id="chk3" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(3,this)"><label for="chk3" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Distingo entre <code>=</code> y <code>==</code></label></div><div id="cli4" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)"><input type="checkbox" id="chk4" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(4,this)"><label for="chk4" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Uso <code>and</code>, <code>or</code> y <code>not</code> en una condición</label></div><div id="cli5" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)"><input type="checkbox" id="chk5" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(5,this)"><label for="chk5" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Identifico la cadena <code>if / elif</code> en el menú del juego</label></div></div><script>
+const TOTAL=6,KEY='INP_s4_v1';
+let prog=JSON.parse(localStorage.getItem(KEY)||'[]');
+if(prog.length!==TOTAL)prog=Array(TOTAL).fill(false);
+prog.forEach((v,i)=>{if(v){const c=document.getElementById('chk'+i);if(c){c.checked=true;document.getElementById('cli'+i).querySelector('label').style.textDecoration='line-through';}}});
+updateCL();
+function chk(i,el){prog[i]=el.checked;el.parentElement.querySelector('label').style.textDecoration=el.checked?'line-through':'none';localStorage.setItem(KEY,JSON.stringify(prog));updateCL()}
+function updateCL(){const d=prog.filter(Boolean).length;const cc=document.getElementById('cl-count');const cf=document.getElementById('cl-fill');if(cc)cc.textContent=d+' / '+TOTAL;if(cf)cf.style.width=(TOTAL?d/TOTAL*100:0)+'%'}
+function toggle(i){const b=document.getElementById('sb'+i);const was=b.classList.contains('active');document.querySelectorAll('.section-block').forEach(x=>x.classList.remove('active'));if(!was)b.classList.add('active');}
+</script><div style="display:flex;gap:12px;margin-top:32px;padding-bottom:32px;justify-content:space-between;flex-wrap:wrap"><a class="nb-btn" href="index.html">↩ Índice INP</a><a class="nb-btn" href="inp-clase-semana3.html">← Semana 3</a><a class="nb-btn primary" href="inp-taller-semana4.html">Taller S4 →</a></div></div><footer>Instituto Tecnológico Bolivariano &nbsp;·&nbsp; <span>INP · Semana 4 · Sentencias de Control Selectivas</span></footer></body></html>

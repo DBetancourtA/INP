@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>INP101 — Semana 2 · Instituto Tecnológico de Negocios</title>
+<title>INP — Semana 2 · Instituto Tecnológico Bolivariano</title>
 <script>
 (function(){
   const saved = localStorage.getItem('itb-theme') || 'dark';
@@ -10,7 +10,7 @@ function toggleTheme(){
   const isLight = document.documentElement.classList.toggle('light');
   localStorage.setItem('itb-theme', isLight ? 'light' : 'dark');
   const icon = document.getElementById('theme-icon');
-  if(icon) icon.textContent = isLight ? '☀️' : '🌙';
+  if(icon) icon.textContent = isLight ? '' : '';
 }
 </script>
 <style>
@@ -132,16 +132,16 @@ td:first-child{font-family:'JetBrains Mono',monospace;color:var(--ac);font-weigh
 </style></head><body>
 <nav>
   <div class="nav-brand">
-    <span>💻</span>
-    INP101 <span class="sep">/</span> <span class="dim">semana-2</span>
+    
+    INP <span class="sep">/</span> <span class="dim">semana-2</span>
   </div>
   <div style="display:flex;gap:8px;align-items:center">
     <div class="nav-badge">Semana 2 de 6</div>
     <div class="theme-toggle" onclick="toggleTheme()" title="Cambiar modo claro/oscuro">
-    <div class="toggle-track"><div class="toggle-knob" id="theme-icon">🌙</div></div>
+    <div class="toggle-track"><div class="toggle-knob" id="theme-icon"></div></div>
     <span class="toggle-label">tema</span>
   </div>
-    <a class="nav-back" href="INP101.html">↩ Índice</a>
+    <a class="nav-back" href="index.html">↩ Índice</a>
   </div>
 </nav>
 
@@ -175,7 +175,7 @@ A diferencia de Java, Python no requiere un método principal (<code style="font
       <div class="f-sub">input("Ingrese un dato")</div>
     </div><table><tr><th>Elemento</th><th>Función</th><th>Ejemplo</th></tr>
       <tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >Programa</td><td >Conjunto de instrucciones</td><td >archivo.py</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >print()</td><td >Mostrar información</td><td >print("Hola")</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >input()</td><td >Leer información</td><td >nombre = input("Nombre: ")</td></tr>
-    </table><div class="tip-box"><div style="font-size:16px;flex-shrink:0">💡</div><div class="tb-text">Python ejecuta las instrucciones de arriba hacia abajo.</div></div><div class="warn-box"><div style="font-size:16px;flex-shrink:0">⚠️</div><div class="tb-text">Python distingue entre mayúsculas y minúsculas.</div></div></div>
+    </table><div class="tip-box"><div class="tb-text">Python ejecuta las instrucciones de arriba hacia abajo.</div></div><div class="warn-box"><div class="tb-text">Python distingue entre mayúsculas y minúsculas.</div></div></div>
     </div>
     <div class="section-block" id="sb1">
       <div class="section-header" onclick="toggle(1)">
@@ -197,7 +197,7 @@ Los tipos más comunes son:
       <div class="f-sub">edad = 20 · promedio = 8.5 · activo = True</div>
     </div><table><tr><th>Tipo</th><th>Descripción</th><th>Ejemplo</th></tr>
       <tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >int</td><td >Enteros</td><td >25</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >float</td><td >Decimales</td><td >3.14</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >str</td><td >Texto</td><td >"Python"</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >bool</td><td >Verdadero/Falso</td><td >True</td></tr>
-    </table><div class="tip-box"><div style="font-size:16px;flex-shrink:0">💡</div><div class="tb-text">Asigne nombres descriptivos a las variables.</div></div><div class="warn-box"><div style="font-size:16px;flex-shrink:0">⚠️</div><div class="tb-text">No utilice palabras reservadas como nombre de variables.</div></div><div class="info-box"><div style="font-size:16px;flex-shrink:0">📌</div><div class="tb-text">En Python no es necesario indicar el tipo de dato al declarar una variable.</div></div></div>
+    </table><div class="tip-box"><div class="tb-text">Asigne nombres descriptivos a las variables.</div></div><div class="warn-box"><div class="tb-text">No utilice palabras reservadas como nombre de variables.</div></div><div class="info-box"><div class="tb-text">En Python no es necesario indicar el tipo de dato al declarar una variable.</div></div></div>
     </div>
     <div class="section-block" id="sb2">
       <div class="section-header" onclick="toggle(2)">
@@ -213,7 +213,7 @@ Los tipos más comunes son:
       <div class="f-sub">==  !=  >  <  >=  <= · and  or  not</div>
     </div><table><tr><th>Operador</th><th>Función</th><th>Ejemplo</th></tr>
       <tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >+</td><td >Suma</td><td >a+b</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >-</td><td >Resta</td><td >a-b</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >*</td><td >Multiplicación</td><td >a*b</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >/</td><td >División</td><td >a/b</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >%</td><td >Módulo</td><td >a%2</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >==</td><td >Igual</td><td >a==b</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >></td><td >Mayor</td><td >a>b</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >and</td><td >Y lógico</td><td >a>b and b>0</td></tr>
-    </table><div class="tip-box"><div style="font-size:16px;flex-shrink:0">💡</div><div class="tb-text">Los operadores de comparación siempre devuelven un valor booleano.</div></div><div class="warn-box"><div style="font-size:16px;flex-shrink:0">⚠️</div><div class="tb-text">No confunda <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">=</code> con <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">==</code>.</div></div></div>
+    </table><div class="tip-box"><div class="tb-text">Los operadores de comparación siempre devuelven un valor booleano.</div></div><div class="warn-box"><div class="tb-text">No confunda <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">=</code> con <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">==</code>.</div></div></div>
     </div>
     <div class="section-block" id="sb3">
       <div class="section-header" onclick="toggle(3)">
@@ -231,7 +231,7 @@ Las librerías permiten incorporar funcionalidades adicionales mediante la palab
       <div class="f-sub"># Comentario de una línea · """ · Comentario · de varias líneas · """ · import math</div>
     </div><table><tr><th>Elemento</th><th>Uso</th><th>Ejemplo</th></tr>
       <tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >String</td><td >Texto</td><td >"Hola"</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >#</td><td >Comentario</td><td ># Mi código</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >import</td><td >Importar librería</td><td >import math</td></tr>
-    </table><div class="tip-box"><div style="font-size:16px;flex-shrink:0">💡</div><div class="tb-text">Comente su código para facilitar su lectura.</div></div><div class="warn-box"><div style="font-size:16px;flex-shrink:0">⚠️</div><div class="tb-text">Eliminar accidentalmente las comillas de una cadena provocará un error de sintaxis.</div></div><div class="info-box"><div style="font-size:16px;flex-shrink:0">📌</div><div class="tb-text">La librería <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">math</code> permite utilizar funciones matemáticas avanzadas como raíces, potencias y constantes.</div></div></div>
+    </table><div class="tip-box"><div class="tb-text">Comente su código para facilitar su lectura.</div></div><div class="warn-box"><div class="tb-text">Eliminar accidentalmente las comillas de una cadena provocará un error de sintaxis.</div></div><div class="info-box"><div class="tb-text">La librería <code style="font-family:'JetBrains Mono',monospace;font-size:12px;background:#010409;padding:1px 6px;border-radius:3px;color:#79C0FF">math</code> permite utilizar funciones matemáticas avanzadas como raíces, potencias y constantes.</div></div></div>
     </div>
   
   <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-top:32px">
@@ -307,13 +307,13 @@ Las librerías permiten incorporar funcionalidades adicionales mediante la palab
     </div>
   </div>
   <div style="display:flex;gap:12px;margin-top:32px;padding-bottom:32px;justify-content:space-between;flex-wrap:wrap">
-    <a class="nb-btn" href="INP101.html">↩ Índice INP101</a>
-    <a class="nb-btn primary" href="inp101-taller-semana2.html">Taller S2 →</a>
+    <a class="nb-btn" href="index.html">↩ Índice INP</a>
+    <a class="nb-btn primary" href="inp-taller-semana2.html">Taller S2 →</a>
   </div>
 </div>
 
 <footer>
-  Instituto Tecnológico de Negocios &nbsp;·&nbsp; <span>INP101 — Semana 2 · Variables, tipos de datos y operadores en Python</span>
+  Instituto Tecnológico Bolivariano &nbsp;·&nbsp; <span>INP — Semana 2 · Variables, tipos de datos y operadores en Python</span>
 </footer>
 
 <script>

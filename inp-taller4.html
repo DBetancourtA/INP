@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Taller S1 — INP101 · Instituto Tecnológico de Negocios</title>
+<title>Taller S1 — INP · Instituto Tecnológico Bolivariano</title>
 <script>
 (function(){
   const saved = localStorage.getItem('itb-theme') || 'dark';
@@ -10,7 +10,7 @@ function toggleTheme(){
   const isLight = document.documentElement.classList.toggle('light');
   localStorage.setItem('itb-theme', isLight ? 'light' : 'dark');
   const icon = document.getElementById('theme-icon');
-  if(icon) icon.textContent = isLight ? '☀️' : '🌙';
+  if(icon) icon.textContent = isLight ? '' : '';
 }
 </script>
 <style>
@@ -111,8 +111,8 @@ td:first-child{font-family:'JetBrains Mono',monospace;color:var(--ac);font-weigh
 </style></head><body>
 <nav>
   <div class="nav-brand">
-    <span>💻</span>
-    INP101 <span class="sep">/</span><span class="dim">taller-semana-1</span>
+    
+    INP <span class="sep">/</span><span class="dim">taller-semana-1</span>
   </div>
   <div class="nav-timer">⏱ <span id="td">40:00</span>
     <button class="tbtn" id="tbtn" onclick="toggleTimer()">▶ iniciar</button>
@@ -120,17 +120,17 @@ td:first-child{font-family:'JetBrains Mono',monospace;color:var(--ac);font-weigh
   </div>
   <div style="display:flex;gap:8px;align-items:center">
     <div class="theme-toggle" onclick="toggleTheme()" title="Cambiar modo claro/oscuro">
-    <div class="toggle-track"><div class="toggle-knob" id="theme-icon">🌙</div></div>
+    <div class="toggle-track"><div class="toggle-knob" id="theme-icon"></div></div>
     <span class="toggle-label">tema</span>
   </div>
-    <a class="nav-back" href="INP101.html">↩ Semana 1</a>
+    <a class="nav-back" href="inp-clase1-semana1.html">↩ Semana 1</a>
   </div>
 </nav>
 
 <div style="position:relative;z-index:1;max-width:860px;margin:0 auto;padding:48px 1.5rem 36px;text-align:center">
   <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:10px">
     <span style="flex:1;max-width:60px;height:1px;background:var(--border);display:block"></span>
-    Semana 1 · Taller grupal · INP101
+    Semana 1 · Taller grupal · INP
     <span style="flex:1;max-width:60px;height:1px;background:var(--border);display:block"></span>
   </div>
   <h1 style="font-family:'JetBrains Mono',monospace;font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:700;line-height:1.1;margin-bottom:10px">
@@ -155,13 +155,13 @@ td:first-child{font-family:'JetBrains Mono',monospace;color:var(--ac);font-weigh
 
   
     <div id="access-1" class="access-panel">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#3B82F6;margin-bottom:6px">🔒 Grupo 1 — Todos los equipos</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#3B82F6;margin-bottom:6px">Grupo 1 — Todos los equipos</div>
       <div style="font-size:13px;color:var(--muted);margin-bottom:18px">Ingresa la clave de tu grupo</div>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
         <input class="key-input" id="ki-1" type="password" placeholder="clave del grupo" onkeydown="if(event.key==='Enter')ck(1)">
         <button style="background:#3B82F6;color:#0D1117;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;padding:10px 22px;border-radius:7px;border:none;cursor:pointer" onclick="ck(1)">Acceder</button>
       </div>
-      <div class="key-err" id="ke-1">⚠ Clave incorrecta</div>
+      <div class="key-err" id="ke-1">Clave incorrecta</div>
     </div>
   
     <div id="mission-1" class="mission-panel">
@@ -183,7 +183,7 @@ td:first-child{font-family:'JetBrains Mono',monospace;color:var(--ac);font-weigh
       </div>
       <div style="background:var(--surface);border:1px solid #3B82F644;border-radius:var(--radius);overflow:hidden;margin-bottom:12px">
         <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:#0c1d3f;border-bottom:1px solid #3B82F644">
-          <div style="font-size:20px">❓</div>
+          <div style="font-size:20px"></div>
           <div>
             <div style="font-size:15px;font-weight:700;color:#3B82F6">Preguntas de análisis</div>
             <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">Respondan en grupo y prepárense para exponer</div>
@@ -276,7 +276,7 @@ Bienvenido a Python.</pre>
 </div>
 
 <footer>
-  Instituto Tecnológico de Negocios &nbsp;·&nbsp; <span>INP101 — Taller Semana 1</span>
+  Instituto Tecnológico Bolivariano &nbsp;·&nbsp; <span>INP — Taller Semana 1</span>
 </footer>
 
 <script>

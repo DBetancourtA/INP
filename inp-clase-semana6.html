@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>INP · Semana 6 · Instituto Tecnológico Bolivariano</title>
+<script>
+(function(){
+  const saved = localStorage.getItem('itb-theme') || 'dark';
+  if(saved === 'light') document.documentElement.classList.add('light');
+})();
+function toggleTheme(){
+  const isLight = document.documentElement.classList.toggle('light');
+  localStorage.setItem('itb-theme', isLight ? 'light' : 'dark');
+  const icon = document.getElementById('theme-icon');
+  if(icon) icon.textContent = isLight ? '' : '';
+}
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+/* ── DARK MODE (default) ── */
+:root{
+  --bg:#0D1117;--surface:#161B22;--surface2:#1C2129;
+  --border:#21262D;--border2:#30363D;
+  --ac:#10B981;--ac-dim:#052E1A;--ac2:#10B981;
+  --muted:#8B949E;--text:#E6EDF3;--radius:10px;
+  --green:#4ADE80;--green-dim:#1a4731;
+  --amber:#10B981;--amber-dim:#052E1A;
+  --rose:#FF7B72;--blue:#3B82F6;--blue-dim:#0c1d3f;
+  --grid-line:rgba(255,255,255,.012);
+  --nav-bg:rgba(13,17,23,.92);
+  --code-bg:#010409;
+  --shadow:0 4px 24px rgba(0,0,0,.4);
+}
+
+/* ── LIGHT MODE ── */
+html.light{
+  --bg:#F6F8FA;--surface:#FFFFFF;--surface2:#F0F2F5;
+  --border:#D0D7DE;--border2:#C5CDD5;
+  --muted:#656D76;--text:#1F2328;
+  --green:#1A7F37;--green-dim:#DAFBE1;
+  --amber:#9A6700;--amber-dim:#FFF8C5;
+  --rose:#CF222E;--blue:#0969DA;--blue-dim:#DDF4FF;
+  --ac-dim:#FFF8C5;
+  --grid-line:rgba(0,0,0,.04);
+  --nav-bg:rgba(246,248,250,.94);
+  --code-bg:#F6F8FA;
+  --shadow:0 4px 24px rgba(0,0,0,.08);
+}
+html.light .code-block,
+html.light .code-body,
+html.light .cb-eq,
+html.light .cb-in{color:#1F2328 !important}
+html.light body::before{
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) !important
+}
+
+/* ── THEME TOGGLE SWITCH ── */
+.theme-toggle{display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none;flex-shrink:0}
+.toggle-track{width:38px;height:20px;border-radius:20px;background:var(--border2);border:1px solid var(--border);
+  position:relative;transition:background .25s;cursor:pointer;flex-shrink:0}
+html.light .toggle-track{background:#D0D7DE}
+.toggle-knob{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+  background:var(--muted);transition:all .25s;display:flex;align-items:center;justify-content:center;font-size:8px}
+html.light .toggle-knob{transform:translateX(18px);background:var(--amber)}
+.toggle-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);white-space:nowrap}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden;transition:background .25s,color .25s}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  background-size:44px 44px;transition:opacity .25s}
+nav{position:sticky;top:0;z-index:100;background:var(--nav-bg);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;height:54px;gap:12px;transition:background .25s,border-color .25s}
+.nav-brand{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;color:var(--ac);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.nav-brand .sep{color:var(--border)}.nav-brand .dim{color:var(--muted);font-weight:400}
+.nav-badge{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--ac-dim);border:1px solid var(--border);color:var(--ac);padding:3px 10px;border-radius:20px;white-space:nowrap}
+.nav-back{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:3px 10px;border-radius:6px;text-decoration:none;transition:all .2s;white-space:nowrap}
+.nav-back:hover{color:var(--text);border-color:var(--ac)}
+.wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 1.5rem}
+.sec-tag{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+.sec-tag::after{content:'';flex:1;height:1px;background:var(--border)}
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:26px 2rem;text-align:center;color:var(--muted);font-size:13px;font-family:'JetBrains Mono',monospace;margin-top:20px}
+footer span{color:var(--ac)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}
+th{background:var(--surface2);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:9px 13px;border:1px solid var(--border);text-align:left}
+td{padding:9px 13px;border:1px solid var(--border);color:var(--muted);vertical-align:middle;transition:background .2s}
+tr:hover td{background:var(--surface2)}
+td:first-child{font-family:'JetBrains Mono',monospace;color:var(--ac);font-weight:600}
+
+.hero{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:60px 1.5rem 48px;text-align:center}
+.hero h1{font-family:'JetBrains Mono',monospace;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;margin-bottom:8px}
+.hero-chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:20px}
+.chip{font-family:'JetBrains Mono',monospace;font-size:12px;padding:4px 12px;border-radius:20px;border:1px solid #10B98144;color:var(--ac);background:#052E1A}
+.section-block{margin-bottom:10px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:border-color .25s}
+.section-block.active{border-color:var(--ac)}
+.section-header{display:flex;align-items:center;gap:14px;padding:18px 22px;cursor:pointer;user-select:none;transition:background .2s}
+.section-header:hover{background:var(--surface2)}
+.section-block.active .section-header{background:#052E1A}
+.sh-num{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--muted);background:var(--surface2);border:1px solid var(--border);min-width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .25s}
+.section-block.active .sh-num{color:var(--ac);background:#052E1A;border-color:#10B98144}
+.sh-info{flex:1}
+.sh-label{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:2px}
+.sh-title{font-size:16px;font-weight:700}
+.sh-toggle{font-size:18px;color:var(--muted);transition:transform .25s;flex-shrink:0}
+.section-block.active .sh-toggle{transform:rotate(180deg);color:var(--ac)}
+.section-body{display:none;padding:24px;border-top:1px solid var(--border)}
+.section-block.active .section-body{display:block}
+.concept-lead{font-size:15px;color:var(--text);line-height:1.75;margin-bottom:16px}
+.formula-box{background:#010409;border:1px solid var(--border);border-radius:9px;padding:18px 22px;margin:16px 0;text-align:center}
+.formula-box .f-main{font-family:'JetBrains Mono',monospace;font-size:clamp(14px,3vw,19px);font-weight:700;color:var(--ac);margin-bottom:6px;line-height:1.5}
+.formula-box .f-sub{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+.code-block{background:#010409;border:1px solid var(--border);border-radius:9px;overflow:hidden;margin:16px 0}
+.code-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:var(--surface2);border-bottom:1px solid var(--border)}
+.code-dots{display:flex;gap:5px}.code-dots span{width:10px;height:10px;border-radius:50%}
+.d1{background:#FF5F56}.d2{background:#FFBD2E}.d3{background:#27C93F}
+.code-file{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+.code-body{padding:16px 18px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.9}
+.cb-in{color:var(--muted)}.cb-pr{color:var(--ac);font-weight:700}.cb-re{color:#4ADE80;font-weight:700}
+.tip-box{background:#052e16;border:1px solid rgba(74,222,128,.3);border-radius:8px;padding:13px 17px;margin:14px 0;display:flex;gap:10px}
+.tip-box .tb-text{font-size:13px;color:var(--text);line-height:1.6}
+.warn-box{background:var(--amber-dim);border:1px solid rgba(245,158,11,.25);border-radius:8px;padding:13px 17px;margin:14px 0;display:flex;gap:10px}
+.warn-box .tb-text{font-size:13px;color:var(--muted);line-height:1.6}
+.info-box{background:var(--blue-dim);border:1px solid rgba(59,130,246,.25);border-radius:8px;padding:13px 17px;margin:14px 0;display:flex;gap:10px}
+.info-box .tb-text{font-size:13px;color:var(--muted);line-height:1.6}
+.nb-btn{font-family:'JetBrains Mono',monospace;font-size:12px;padding:9px 18px;border-radius:7px;text-decoration:none;border:1px solid var(--border);color:var(--muted);background:var(--surface);transition:all .2s}
+.nb-btn:hover{border-color:var(--ac);color:var(--ac)}
+.nb-btn.primary{background:#052E1A;color:var(--ac);border-color:#10B98144}
+.nb-btn.primary:hover{background:var(--ac);color:#0D1117}
+</style></head><body><nav><div class="nav-brand"><span></span> INP <span class="sep">/</span> <span class="dim">semana-6</span></div><div style="display:flex;gap:8px;align-items:center"><div class="nav-badge">6 de 6</div><div class="theme-toggle" onclick="toggleTheme()" title="Cambiar modo claro/oscuro"><div class="toggle-track"><div class="toggle-knob" id="theme-icon"></div></div><span class="toggle-label">tema</span></div><a class="nav-back" href="index.html">↩ Índice</a></div></nav><div class="hero"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:10px"><span style="flex:1;max-width:70px;height:1px;background:var(--border);display:block"></span>Semana 6 · Introducción a la Programación<span style="flex:1;max-width:70px;height:1px;background:var(--border);display:block"></span></div><h1><span style="color:var(--muted);font-weight:300">Clases, objetos y proyecto final: Simulador RPG</span></h1><p style="color:var(--muted);font-size:15px;max-width:560px;margin:12px auto 0">Conocerás la base de la Programación Orientada a Objetos (clases y objetos) y la usarás para modificar el Simulador RPG como proyecto final.</p><div class="hero-chips"><span class="chip">Módulo: Clases y objetos</span><span class="chip">Módulo: Atributos y métodos</span><span class="chip">Módulo: Proyecto final: Simulador RPG</span></div></div><div class="wrap"><div class="section-block" id="sb0"><div class="section-header" onclick="toggle(0)"><div class="sh-num">01</div><div class="sh-info"><div class="sh-label">// Módulo 1</div><div class="sh-title">Módulo: ¿Qué es la Programación Orientada a Objetos?</div></div><div class="sh-toggle">▾</div></div><div class="section-body"><div class="concept-lead">La <strong>Programación Orientada a Objetos (POO)</strong> organiza el programa en <strong>objetos</strong>: entidades que guardan sus propios datos y saben hacer sus propias acciones. Una <strong>clase</strong> es el molde o plantilla; un <strong>objeto</strong> es una instancia creada a partir de ese molde.</div><div class="info-box"><div class="tb-text">La clase es el plano de una casa. Cada casa construida con ese plano es un objeto: todas comparten la estructura, pero cada una tiene su propio color y dueño.</div></div></div></div><div class="section-block" id="sb1"><div class="section-header" onclick="toggle(1)"><div class="sh-num">02</div><div class="sh-info"><div class="sh-label">// Módulo 2</div><div class="sh-title">Módulo: Clases y objetos en Python</div></div><div class="sh-toggle">▾</div></div><div class="section-body"><div class="concept-lead">Una clase se define con <code>class</code>. El método <code>__init__</code> se ejecuta al crear el objeto y prepara sus datos iniciales. La palabra <code>self</code> se refiere al propio objeto, y se usa para guardar y leer sus atributos (<code>self.hp</code>).</div><div class="code-block"><div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">Clase Personaje</div></div><div class="code-body"><pre style="margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto;color:var(--text)">class Personaje:
+    def __init__(self, nombre):
+        self.nombre = nombre
+        self.hp = 100
+
+    def recibir_dano(self, cantidad):
+        self.hp = max(0, self.hp - cantidad)
+
+heroe = Personaje("Lina")
+heroe.recibir_dano(30)
+print(heroe.nombre, heroe.hp)  # Lina 70</pre></div></div><div class="tip-box"><div class="tb-text"><code>heroe = Personaje("Lina")</code> crea un objeto. <code>heroe.recibir_dano(30)</code> llama a un método del objeto.</div></div><div class="warn-box"><div class="tb-text">Todo método recibe <code>self</code> como primer parámetro. Si lo olvidas, Python mostrará un error de argumentos.</div></div></div></div><div class="section-block" id="sb2"><div class="section-header" onclick="toggle(2)"><div class="sh-num">03</div><div class="sh-info"><div class="sh-label">// Módulo 3</div><div class="sh-title">Módulo: Atributos y métodos en el juego</div></div><div class="sh-toggle">▾</div></div><div class="section-body"><div class="concept-lead">El juego crea un objeto <code>GestorAventura</code>. En su <code>__init__</code> se definen los atributos iniciales del héroe. Cada opción del menú llama a un método, como <code>accion_comprar</code> o <code>accion_combate</code>.</div><div class="code-block"><div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">Atributos iniciales (de gestor_aventura.py)</div></div><div class="code-body"><pre style="margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto;color:var(--text)">class GestorAventura:
+
+    def __init__(self):
+        self.nombre = "Aventurero"
+        self.hp = 100
+        self.oro = 0
+        self.fuerza = 10
+        self.misiones = ["Derrotar Dragón", "Rescatar Aldeano", "Limpiar Cueva"]</pre></div></div><div class="concept-lead">Así, <code>self.hp</code> guarda la vida del héroe y todos los métodos la leen y la cambian desde el mismo lugar.</div></div></div><div class="section-block" id="sb3"><div class="section-header" onclick="toggle(3)"><div class="sh-num">04</div><div class="sh-info"><div class="sh-label">// Módulo 4</div><div class="sh-title">Módulo: Proyecto final: modifica el Simulador RPG</div></div><div class="sh-toggle">▾</div></div><div class="section-body"><div class="concept-lead">El proyecto final consiste en <strong>ampliar el juego</strong> sin romper lo que ya funciona. Solo debes modificar <code>gestor_aventura.py</code>, en tres lugares: la lista de enemigos dentro de <code>accion_combate</code>, la tienda dentro de <code>accion_comprar</code> y la lista de misiones en <code>__init__</code>.</div><div class="code-block"><div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">Agregar un enemigo (dentro de accion_combate)</div></div><div class="code-body"><pre style="margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto;color:var(--text)">{"nombre": "Esqueleto", "hp": 50, "dano": 7},</pre></div></div><div class="code-block"><div class="code-bar"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><div class="code-file">Agregar una misión (dentro de __init__)</div></div><div class="code-body"><pre style="margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;white-space:pre;overflow-x:auto;color:var(--text)">self.misiones = ["Derrotar Dragón", "Rescatar Aldeano", "Limpiar Cueva", "Encontrar la Llave"]</pre></div></div><div class="info-box"><div class="tb-text">Para que un objeto nuevo <strong>se dibuje</strong> en el héroe, su nombre debe ser igual que en <code>personaje.py</code>: “Espada de acero”, “Escudo de madera”, “Casco de hierro” o “Armadura élfica”.</div></div><div class="warn-box"><div class="tb-text">No edites <code>personaje.py</code>, <code>colores.py</code> ni <code>animaciones.py</code>. Si algo se rompe, revisa primero los cambios que hiciste en <code>gestor_aventura.py</code>.</div></div></div></div><div class="section-block" id="sb4"><div class="section-header" onclick="toggle(4)"><div class="sh-num">05</div><div class="sh-info"><div class="sh-label">// Módulo 5</div><div class="sh-title">Módulo: Entrega y revisión</div></div><div class="sh-toggle">▾</div></div><div class="section-body"><div class="concept-lead">Antes de mostrar tu avance, comprueba que el juego arranca desde la terminal de VS Code, que el menú responde a las opciones 0 al 7, y que tu cambio aparece en la partida (un enemigo nuevo puede salir en el combate, un objeto nuevo en la tienda, una misión nueva en el tablón).</div><div class="tip-box"><div class="tb-text">Pide a un compañero que pruebe tu versión. Un programa que se explica bien vale más que uno que solo funciona.</div></div></div></div><div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-top:32px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)">// Lista de verificación</div><div id="cl-count" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ac);background:var(--ac-dim);padding:3px 10px;border-radius:20px;border:1px solid var(--border)">0 / 6</div></div><div style="height:3px;background:var(--border);border-radius:2px;margin-bottom:14px;overflow:hidden"><div id="cl-fill" style="height:100%;background:var(--ac);border-radius:2px;width:0%;transition:width .3s"></div></div><div id="cli0" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)"><input type="checkbox" id="chk0" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(0,this)"><label for="chk0" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Explico la diferencia entre clase y objeto</label></div><div id="cli1" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)"><input type="checkbox" id="chk1" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(1,this)"><label for="chk1" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Escribo una clase con <code>__init__</code> y <code>self</code></label></div><div id="cli2" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)"><input type="checkbox" id="chk2" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(2,this)"><label for="chk2" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Llamo a un método desde un objeto</label></div><div id="cli3" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)"><input type="checkbox" id="chk3" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(3,this)"><label for="chk3" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Identifico los atributos de <code>GestorAventura</code></label></div><div id="cli4" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)"><input type="checkbox" id="chk4" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(4,this)"><label for="chk4" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Agrego un enemigo, un objeto o una misión al juego</label></div><div id="cli5" style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)"><input type="checkbox" id="chk5" style="width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0;margin-top:2px" onchange="chk(5,this)"><label for="chk5" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.5">Ejecuto el juego después de mis cambios desde la terminal de VS Code</label></div></div><script>
+const TOTAL=6,KEY='INP_s6_v1';
+let prog=JSON.parse(localStorage.getItem(KEY)||'[]');
+if(prog.length!==TOTAL)prog=Array(TOTAL).fill(false);
+prog.forEach((v,i)=>{if(v){const c=document.getElementById('chk'+i);if(c){c.checked=true;document.getElementById('cli'+i).querySelector('label').style.textDecoration='line-through';}}});
+updateCL();
+function chk(i,el){prog[i]=el.checked;el.parentElement.querySelector('label').style.textDecoration=el.checked?'line-through':'none';localStorage.setItem(KEY,JSON.stringify(prog));updateCL()}
+function updateCL(){const d=prog.filter(Boolean).length;const cc=document.getElementById('cl-count');const cf=document.getElementById('cl-fill');if(cc)cc.textContent=d+' / '+TOTAL;if(cf)cf.style.width=(TOTAL?d/TOTAL*100:0)+'%'}
+function toggle(i){const b=document.getElementById('sb'+i);const was=b.classList.contains('active');document.querySelectorAll('.section-block').forEach(x=>x.classList.remove('active'));if(!was)b.classList.add('active');}
+</script><div style="display:flex;gap:12px;margin-top:32px;padding-bottom:32px;justify-content:space-between;flex-wrap:wrap"><a class="nb-btn" href="index.html">↩ Índice INP</a><a class="nb-btn" href="inp-clase-semana5.html">← Semana 5</a><a class="nb-btn primary" href="inp-taller-semana6.html">Taller S6 →</a></div></div><footer>Instituto Tecnológico Bolivariano &nbsp;·&nbsp; <span>INP · Semana 6 · Clases, objetos y proyecto final: Simulador RPG</span></footer></body></html>

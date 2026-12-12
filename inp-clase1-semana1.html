@@ -10,7 +10,7 @@ function toggleTheme(){
   const isLight = document.documentElement.classList.toggle('light');
   localStorage.setItem('itb-theme', isLight ? 'light' : 'dark');
   const icon = document.getElementById('theme-icon');
-  if(icon) icon.textContent = isLight ? '☀️' : '🌙';
+  if(icon) icon.textContent = isLight ? '' : '';
 }
 </script>
 <style>
@@ -132,16 +132,16 @@ td:first-child{font-family:'JetBrains Mono',monospace;color:var(--ac);font-weigh
 </style></head><body>
 <nav>
   <div class="nav-brand">
-    <span>📖</span>
+    
     INP <span class="sep">/</span> <span class="dim">semana-1</span>
   </div>
   <div style="display:flex;gap:8px;align-items:center">
     <div class="nav-badge">Semana 1 de 6</div>
     <div class="theme-toggle" onclick="toggleTheme()" title="Cambiar modo claro/oscuro">
-    <div class="toggle-track"><div class="toggle-knob" id="theme-icon">🌙</div></div>
+    <div class="toggle-track"><div class="toggle-knob" id="theme-icon"></div></div>
     <span class="toggle-label">tema</span>
   </div>
-    <a class="nav-back" href="INP.html">↩ Índice</a>
+    <a class="nav-back" href="index.html">↩ Índice</a>
   </div>
 </nav>
 
@@ -179,8 +179,8 @@ El <strong style="color:#06B6D4">pseudocódigo</strong> es una herramienta de es
         <div><span style="color:var(--muted);min-width:70px;display:inline-block">entrada:</span><span class="cb-in">base = 12, altura = 5</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">Leer y almacenar el valor de la base (12)</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">Leer y almacenar el valor de la altura (5)</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">proceso:</span><span class="cb-pr">Multiplicar el valor de la base por el de la altura (12 * 5) y guardar el resultado en la variable Área</span></div><div><span style="color:var(--muted);min-width:70px;display:inline-block">resultado:</span><span class="cb-re">Mostrar en pantalla el valor almacenado en Área (60)</span></div>
       </div>
     </div><table><tr><th>Característica</th><th>Lenguaje Natural</th><th>Pseudocódigo</th><th>Código Python</th></tr>
-      <tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" >:---</td><td >:---</td><td >:---</td><td >:---</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" ><strong style="color:#06B6D4">Rigidez</strong></td><td >Muy baja, propenso a ambigüedades</td><td >Media, estructurado pero flexible</td><td >Alta, requiere sintaxis exacta</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" ><strong style="color:#06B6D4">Lectura</strong></td><td >Fácil para cualquier persona</td><td >Fácil para personas con lógica básica</td><td >Requiere conocer el lenguaje</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" ><strong style="color:#06B6D4">Ejecución</strong></td><td >Solo por seres humanos</td><td >Solo por seres humanos (guía de diseño)</td><td >Directa por la computadora</td></tr>
-    </table><div class="tip-box"><div style="font-size:16px;flex-shrink:0">💡</div><div class="tb-text"><strong style="color:#06B6D4">Diseña siempre antes de programar.</strong> Escribir la lógica de tu programa en pseudocódigo o papel te ahorrará hasta un 80% del tiempo de desarrollo y evitará dolores de cabeza buscando errores sintácticos directamente en el entorno de desarrollo.</div></div><div class="warn-box"><div style="font-size:16px;flex-shrink:0">⚠️</div><div class="tb-text">Un algoritmo <strong style="color:#F59E0B">siempre debe ser finito</strong>. Si un conjunto de instrucciones entra en un bucle o ciclo infinito sin una condición de salida clara, la aplicación se congelará y el algoritmo se considerará defectuoso en su diseño base.</div></div><div class="info-box"><div style="font-size:16px;flex-shrink:0">📌</div><div class="tb-text">Aunque los lenguajes de alto nivel como <strong style="color:#3B82F6">Python</strong> tienen una sintaxis muy amigable, limpia y cercana al inglés cotidiano, el diseño previo mediante algoritmos sigue siendo el estándar de la industria de software para planificar arquitecturas de código complejas.</div></div></div>
+      <tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" ><strong style="color:#06B6D4">Rigidez</strong></td><td >Muy baja, propenso a ambigüedades</td><td >Media, estructurado pero flexible</td><td >Alta, requiere sintaxis exacta</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" ><strong style="color:#06B6D4">Lectura</strong></td><td >Fácil para cualquier persona</td><td >Fácil para personas con lógica básica</td><td >Requiere conocer el lenguaje</td></tr><tr><td style="color:var(--ac);font-weight:600;font-family:'JetBrains Mono',monospace" ><strong style="color:#06B6D4">Ejecución</strong></td><td >Solo por seres humanos</td><td >Solo por seres humanos (guía de diseño)</td><td >Directa por la computadora</td></tr>
+    </table><div class="tip-box"><div class="tb-text"><strong style="color:#06B6D4">Diseña siempre antes de programar.</strong> Escribir la lógica de tu programa en pseudocódigo o papel te ahorrará hasta un 80% del tiempo de desarrollo y evitará dolores de cabeza buscando errores sintácticos directamente en el entorno de desarrollo.</div></div><div class="warn-box"><div class="tb-text">Un algoritmo <strong style="color:#F59E0B">siempre debe ser finito</strong>. Si un conjunto de instrucciones entra en un bucle o ciclo infinito sin una condición de salida clara, la aplicación se congelará y el algoritmo se considerará defectuoso en su diseño base.</div></div><div class="info-box"><div class="tb-text">Aunque los lenguajes de alto nivel como <strong style="color:#3B82F6">Python</strong> tienen una sintaxis muy amigable, limpia y cercana al inglés cotidiano, el diseño previo mediante algoritmos sigue siendo el estándar de la industria de software para planificar arquitecturas de código complejas.</div></div></div>
     </div>
     <div class="section-block" id="sb1">
       <div class="section-header" onclick="toggle(1)">
@@ -225,8 +225,8 @@ Por otro lado, los <strong style="color:#06B6D4">Diagramas Nassi-Schneiderman (N
     </div>
   </div>
   <div style="display:flex;gap:12px;margin-top:32px;padding-bottom:32px;justify-content:space-between;flex-wrap:wrap">
-    <a class="nb-btn" href="INP.html">↩ Índice INP</a>
-    <a class="nb-btn primary" href="inp-taller-semana1.html">Taller S1 →</a>
+    <a class="nb-btn" href="index.html">↩ Índice INP</a>
+    <a class="nb-btn primary" href="inp-taller4.html">Taller S1 →</a>
   </div>
 </div>
 
